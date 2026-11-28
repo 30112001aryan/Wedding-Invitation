@@ -1,0 +1,74 @@
+name: Deploy guest invites
+
+on:
+  workflow_dispatch:
+    inputs:
+      group:
+        description: Guest group to publish
+        type: choice
+        required: true
+        default: all
+        options:
+          - all
+          - "1"
+          - "2"
+          - "3"
+      venues:
+        description: Venue announcement for this release
+        type: choice
+        required: true
+        default: code-default
+        options:
+          - code-default
+          - show
+          - hide
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-guest-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: "24"
+      - name: Check deployment credentials
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in this repository's Actions secrets before publishing."
+            exit 1
+          fi
+      - name: Check the review site and all six guest-build variants
+        run: npm test
+      - name: Build the requested invitations
+        env:
+          RELEASE_GROUP: ${{ inputs.group }}
+          VENUE_VISIBILITY: ${{ inputs.venues }}
+        run: python3 scripts/build_invites.py --group "$RELEASE_GROUP" --venues "$VENUE_VISIBILITY"
+      - name: Publish the selected Cloudflare sites
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          python3 - <<'PY' > "$RUNNER_TEMP/guest-projects.txt"
+          import json
+          from pathlib import Path
+          for site in json.loads(Path("dist/release.json").read_text())["sites"]:
+              print(site["group"], site["project"])
+          PY
+          while read -r group project; do
+            npx --yes --registry=https://registry.npmjs.org wrangler@4.169.0 pages deploy "dist/group-$group" \
+              --project-name "$project" --branch main --commit-hash "$GITHUB_SHA" \
+              --commit-message "Manual guest invitation release" --commit-dirty=false
+            printf -- '- Group %s: https://%s.pages.dev/\n' "$group" "$project" >> "$GITHUB_STEP_SUMMARY"
+          done < "$RUNNER_TEMP/guest-projects.txt"

@@ -2,9 +2,11 @@
 export const SHOW_VENUES = false;
 // 1: both days; 2: 16 January, hotel and venue; 3: 16 January, venue only.
 export const GUEST_GROUP = 1;
+export const PREVIEW_ENABLED = true;
 
 export function readInviteSettings(storage) {
   const defaults = { guestGroup: GUEST_GROUP, showVenues: SHOW_VENUES };
+  if (!PREVIEW_ENABLED) return defaults;
   try {
     storage ??= typeof window === "undefined" ? undefined : window.sessionStorage;
     const group = storage?.getItem("guestGroup");
@@ -18,6 +20,7 @@ export function readInviteSettings(storage) {
   }
 }
 
+// PREVIEW_ONLY_START
 export function calendarForGroup(calendar, group) {
   if (group === 1) return calendar;
   return calendar.replace(/BEGIN:VEVENT\r?\n[\s\S]*?END:VEVENT\r?\n/g, (event) => {
@@ -27,6 +30,7 @@ export function calendarForGroup(calendar, group) {
       : event;
   });
 }
+// PREVIEW_ONLY_END
 
 export const venues = {
   hotel: {
@@ -101,6 +105,7 @@ export function openingGeometry(rect, width, height) {
 
 if (typeof document !== "undefined") {
   const { guestGroup, showVenues } = readInviteSettings();
+  // PREVIEW_ONLY_START
   setVenueVisibility(document, showVenues);
   document.documentElement.dataset.guestGroup = String(guestGroup);
   document.querySelectorAll("[data-groups]").forEach((element) => {
@@ -111,27 +116,6 @@ if (typeof document !== "undefined") {
   if (guestGroup === 3) {
     document.querySelector(".baraat-card .event-time").textContent = "3:30 PM";
     document.getElementById("venue-map-label").textContent = "Your way to the wedding";
-  }
-  if (showVenues) {
-    const block = document.querySelector(".venue-map-block");
-    const loadMap = () => import("./venue-map.js?v=20261128-map")
-      .then(({ initVenueMap }) => initVenueMap(document.getElementById("venue-map"), venues, guestGroup))
-      .catch(() => {
-        document.getElementById("venue-map").dataset.unavailable = "true";
-        block.querySelector(".venue-map-controls").hidden = true;
-        block.querySelector(".map-status").textContent = "Use the venue links below to open Google Maps.";
-      });
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          observer.disconnect();
-          loadMap();
-        }
-      }, { rootMargin: "150px" });
-      observer.observe(block);
-    } else {
-      loadMap();
-    }
   }
   if (guestGroup !== 1) {
     document.getElementById("celebrations-label").textContent = "The wedding day";
@@ -154,6 +138,29 @@ if (typeof document !== "undefined") {
         calendarLink.hidden = false;
       })
       .catch(() => console.warn("Calendar download could not be loaded. Reload to try again."));
+  }
+  // PREVIEW_ONLY_END
+
+  if (showVenues) {
+    const block = document.querySelector(".venue-map-block");
+    const loadMap = () => import("./venue-map.js?v=20261128-map")
+      .then(({ initVenueMap }) => initVenueMap(document.getElementById("venue-map"), venues, guestGroup))
+      .catch(() => {
+        document.getElementById("venue-map").dataset.unavailable = "true";
+        block.querySelector(".venue-map-controls").hidden = true;
+        block.querySelector(".map-status").textContent = "Use the venue links below to open Google Maps.";
+      });
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          loadMap();
+        }
+      }, { rootMargin: "150px" });
+      observer.observe(block);
+    } else {
+      loadMap();
+    }
   }
 
   const music = document.getElementById("invitation-music");
@@ -251,7 +258,9 @@ if (typeof document !== "undefined") {
       const active = item.dataset.day === day;
       item.classList.toggle("active", active);
       item.setAttribute("aria-pressed", String(active));
-      document.getElementById(`day-${item.dataset.day}`).hidden = !active;
+    });
+    document.querySelectorAll(".event-day").forEach((panel) => {
+      panel.hidden = panel.id !== `day-${day}`;
     });
   };
   document.querySelectorAll("[data-day]").forEach((button) => {

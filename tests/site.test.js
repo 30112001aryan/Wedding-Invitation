@@ -37,7 +37,7 @@ test("each guest group downloads only its own dates and event descriptions", () 
 });
 
 test("one announcement flag switches placeholders, venue names and supplied map links", () => {
-  assert.equal(SHOW_VENUES, false);
+  assert.equal(typeof SHOW_VENUES, "boolean");
   const links = ["hotel", "wedding", "hotel"].map((key, index) => ({
     dataset: { venue: key },
     hasAttribute: () => index === 2,
@@ -52,7 +52,7 @@ test("one announcement flag switches placeholders, venue names and supplied map 
       "[data-venue-pending]": pending,
     })[selector],
   };
-  setVenueVisibility(root);
+  setVenueVisibility(root, false);
   assert.equal(details[0].hidden, true);
   assert.equal(pending[0].hidden, false);
   assert.equal(links[0].href, undefined);

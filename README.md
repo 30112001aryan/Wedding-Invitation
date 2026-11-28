@@ -85,6 +85,39 @@ The small built-in test file checks the India-time countdown, guest-name parsing
 
 ## Hosting
 
+### Manual Cloudflare guest releases
+
+The GitHub Pages root remains the complete review invitation with console preview controls. A Git push updates that review site. The three Cloudflare guest sites use filtered build outputs and are published only through the manually started workflow.
+
+| Group | Cloudflare project / requested URL | Invitation |
+|---|---|---|
+| 1 | `sa-utsav.pages.dev` | All events on 15–16 January |
+| 2 | `sa-milan.pages.dev` | 16 January, hotel and venue |
+| 3 | `sa-vivah.pages.dev` | 16 January, venue only; 3:30 PM Baraat welcome |
+
+The names are maintained in `cloudflare-projects.json`. Cloudflare confirms availability when the projects are created.
+
+One-time connection:
+
+1. Create these three **Direct Upload** Pages projects in the same Cloudflare account, with production branch `main`. Do not connect them to Git or enable automatic builds.
+2. Create a Cloudflare API token limited to **Account → Cloudflare Pages → Edit** on that account.
+3. Add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` under this repository's **Settings → Secrets and variables → Actions**. Keep the token in Actions secrets; never put it in website files or commit it.
+
+To publish, open **GitHub → Actions → Deploy guest invites → Run workflow**. Select `all`, `1`, `2` or `3` and choose `code-default`, `show` or `hide` for venues. `code-default` follows `SHOW_VENUES` in `app.js`. The workflow checks all variants before uploading the requested sites. Pushing a commit does not trigger it.
+
+The build removes irrelevant event HTML, hotel forms, venue data and calendar entries. Guest sites ignore sessionStorage preview overrides. Shared family contacts and the community link remain available even with venues hidden. Public URLs still do not provide authentication.
+
+Build locally without publishing:
+
+```sh
+python3 scripts/build_invites.py --group all
+python3 scripts/build_invites.py --group 3 --venues show
+```
+
+Generated files are in `dist/group-1/`, `dist/group-2/` and `dist/group-3/`. The release manifest lists only the selected groups. Existing generated output folders are replaced; `dist/` is ignored by Git and is not used as the GitHub Pages source. No new application dependencies are required.
+
+### Existing GitHub Pages review site
+
 Repository: https://github.com/30112001aryan/Wedding-Invitation
 
 Website: https://30112001aryan.github.io/Wedding-Invitation/

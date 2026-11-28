@@ -1,0 +1,79 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { readFileSync, mkdtempSync, rmSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { spawnSync } from "node:child_process";
+
+test("Cloudflare publishing is manual and has no push, pull-request or scheduled trigger", () => {
+  const workflow = readFileSync(new URL("../.github/workflows/deploy-guests.yml", import.meta.url), "utf8");
+  assert.match(workflow, /on:\n  workflow_dispatch:/);
+  assert.doesNotMatch(workflow, /^\s+(?:push|pull_request|schedule|workflow_run):/m);
+  assert.match(workflow, /--group "\$RELEASE_GROUP" --venues "\$VENUE_VISIBILITY"/);
+  assert.match(workflow, /CLOUDFLARE_API_TOKEN/);
+  assert.match(workflow, /CLOUDFLARE_ACCOUNT_ID/);
+});
+
+test("guest builds remove other events and lock preview overrides in both venue states", async (t) => {
+  const root = new URL("../", import.meta.url);
+  const originalApp = readFileSync(new URL("app.js", root), "utf8");
+  const output = mkdtempSync(join(tmpdir(), "wedding-invites-"));
+  t.after(() => rmSync(output, { recursive: true, force: true }));
+  for (const mode of ["hide", "show"]) {
+    const result = spawnSync("python3", ["scripts/build_invites.py", "--group", "all", "--venues", mode, "--out", output], {
+      cwd: root, encoding: "utf8",
+    });
+    assert.equal(result.status, 0, result.stderr || result.stdout);
+    for (const group of [1, 2, 3]) {
+      const directory = join(output, "group-" + group);
+      const html = readFileSync(join(directory, "index.html"), "utf8");
+      const js = readFileSync(join(directory, "app.js"), "utf8");
+      const calendar = readFileSync(join(directory, "wedding.ics"), "utf8");
+      const built = await import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
+      const announced = mode === "show";
+      let storageReads = 0;
+      assert.equal(built.PREVIEW_ENABLED, false);
+      assert.equal(built.calendarForGroup, undefined);
+      assert.deepEqual(built.readInviteSettings({ getItem() { storageReads++; return "3"; } }), {
+        guestGroup: group, showVenues: announced,
+      });
+      assert.equal(storageReads, 0);
+      assert.doesNotMatch(js, /PREVIEW_ONLY|calendarForGroup/);
+      assert.match(html, /id="wedding-community"/);
+      assert.match(html, /wa\.me\/919690307750/);
+      assert.match(html, /app\.js\?v=[a-f0-9]{12}/);
+      assert.equal((html.match(/class="event-card /g) || []).length, group === 1 ? 7 : group === 2 ? 4 : 3);
+      assert.equal((calendar.match(/BEGIN:VEVENT/g) || []).length, group === 1 ? 2 : 1);
+      if (group === 1) {
+        assert.match(html, /Haldi & Tel Baan/);
+      } else {
+        assert.doesNotMatch(html, /Haldi|Mehandi|Sangeet|15 January|15 & 16|Two days\./);
+        assert.doesNotMatch(calendar, /DTSTART;VALUE=DATE:20270115/);
+        assert.match(html, /id="day-16">/);
+      }
+      if (group === 3) {
+        assert.doesNotMatch(html + js + calendar, /Tilak|Saafa|Madhuban|Welcomhotel|2:30 PM|hotel-stay-form|forms\.gle/);
+        assert.match(html, /<p class="event-time">3:30 PM<\/p>/);
+        assert.doesNotMatch(html, /data-map-focus="hotel"/);
+        assert.equal(existsSync(join(directory, "assets/venue-connection.geojson")), false);
+      } else {
+        assert.match(html, /id="hotel-stay-form"/);
+        assert.match(html, /One submission per family or travelling group/);
+        assert.match(html, /<p class="event-time">2:30 PM<\/p>/);
+      }
+      if (announced) {
+        assert.match(html, /Regal Manor by Grand Dream/);
+        assert.equal(existsSync(join(directory, "venue-map.js")), true);
+        assert.deepEqual(Object.keys(built.venues), group === 3 ? ["wedding"] : ["hotel", "wedding"]);
+      } else {
+        assert.match(html, /Venue to be announced/);
+        assert.doesNotMatch(html + js, /maps\.app\.goo\.gl|Regal Manor|Madhuban|Welcomhotel/);
+        assert.deepEqual(built.venues, {});
+        assert.equal(existsSync(join(directory, "venue-map.js")), false);
+      }
+      assert.equal(existsSync(join(directory, "README.md")), false);
+      assert.equal(existsSync(join(directory, "cloudflare-projects.json")), false);
+    }
+  }
+  assert.equal(readFileSync(new URL("app.js", root), "utf8"), originalApp);
+});
