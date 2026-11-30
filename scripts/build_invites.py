@@ -180,7 +180,7 @@ calendar: calendarForGroup(readFileSync('wedding.ics','utf8'), Number(process.ar
                 node.set("aria-label", "Save the wedding date to your calendar")
             if node.tag == "meta" and (attrs.get("name") in ("description", "twitter:description")
                                       or attrs.get("property") == "og:description"):
-                node.set("content", "Celebrate Saksham and Ayushi’s wedding with the Agarwal family on 16 January 2027 in Dehradun.")
+                node.set("content", "Celebrate Saksham and Ayushi’s wedding with Agarwal's on 16 January 2027 in Dehradun.")
         if group == 3:
             if identity == "venue-map-label":
                 node.children = ["Your way to the wedding"]

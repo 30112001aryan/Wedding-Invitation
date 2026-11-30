@@ -526,7 +526,9 @@ h1 em {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform-origin: 50% 40%;
+  object-position: center bottom;
+  transform: scale(1.18);
+  transform-origin: left bottom;
 }
 .couple-portrait.visible img {
   animation: portrait-drift 18s ease-in-out 2 alternate both;
@@ -744,10 +746,10 @@ h1 em {
 }
 @keyframes portrait-drift {
   from {
-    transform: scale(1);
+    transform: scale(1.18);
   }
   to {
-    transform: scale(1.035);
+    transform: scale(1.22);
   }
 }
 .guest-guide {
@@ -1649,6 +1651,13 @@ footer a span {
   backface-visibility: hidden;
   transition: transform 1.6s cubic-bezier(0.35, 0.02, 0.15, 1) 0.12s;
 }
+.jharokha-door::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, #281b1280);
+  pointer-events: none;
+}
 .jharokha-door img {
   position: absolute;
   top: -12.5%;
@@ -1774,13 +1783,13 @@ footer a span {
 .welcome-recipient {
   position: absolute;
   z-index: 3;
-  bottom: calc(var(--frame-edge) + clamp(24px, 4svh, 44px) + env(safe-area-inset-bottom));
+  bottom: calc(var(--frame-edge) + clamp(40px, 7svh, 72px) + env(safe-area-inset-bottom));
   left: calc(var(--frame-edge) + 16px);
   right: calc(var(--frame-edge) + 16px);
   text-align: center;
-  color: #fff6e5;
-  font: italic 600 24px/1.35 var(--serif);
-  text-shadow: 0 2px 4px #2d160dcc;
+  color: #fffaf0;
+  font: italic 600 clamp(26px, 2.4vw, 34px)/1.35 var(--serif);
+  text-shadow: 0 2px 4px #23160f, 0 0 16px #23160f;
   overflow-wrap: anywhere;
 }
 .welcome-address,
@@ -1834,7 +1843,7 @@ footer a span {
     letter-spacing: 1.5px;
   }
   .welcome-date-divider { display: none; }
-  .welcome-recipient { font-size: 24px; }
+  .welcome-recipient { font-size: 26px; }
 }
 @media (max-height: 720px) and (orientation: portrait) {
   .welcome-address { top: calc(var(--frame-edge) + 20px); }
@@ -1842,7 +1851,7 @@ footer a span {
   .welcome-address h2 { font-size: clamp(38px, 8.4svh, 52px); }
   .welcome-date { margin-top: 10px; font-size: 16px; }
   .welcome-seal { top: 62%; width: 76px; }
-  .welcome-recipient { bottom: calc(var(--frame-edge) + 20px); font-size: 22px; }
+  .welcome-recipient { bottom: calc(var(--frame-edge) + 32px + env(safe-area-inset-bottom)); font-size: 24px; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .welcome-address { top: calc(var(--frame-edge) + 10px); }
@@ -1851,7 +1860,7 @@ footer a span {
   .welcome-date { margin-top: 8px; font-size: 14px; letter-spacing: 1.2px; }
   .welcome-seal { top: 55%; width: 60px; }
   .seal-label { top: calc(100% + 8px); font-size: 14px; line-height: 1.3; letter-spacing: 1.2px; }
-  .welcome-recipient { bottom: calc(var(--frame-edge) + 12px); font-size: 20px; }
+  .welcome-recipient { bottom: calc(var(--frame-edge) + 18px + env(safe-area-inset-bottom)); font-size: 22px; }
 }
 
 .music-toggle {
