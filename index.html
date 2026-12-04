@@ -56,8 +56,8 @@
     <link rel="preload" href="assets/pahadi-doorway.jpg" as="image" />
     <link rel="preload" href="assets/fonts/cormorant-italic-semibold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="styles.css?v=20261130-portrait-framing" />
-    <script src="app.js?v=20261204-event-wording" type="module"></script>
+    <link rel="stylesheet" href="styles.css?v=20261204-evening-invite" />
+    <script src="app.js?v=20261204-wedding-celebration" type="module"></script>
     <noscript
       ><style>
         #day-16[hidden] {
@@ -187,16 +187,21 @@
             Dear family & friends,
           </p>
           <h2 id="invitation-title">
-            Seven vows.<br /><em>A lifetime together.</em>
+            <span data-groups="1 2">Seven vows.</span><span data-groups="3">A joyful beginning.</span><br /><em>A lifetime together.</em>
           </h2>
-          <p>
+          <p data-groups="1 2">
             With hearts full of joy, we invite you to celebrate the wedding of
             our beloved <strong>Saksham and Ayushi</strong> in the beautiful Doon Valley.
           </p>
-          <p>
+          <p data-groups="1 2">
             As they begin their life together, join us for sacred traditions,
             laughter and moments to treasure. Your presence and blessings will
             make this celebration all the more special.
+          </p>
+          <p data-groups="3">
+            With great joy, we invite you to celebrate the wedding of
+            <strong>Saksham and Ayushi</strong> in Dehradun. Your presence and
+            blessings would mean so much to us as they begin their life together.
           </p>
           <p class="family-signoff"><span>With love, Agarwal's</span></p>
         </div>
@@ -248,15 +253,8 @@
             <div class="event-art event-art-haldi" aria-hidden="true"></div>
 
             <p class="event-time">11:30 AM</p>
-            <h3>Haldi & Tel Baan</h3>
+            <h3>Haldi</h3>
             <p>Golden hues, family blessings and a little mischief.</p>
-          </article>
-          <article class="event-card mehndi-card">
-            <div class="event-art event-art-mehndi" aria-hidden="true"></div>
-
-            <p class="event-time">3:00 PM</p>
-            <h3>Mehandi & Mayra</h3>
-            <p>Henna, high tea and traditions close to our hearts.</p>
           </article>
           <article class="event-card sangeet-card">
             <div class="event-art event-art-sangeet" aria-hidden="true"></div>
@@ -277,11 +275,11 @@
               <a data-venue="hotel" data-venue-short target="_blank" rel="noopener noreferrer"></a>
             </p>
           </article>
-          <article class="event-card baraat-card">
+          <article class="event-card baraat-card" data-groups="1 2">
             <div class="event-art event-art-baraat" aria-hidden="true"></div>
 
-            <p class="event-time">2:15 PM</p>
-            <h3>The Baraat</h3>
+            <p class="event-time">2:00 PM</p>
+            <h3>Baraat Departure</h3>
             <p>Dhol beats, dancing feet and a vintage ride in style.</p>
             <p class="event-venue" data-venue-details hidden>
               <a data-venue="hotel" data-venue-short data-groups="1 2" target="_blank" rel="noopener noreferrer"></a>
@@ -289,7 +287,7 @@
               <a data-venue="wedding" data-venue-short target="_blank" rel="noopener noreferrer"></a>
             </p>
           </article>
-          <article class="event-card pheras-card">
+          <article class="event-card pheras-card" data-groups="1 2">
             <div class="event-art event-art-pheras" aria-hidden="true"></div>
 
             <p class="event-time">5:00 PM</p>
@@ -302,9 +300,11 @@
           <article class="event-card dinner-card">
             <div class="event-art event-art-jaimala" aria-hidden="true"></div>
 
-            <p class="event-time">7:00 PM</p>
-            <h3>Dinner & Jaimala</h3>
-            <p>Garlands, warm wishes and a feast to remember.</p>
+            <p class="event-time">7:00 PM onwards</p>
+            <h3 data-groups="1 2">Jaimala & Dinner</h3>
+            <p data-groups="1 2">Join us for the exchange of garlands and a celebratory dinner with family and friends.</p>
+            <h3 data-groups="3">Wedding Celebration</h3>
+            <p data-groups="3">Join us for Jaimala and dinner as we celebrate Saksham and Ayushi.</p>
             <p class="event-venue" data-venue-details hidden>
               <a data-venue="wedding" data-venue-short target="_blank" rel="noopener noreferrer"></a>
             </p>
@@ -363,7 +363,8 @@
           <article class="venue-card">
             <p class="eyebrow">The wedding venue</p>
             <h3><a data-venue="wedding" target="_blank" rel="noopener noreferrer"></a></h3>
-            <p>16 January · Baraat arrival, Vedic Pheras, Dinner &amp; Jaimala.</p>
+            <p data-groups="1 2">16 January · Baraat arrival, Vedic Pheras, Jaimala &amp; Dinner.</p>
+            <p data-groups="3">Saturday, 16 January · 7:00 PM onwards</p>
           </article>
         </div>
         <p class="venue-pending reveal">

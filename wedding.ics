@@ -5,27 +5,28 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:20270115-celebrations@saksham-ayushi.invitation
-DTSTAMP:20261128T115539Z
-SEQUENCE:3
+DTSTAMP:20261204T165210Z
+SEQUENCE:4
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Saksham & Ayushi - Wedding Celebrations
 LOCATION:Dehradun\, Uttarakhand\, India
-DESCRIPTION:Haldi & Tel Baan\, Mehandi & Mayra\, and Sangeet.\nSee the invi
- tation for timings and venues.
+DESCRIPTION:Haldi at 11:30 AM and Sangeet at 7:00 PM.\nSee the invitation
+ for timings and venues.
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:20270116-wedding@saksham-ayushi.invitation
-DTSTAMP:20261128T115539Z
-SEQUENCE:3
+DTSTAMP:20261204T165210Z
+SEQUENCE:4
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Saksham & Ayushi - Wedding Day
 LOCATION:Dehradun\, Uttarakhand\, India
-DESCRIPTION:Tilak & Saafa Bandhi\, The Baraat\, Vedic Pheras\, and Din
- ner & Jaimala.\nSee the invitation for timings and venues.
+DESCRIPTION:Tilak & Saafa Bandhi at noon\, Baraat departure at 2:00 PM\,
+ Vedic Pheras at 5:00 PM\, and Jaimala & Dinner from 7:00 PM.\nSee the
+ invitation for venue details.
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT

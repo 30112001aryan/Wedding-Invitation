@@ -26,7 +26,7 @@ location.reload();
 
 - **`guestGroup`: `"1"`** — 15 and 16 January, all events.
 - **`guestGroup`: `"2"`** — 16 January, hotel ceremonies, Baraat and wedding venue events.
-- **`guestGroup`: `"3"`** — 16 January, Baraat assembly at **3:00 PM at Regal Manor**, followed by Pheras and Dinner & Jaimala. Hotel ceremonies and the 2:15 PM departure are omitted; venue names and maps still follow `showVenues`.
+- **`guestGroup`: `"3"`** — 16 January, Jaimala & Dinner from **7:00 PM onwards** at Regal Manor. Venue names and maps follow `showVenues`.
 - **`showVenues`: `"true"` / `"false"`** — show the venue names and maps, or “Venue to be announced”.
 
 Reload after changing a value. The selected group also updates the date wording, day controls, venue cards and calendar download. These settings are stored for the current tab and origin; they do not update the deployed website or another guest's browser. They are preview controls, not access restrictions. Separate deployments remain a later task.
@@ -59,9 +59,9 @@ location.reload();
 
 - **Code defaults:** `GUEST_GROUP = 1` and `SHOW_VENUES = false` at the top of `app.js`. Session storage overrides them for preview; no URL parameter selects a group. Change the code defaults and deploy when ready to change what guests see.
 - All events on 15 January and Tilak & Saafa Bandhi on 16 January are at **Welcomhotel by ITC Hotels, Madhuban, Dehradun**. The Baraat travels from Madhuban to **Regal Manor by Grand Dream**; Pheras and Dinner & Jaimala are at Regal Manor. Venue names and map URLs are maintained once in `app.js`.
-- Latest family-confirmed schedule: **15 January:** 11:30 AM Haldi & Tel Baan, 3:00 PM Mehandi & Mayra, 7:00 PM Sangeet. **16 January:** 12:00 PM Tilak & Saafa Bandhi, 2:15 PM The Baraat departure from Madhuban, 3:00 PM Baraat Assembly at Regal Manor for Group 3, 5:00 PM Vedic Pheras, 7:00 PM Dinner & Jaimala. Room assignments, setup tasks, quotations and vendor information are excluded.
+- Guest schedule for **15 January** is 11:30 AM Haldi and 7:00 PM Sangeet. For **16 January**, it is 12:00 PM Tilak & Saafa Bandhi, 2:00 PM Baraat departure from Madhuban, 5:00 PM Vedic Pheras and Jaimala & Dinner from 7:00 PM onwards. Group 3 receives the evening invitation.
 - Confirm arrivals, dress guidance and family contact details before adding them. No RSVP collection is wired up or implied. Guest copy is English only; holiday, sightseeing and extended-stay suggestions are intentionally excluded.
-- The calendar saves both celebration dates as all-day events in Dehradun and refers guests to the invitation for timings and venues. The countdown is to **midnight IST on 16 January**, not the pheras time.
+- The Group 1 and 2 calendars save the relevant dates as all-day events. The Group 3 calendar saves the wedding celebration at 7:00 PM IST on 16 January. The countdown marks the start of 16 January in India.
 - The canonical URL and social sharing metadata use the GitHub Pages address. Check WhatsApp link previews after publication; third-party preview caches can take time to update. The illustration is artwork inspired by Dehradun, not a photograph of the venue.
 
 ## Edit
@@ -93,7 +93,7 @@ The GitHub Pages root remains the complete review invitation with console previe
 |---|---|---|
 | 1 | `sa-utsav.pages.dev` | All events on 15–16 January |
 | 2 | `sa-milan.pages.dev` | 16 January, hotel and venue |
-| 3 | `sa-vivah.pages.dev` | 16 January, venue only; 3:00 PM Baraat assembly |
+| 3 | `sa-vivah.pages.dev` | 16 January, Jaimala & Dinner from 7:00 PM onwards |
 
 The names are maintained in `cloudflare-projects.json`. Cloudflare confirms availability when the projects are created.
 

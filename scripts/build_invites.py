@@ -167,8 +167,8 @@ calendar: calendarForGroup(readFileSync('wedding.ics','utf8'), Number(process.ar
             node.unhide()
         if group != 1:
             replacements = {
-                "celebrations-label": "The wedding day",
-                "celebration-duration": "One day.",
+                "celebrations-label": "Saturday evening" if group == 3 else "The wedding day",
+                "celebration-duration": "Celebrate with us." if group == 3 else "One day.",
                 "celebration-dates": "16 January 2027 · Dehradun",
                 "hotel-events": "16 January · Tilak & Saafa Bandhi and Baraat departure.",
             }
@@ -180,18 +180,10 @@ calendar: calendarForGroup(readFileSync('wedding.ics','utf8'), Number(process.ar
                 node.set("aria-label", "Save the wedding date to your calendar")
             if node.tag == "meta" and (attrs.get("name") in ("description", "twitter:description")
                                       or attrs.get("property") == "og:description"):
-                node.set("content", "Celebrate Saksham and Ayushi’s wedding with Agarwal's on 16 January 2027 in Dehradun.")
-        if group == 3:
-            if identity == "venue-map-label":
-                node.children = ["Your way to the wedding"]
-            if "baraat-card" in classes:
-                for child in node.children:
-                    if isinstance(child, Element) and "event-time" in child.attrs.get("class", "").split():
-                        child.children = ["3:00 PM"]
-                    elif isinstance(child, Element) and child.tag == "h3":
-                        child.children = ["Baraat Assembly"]
-                    elif isinstance(child, Element) and child.tag == "p" and "event-venue" not in child.attrs.get("class", "").split():
-                        child.children = ["Come together to welcome the baraat with music and joy."]
+                node.set("content", "Celebrate the wedding of Saksham and Ayushi on 16 January 2027 from 7:00 PM onwards in Dehradun."
+                         if group == 3 else "Celebrate Saksham and Ayushi’s wedding with Agarwal's on 16 January 2027 in Dehradun.")
+        if group == 3 and identity == "venue-map-label":
+            node.children = ["Your way to the wedding"]
         if "data-venue" in attrs:
             venue = selected_venues[attrs["data-venue"]]
             node.set("href", venue["url"])

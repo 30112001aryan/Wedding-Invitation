@@ -648,6 +648,9 @@ h1 em {
 .day-button:hover:not(.active) {
   background: #e6d9c5;
 }
+:root:not([data-guest-group="3"]) [data-groups="3"] {
+  display: none;
+}
 .event-day {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -680,7 +683,6 @@ h1 em {
   border-color: #c4b2d4;
   border-top: 3px solid #9371ae;
 }
-.mehndi-card,
 .pheras-card {
   background: #eef3e1;
   border-color: #b6bf9d;
@@ -980,12 +982,16 @@ h1 em {
   max-width: 600px;
 }
 @media (min-width: 761px) {
+  #day-15 {
+    max-width: 900px;
+  }
+  #day-15,
   #day-16 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   [data-guest-group="3"] #day-16 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    max-width: 1120px;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 520px;
   }
 }
 .venue-card {
@@ -1178,9 +1184,6 @@ footer a span {
 }
 .event-art-haldi {
   background-position: 0 0;
-}
-.event-art-mehndi {
-  background-position: 33.333333% 0;
 }
 .event-art-sangeet {
   background-position: 66.666667% 0;

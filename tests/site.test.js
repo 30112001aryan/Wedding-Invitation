@@ -27,13 +27,14 @@ test("each guest group downloads only its own dates and event descriptions", () 
     assert.equal((output.match(/BEGIN:VEVENT/g) || []).length, 1);
     assert.doesNotMatch(output, /20270115-celebrations|DTSTART;VALUE=DATE:20270115|Haldi|Sangeet/);
     assert.match(output, /UID:20270116-wedding/);
-    assert.match(output, /DTSTART;VALUE=DATE:20270116\r\nDTEND;VALUE=DATE:20270117/);
+    if (group === 2) assert.match(output, /DTSTART;VALUE=DATE:20270116\r\nDTEND;VALUE=DATE:20270117/);
     assert.ok(output.endsWith("END:VCALENDAR\r\n"));
   }
-  assert.match(calendarForGroup(calendar, 2), /Tilak & Saafa Bandhi/);
+  assert.match(calendarForGroup(calendar, 2), /Baraat departure at 2:00 PM/);
   const venueOnly = calendarForGroup(calendar, 3);
-  assert.doesNotMatch(venueOnly, /Tilak|Saafa|2:15 PM|\r\n ner & Jaimala/);
-  assert.match(venueOnly, /DESCRIPTION:Baraat assembly at 3:00 PM\\, Vedic Pheras\\, Dinner & Jaimala\.\r\nSTATUS:/);
+  assert.doesNotMatch(venueOnly, /Tilak|Saafa|Baraat|Pheras|DTEND/);
+  assert.match(venueOnly, /DTSTART:20270116T133000Z/);
+  assert.match(venueOnly, /DESCRIPTION:Jaimala & Dinner from 7:00 PM IST\.\r\nSTATUS:/);
 });
 
 test("one announcement flag switches placeholders, venue names and supplied map links", () => {
@@ -104,23 +105,22 @@ test("family contacts and community are shared, while the hotel form is limited 
   assert.doesNotMatch(community, /data-groups|data-venue/);
 });
 
-test("the full invitation uses the latest seven events and correct venue assignments", () => {
+test("the full invitation uses the latest six events and correct venue assignments", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  const events = [...html.matchAll(/<p class="event-time">([^<]+)<\/p>\s*<h3>([^<]+)<\/h3>/g)];
+  const events = [...html.matchAll(/<p class="event-time">([^<]+)<\/p>\s*<h3[^>]*>([^<]+)<\/h3>/g)];
   assert.deepEqual(events.map(([, time, title]) => [time, title]), [
-    ["11:30 AM", "Haldi & Tel Baan"],
-    ["3:00 PM", "Mehandi & Mayra"],
+    ["11:30 AM", "Haldi"],
     ["7:00 PM", "Sangeet"],
     ["12:00 PM", "Tilak & Saafa Bandhi"],
-    ["2:15 PM", "The Baraat"],
+    ["2:00 PM", "Baraat Departure"],
     ["5:00 PM", "Vedic Pheras"],
-    ["7:00 PM", "Dinner & Jaimala"],
+    ["7:00 PM onwards", "Jaimala & Dinner"],
   ]);
   for (const [, attributes] of html.matchAll(/<[^>]+\b(data-venue-details[^>]*)>/g)) {
     assert.match(attributes, /\bhidden\b/);
   }
   const cards = [...html.matchAll(/<article class="event-card ([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
-  const assignments = Object.fromEntries(cards.slice(3).map(([, name, body]) => [
+  const assignments = Object.fromEntries(cards.slice(2).map(([, name, body]) => [
     name, [...body.matchAll(/data-venue="([^"]+)"/g)].map(([, venue]) => venue),
   ]));
   assert.deepEqual(assignments, {
@@ -130,7 +130,8 @@ test("the full invitation uses the latest seven events and correct venue assignm
     "dinner-card": ["wedding"],
   });
   const baraat = cards.find(([, name]) => name === "baraat-card")[2];
-  assert.match(html, /<article class="event-card baraat-card">/);
+  assert.match(html, /<article class="event-card baraat-card" data-groups="1 2">/);
+  assert.match(html, /<article class="event-card pheras-card" data-groups="1 2">/);
   assert.match(baraat, /data-venue="hotel" data-venue-short data-groups="1 2"/);
   assert.match(baraat, /<span aria-label="to" data-groups="1 2">/);
   assert.match(html, /id="day-15">\s*<p class="day-venue" data-venue-details hidden>\s*<a data-venue="hotel"/);

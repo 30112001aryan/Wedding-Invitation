@@ -26,7 +26,11 @@ export function calendarForGroup(calendar, group) {
   return calendar.replace(/BEGIN:VEVENT\r?\n[\s\S]*?END:VEVENT\r?\n/g, (event) => {
     if (event.includes("DTSTART;VALUE=DATE:20270115")) return "";
     return group === 3
-      ? event.replace(/^DESCRIPTION:.*(?:\r?\n[ \t].*)*/m, "DESCRIPTION:Baraat assembly at 3:00 PM\\, Vedic Pheras\\, Dinner & Jaimala.")
+      ? event
+          .replace("DTSTART;VALUE=DATE:20270116", "DTSTART:20270116T133000Z")
+          .replace(/^DTEND;VALUE=DATE:20270117\r?\n/m, "")
+          .replace(/^SUMMARY:.*/m, "SUMMARY:Saksham & Ayushi - Wedding Celebration")
+          .replace(/^DESCRIPTION:.*(?:\r?\n[ \t].*)*/m, "DESCRIPTION:Jaimala & Dinner from 7:00 PM IST.")
       : event;
   });
 }
@@ -114,14 +118,11 @@ if (typeof document !== "undefined") {
   document.querySelector(".day-switch").hidden = guestGroup !== 1;
   document.getElementById("single-day").hidden = guestGroup === 1;
   if (guestGroup === 3) {
-    document.querySelector(".baraat-card .event-time").textContent = "3:00 PM";
-    document.querySelector(".baraat-card h3").textContent = "Baraat Assembly";
-    document.querySelector(".baraat-card h3 + p").textContent = "Come together to welcome the baraat with music and joy.";
     document.getElementById("venue-map-label").textContent = "Your way to the wedding";
   }
   if (guestGroup !== 1) {
-    document.getElementById("celebrations-label").textContent = "The wedding day";
-    document.getElementById("celebration-duration").textContent = "One day.";
+    document.getElementById("celebrations-label").textContent = guestGroup === 3 ? "Saturday evening" : "The wedding day";
+    document.getElementById("celebration-duration").textContent = guestGroup === 3 ? "Celebrate with us." : "One day.";
     document.getElementById("celebration-dates").textContent = "16 January 2027 · Dehradun";
     document.getElementById("hotel-events").textContent = "16 January · Tilak & Saafa Bandhi and Baraat departure.";
 
