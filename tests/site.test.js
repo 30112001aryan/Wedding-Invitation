@@ -32,8 +32,8 @@ test("each guest group downloads only its own dates and event descriptions", () 
   }
   assert.match(calendarForGroup(calendar, 2), /Tilak & Saafa Bandhi/);
   const venueOnly = calendarForGroup(calendar, 3);
-  assert.doesNotMatch(venueOnly, /Tilak|Saafa|2:30 PM|\r\n ner & Jaimala/);
-  assert.match(venueOnly, /DESCRIPTION:Baraat welcome at 3:30 PM\\, Pheras\\, Dinner & Jaimala\.\r\nSTATUS:/);
+  assert.doesNotMatch(venueOnly, /Tilak|Saafa|2:15 PM|\r\n ner & Jaimala/);
+  assert.match(venueOnly, /DESCRIPTION:Baraat assembly at 3:00 PM\\, Pheras\\, Dinner & Jaimala\.\r\nSTATUS:/);
 });
 
 test("one announcement flag switches placeholders, venue names and supplied map links", () => {
@@ -111,8 +111,8 @@ test("the full invitation uses the latest seven events and correct venue assignm
     ["11:30 AM", "Haldi & Tel Baan"],
     ["3:00 PM", "Mehandi & Bhaat"],
     ["7:00 PM", "Sangeet"],
-    ["12:30 PM", "Tilak & Saafa Bandhi"],
-    ["2:30 PM", "The Baraat"],
+    ["12:00 PM", "Tilak & Saafa Bandhi"],
+    ["2:15 PM", "The Baraat"],
     ["5:00 PM", "The Sacred Pheras"],
     ["7:00 PM", "Dinner & Jaimala"],
   ]);

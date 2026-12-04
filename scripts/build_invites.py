@@ -187,7 +187,9 @@ calendar: calendarForGroup(readFileSync('wedding.ics','utf8'), Number(process.ar
             if "baraat-card" in classes:
                 for child in node.children:
                     if isinstance(child, Element) and "event-time" in child.attrs.get("class", "").split():
-                        child.children = ["3:30 PM"]
+                        child.children = ["3:00 PM"]
+                    elif isinstance(child, Element) and child.tag == "h3":
+                        child.children = ["Baraat Assembly"]
         if "data-venue" in attrs:
             venue = selected_venues[attrs["data-venue"]]
             node.set("href", venue["url"])

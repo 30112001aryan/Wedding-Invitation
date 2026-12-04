@@ -52,14 +52,16 @@ test("guest builds remove other events and lock preview overrides in both venue 
         assert.match(html, /id="day-16">/);
       }
       if (group === 3) {
-        assert.doesNotMatch(html + js + calendar, /Tilak|Saafa|Madhuban|Welcomhotel|2:30 PM|hotel-stay-form|forms\.gle/);
-        assert.match(html, /<p class="event-time">3:30 PM<\/p>/);
+        assert.doesNotMatch(html + js + calendar, /Tilak|Saafa|Madhuban|Welcomhotel|2:15 PM|hotel-stay-form|forms\.gle/);
+        assert.match(html, /<p class="event-time">3:00 PM<\/p>\s*<h3>Baraat Assembly<\/h3>/);
+        assert.match(calendar, /Baraat assembly at 3:00 PM/);
         assert.doesNotMatch(html, /data-map-focus="hotel"/);
         assert.equal(existsSync(join(directory, "assets/venue-connection.geojson")), false);
       } else {
         assert.match(html, /id="hotel-stay-form"/);
         assert.match(html, /One submission per family or travelling group/);
-        assert.match(html, /<p class="event-time">2:30 PM<\/p>/);
+        assert.match(html, /<p class="event-time">12:00 PM<\/p>\s*<h3>Tilak & Saafa Bandhi<\/h3>/);
+        assert.match(html, /<p class="event-time">2:15 PM<\/p>/);
       }
       if (announced) {
         assert.match(html, /Regal Manor by Grand Dream/);
