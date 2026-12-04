@@ -190,6 +190,8 @@ calendar: calendarForGroup(readFileSync('wedding.ics','utf8'), Number(process.ar
                         child.children = ["3:00 PM"]
                     elif isinstance(child, Element) and child.tag == "h3":
                         child.children = ["Baraat Assembly"]
+                    elif isinstance(child, Element) and child.tag == "p" and "event-venue" not in child.attrs.get("class", "").split():
+                        child.children = ["Come together to welcome the baraat with music and joy."]
         if "data-venue" in attrs:
             venue = selected_venues[attrs["data-venue"]]
             node.set("href", venue["url"])

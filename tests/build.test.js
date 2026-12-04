@@ -44,8 +44,12 @@ test("guest builds remove other events and lock preview overrides in both venue 
       assert.match(html, /app\.js\?v=[a-f0-9]{12}/);
       assert.equal((html.match(/class="event-card /g) || []).length, group === 1 ? 7 : group === 2 ? 4 : 3);
       assert.equal((calendar.match(/BEGIN:VEVENT/g) || []).length, group === 1 ? 2 : 1);
+      assert.match(html, /<h3>Vedic Pheras<\/h3>/);
+      assert.match(calendar, /Vedic Pheras/);
       if (group === 1) {
         assert.match(html, /Haldi & Tel Baan/);
+        assert.match(html, /Mehandi & Mayra/);
+        assert.match(calendar, /Mehandi & Mayra/);
       } else {
         assert.doesNotMatch(html, /Haldi|Mehandi|Sangeet|15 January|15 & 16|Two days\./);
         assert.doesNotMatch(calendar, /DTSTART;VALUE=DATE:20270115/);
@@ -54,6 +58,7 @@ test("guest builds remove other events and lock preview overrides in both venue 
       if (group === 3) {
         assert.doesNotMatch(html + js + calendar, /Tilak|Saafa|Madhuban|Welcomhotel|2:15 PM|hotel-stay-form|forms\.gle/);
         assert.match(html, /<p class="event-time">3:00 PM<\/p>\s*<h3>Baraat Assembly<\/h3>/);
+        assert.match(html, /<h3>Baraat Assembly<\/h3>\s*<p>Come together to welcome the baraat with music and joy\.<\/p>/);
         assert.match(calendar, /Baraat assembly at 3:00 PM/);
         assert.doesNotMatch(html, /data-map-focus="hotel"/);
         assert.equal(existsSync(join(directory, "assets/venue-connection.geojson")), false);

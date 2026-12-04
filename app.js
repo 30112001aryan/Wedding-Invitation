@@ -26,7 +26,7 @@ export function calendarForGroup(calendar, group) {
   return calendar.replace(/BEGIN:VEVENT\r?\n[\s\S]*?END:VEVENT\r?\n/g, (event) => {
     if (event.includes("DTSTART;VALUE=DATE:20270115")) return "";
     return group === 3
-      ? event.replace(/^DESCRIPTION:.*(?:\r?\n[ \t].*)*/m, "DESCRIPTION:Baraat assembly at 3:00 PM\\, Pheras\\, Dinner & Jaimala.")
+      ? event.replace(/^DESCRIPTION:.*(?:\r?\n[ \t].*)*/m, "DESCRIPTION:Baraat assembly at 3:00 PM\\, Vedic Pheras\\, Dinner & Jaimala.")
       : event;
   });
 }
@@ -116,6 +116,7 @@ if (typeof document !== "undefined") {
   if (guestGroup === 3) {
     document.querySelector(".baraat-card .event-time").textContent = "3:00 PM";
     document.querySelector(".baraat-card h3").textContent = "Baraat Assembly";
+    document.querySelector(".baraat-card h3 + p").textContent = "Come together to welcome the baraat with music and joy.";
     document.getElementById("venue-map-label").textContent = "Your way to the wedding";
   }
   if (guestGroup !== 1) {
