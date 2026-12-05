@@ -155,7 +155,6 @@ calendar: calendarForGroup(readFileSync('wedding.ics','utf8'), Number(process.ar
         classes = attrs.get("class", "").split()
         identity = attrs.get("id")
         if ("data-groups" in attrs and str(group) not in attrs["data-groups"].split()
-                or group != 1 and ("day-switch" in classes or identity == "day-15")
                 or not announced and "data-venue-details" in attrs
                 or announced and "data-venue-pending" in attrs
                 or not announced and node.tag == "link" and "vendor/leaflet" in attrs.get("href", "")):
@@ -174,8 +173,6 @@ calendar: calendarForGroup(readFileSync('wedding.ics','utf8'), Number(process.ar
             }
             if identity in replacements:
                 node.children = [escape(replacements[identity])]
-            if identity in ("day-16", "single-day"):
-                node.unhide()
             if "header-date" in classes:
                 node.set("aria-label", "Save the wedding date to your calendar")
             if node.tag == "meta" and (attrs.get("name") in ("description", "twitter:description")

@@ -56,19 +56,8 @@
     <link rel="preload" href="assets/pahadi-doorway.jpg" as="image" />
     <link rel="preload" href="assets/fonts/cormorant-italic-semibold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="styles.css?v=20261204-evening-invite" />
-    <script src="app.js?v=20261204-wedding-celebration" type="module"></script>
-    <noscript
-      ><style>
-        #day-16[hidden] {
-          display: grid !important;
-          margin-top: 22px;
-        }
-        .day-switch {
-          display: none;
-        }
-      </style></noscript
-    >
+    <link rel="stylesheet" href="styles.css?v=20261205-paired-families" />
+    <script src="app.js?v=20261205-family-schedule" type="module"></script>
   </head>
   <body>
     <dialog class="welcome-cover" id="welcome-cover" aria-label="A wedding invitation from Saksham and Ayushi">
@@ -122,10 +111,22 @@
           <i></i><i></i><i></i><i></i><i></i><i></i>
         </div>
         <div class="hero-content">
-          <p class="eyebrow hero-eyebrow">Together with our families</p>
-          <h1 id="couple-names" tabindex="-1">
-            <span>Saksham</span><em>&</em><span>Ayushi</span>
-          </h1>
+          <p class="hero-host">
+            <strong>Mrs. Mithlesh Rajendar Agarwal</strong>
+            <span>invites you to celebrate the wedding of</span>
+          </p>
+          <h1 id="couple-names" class="hero-title" tabindex="-1">Saksham & Ayushi</h1>
+          <div class="hero-couple">
+            <hgroup class="hero-person">
+              <h2>Saksham</h2>
+              <p><span>Son of</span> <strong>Pankaj Agarwal and Ritu Agarwal</strong></p>
+            </hgroup>
+            <span class="hero-ampersand" aria-hidden="true">&</span>
+            <hgroup class="hero-person">
+              <h2>Ayushi</h2>
+              <p><span>Daughter of</span> <strong>Suresh Kumar Gupta and Nirmal Gupta</strong></p>
+            </hgroup>
+          </div>
           <div class="hero-date">
             <span>Saturday</span><strong>16 January 2027</strong
             ><span>Dehradun, India</span>
@@ -192,8 +193,7 @@
           <p>
             With great joy, <strong>Mrs. Mithlesh Rajendar Agarwal</strong> invites
             you to Dehradun to celebrate the wedding of her grandson
-            <strong>Saksham</strong>, son of Pankaj Agarwal and Ritu Agarwal, to
-            <strong>Ayushi</strong>, daughter of Suresh Kumar Gupta and Nirmal Gupta.
+            <strong>Saksham</strong> to <strong>Ayushi</strong>.
           </p>
           <p data-groups="1 2">
             As they begin their life together, join us for sacred traditions,
@@ -219,34 +219,9 @@
             <span id="celebration-duration">Two days.</span><br /><em>A lifetime of memories.</em>
           </h2>
         </div>
-        <div
-          class="day-switch"
-          role="group"
-          aria-label="Choose a celebration day"
-        >
-          <button
-            class="day-button active"
-            type="button"
-            aria-pressed="true"
-            aria-controls="day-15"
-            data-day="15"
-          >
-            <span>Friday</span>15 January
-          </button>
-          <button
-            class="day-button"
-            type="button"
-            aria-pressed="false"
-            aria-controls="day-16"
-            data-day="16"
-          >
-            <span>Saturday</span>16 January
-          </button>
-        </div>
-        <p class="single-day" id="single-day" hidden>
-          <time datetime="2027-01-16">Saturday, 16 January 2027</time>
-        </p>
-        <div class="event-day" id="day-15">
+        <p class="schedule-note" data-venue-pending>Venue to be announced.</p>
+        <div class="event-day" id="day-15" data-groups="1">
+          <h3 class="event-date"><time datetime="2027-01-15">Friday, 15 January</time></h3>
           <p class="day-venue" data-venue-details hidden>
             <a data-venue="hotel" target="_blank" rel="noopener noreferrer"></a>
           </p>
@@ -254,23 +229,24 @@
             <div class="event-art event-art-haldi" aria-hidden="true"></div>
 
             <p class="event-time">11:30 AM</p>
-            <h3>Haldi</h3>
+            <h4>Haldi</h4>
             <p>Golden hues, family blessings and a little mischief.</p>
           </article>
           <article class="event-card sangeet-card">
             <div class="event-art event-art-sangeet" aria-hidden="true"></div>
 
             <p class="event-time">7:00 PM</p>
-            <h3>Sangeet</h3>
+            <h4>Sangeet</h4>
             <p>A night of music, laughter and everyone’s favourite dance moves.</p>
           </article>
         </div>
-        <div class="event-day" id="day-16" hidden>
+        <div class="event-day" id="day-16">
+          <h3 class="event-date"><time datetime="2027-01-16">Saturday, 16 January</time></h3>
           <article class="event-card morning-card" data-groups="1 2">
             <div class="event-art event-art-tilak" aria-hidden="true"></div>
 
             <p class="event-time">12:00 PM</p>
-            <h3>Tilak & Saafa Bandhi</h3>
+            <h4>Tilak & Saafa Bandhi</h4>
             <p>Family blessings and colourful saafas set the celebrations in motion.</p>
             <p class="event-venue" data-venue-details hidden>
               <a data-venue="hotel" data-venue-short target="_blank" rel="noopener noreferrer"></a>
@@ -280,7 +256,7 @@
             <div class="event-art event-art-baraat" aria-hidden="true"></div>
 
             <p class="event-time">2:00 PM</p>
-            <h3>Baraat Departure</h3>
+            <h4>Baraat Departure</h4>
             <p>Dhol beats, dancing feet and a vintage ride in style.</p>
             <p class="event-venue" data-venue-details hidden>
               <a data-venue="hotel" data-venue-short data-groups="1 2" target="_blank" rel="noopener noreferrer"></a>
@@ -292,7 +268,7 @@
             <div class="event-art event-art-pheras" aria-hidden="true"></div>
 
             <p class="event-time">5:00 PM</p>
-            <h3>Vedic Pheras</h3>
+            <h4>Vedic Pheras</h4>
             <p>Under the mandap, a lifetime of togetherness begins.</p>
             <p class="event-venue" data-venue-details hidden>
               <a data-venue="wedding" data-venue-short target="_blank" rel="noopener noreferrer"></a>
@@ -302,18 +278,15 @@
             <div class="event-art event-art-jaimala" aria-hidden="true"></div>
 
             <p class="event-time">7:00 PM onwards</p>
-            <h3 data-groups="1 2">Jaimala & Dinner</h3>
+            <h4 data-groups="1 2">Jaimala & Dinner</h4>
             <p data-groups="1 2">Join us for the exchange of garlands and a celebratory dinner with family and friends.</p>
-            <h3 data-groups="3">Wedding Celebration</h3>
+            <h4 data-groups="3">Wedding Celebration</h4>
             <p data-groups="3">Join us for Jaimala and dinner as we celebrate Saksham and Ayushi.</p>
             <p class="event-venue" data-venue-details hidden>
               <a data-venue="wedding" data-venue-short target="_blank" rel="noopener noreferrer"></a>
             </p>
           </article>
         </div>
-        <p class="schedule-note" data-venue-pending>
-          Venue to be announced.
-        </p>
       </section>
 
       <section

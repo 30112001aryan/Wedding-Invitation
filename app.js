@@ -115,8 +115,6 @@ if (typeof document !== "undefined") {
   document.querySelectorAll("[data-groups]").forEach((element) => {
     element.hidden = !element.dataset.groups.split(" ").includes(String(guestGroup));
   });
-  document.querySelector(".day-switch").hidden = guestGroup !== 1;
-  document.getElementById("single-day").hidden = guestGroup === 1;
   if (guestGroup === 3) {
     document.getElementById("venue-map-label").textContent = "Your way to the wedding";
   }
@@ -255,21 +253,6 @@ if (typeof document !== "undefined") {
   };
   updateCountdown();
   setInterval(updateCountdown, 30_000);
-
-  const selectDay = (day) => {
-    document.querySelectorAll("[data-day]").forEach((item) => {
-      const active = item.dataset.day === day;
-      item.classList.toggle("active", active);
-      item.setAttribute("aria-pressed", String(active));
-    });
-    document.querySelectorAll(".event-day").forEach((panel) => {
-      panel.hidden = panel.id !== `day-${day}`;
-    });
-  };
-  document.querySelectorAll("[data-day]").forEach((button) => {
-    button.addEventListener("click", () => selectDay(guestGroup === 1 ? button.dataset.day : "16"));
-  });
-  selectDay(guestGroup === 1 ? "15" : "16");
 
   if (
     "IntersectionObserver" in window &&

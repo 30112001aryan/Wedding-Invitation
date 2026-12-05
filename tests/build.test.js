@@ -46,22 +46,22 @@ test("guest builds remove other events and lock preview overrides in both venue 
       assert.equal((calendar.match(/BEGIN:VEVENT/g) || []).length, group === 1 ? 2 : 1);
       assert.doesNotMatch(html + calendar, /Mayra|Meh(?:a|e)ndi|Tel Baan|2:15 PM/);
       assert.match(html, /<strong>Mrs\. Mithlesh Rajendar Agarwal<\/strong> invites/);
-      assert.match(html, /<strong>Saksham<\/strong>, son of Pankaj Agarwal and Ritu Agarwal/);
-      assert.match(html, /<strong>Ayushi<\/strong>, daughter of Suresh Kumar Gupta and Nirmal Gupta/);
+      assert.match(html, /class="hero-host">\s*<strong>Mrs\. Mithlesh Rajendar Agarwal<\/strong>/);
+      assert.match(html, /<h2>Saksham<\/h2>\s*<p><span>Son of<\/span>\s*<strong>Pankaj Agarwal and Ritu Agarwal<\/strong>/);
+      assert.match(html, /<h2>Ayushi<\/h2>\s*<p><span>Daughter of<\/span>\s*<strong>Suresh Kumar Gupta and Nirmal Gupta<\/strong>/);
       const eveningTitle = group === 3 ? "Wedding Celebration" : "Jaimala & Dinner";
-      assert.ok(new RegExp('<p class="event-time">7:00 PM onwards</p>\\s*<h3[^>]*>' + eveningTitle + '</h3>').test(html));
+      assert.ok(new RegExp('<p class="event-time">7:00 PM onwards</p>\\s*<h4[^>]*>' + eveningTitle + '</h4>').test(html));
       if (group === 1) {
-        assert.match(html, /<h3>Haldi<\/h3>/);
+        assert.match(html, /<h4>Haldi<\/h4>/);
         assert.match(calendar, /Haldi at 11:30 AM/);
       } else {
         assert.doesNotMatch(html, /Haldi|Mehandi|Sangeet|15 January|15 & 16|Two days\./);
         assert.doesNotMatch(calendar, /DTSTART;VALUE=DATE:20270115/);
-        assert.match(html, /id="day-16">/);
       }
       if (group === 3) {
         assert.doesNotMatch(html + js + calendar, /Tilak|Saafa|Madhuban|Welcomhotel|Baraat|Pheras|Seven vows|hotel-stay-form|forms\.gle/);
         assert.match(html, /Your presence and blessings would mean so much to us/);
-        assert.match(html, /<h3[^>]*>Wedding Celebration<\/h3>\s*<p[^>]*>Join us for Jaimala and dinner/);
+        assert.match(html, /<h4[^>]*>Wedding Celebration<\/h4>\s*<p[^>]*>Join us for Jaimala and dinner/);
         assert.match(calendar, /DTSTART:20270116T133000Z/);
         assert.match(calendar, /SUMMARY:Saksham & Ayushi - Wedding Celebration/);
         assert.match(calendar, /DESCRIPTION:Jaimala & Dinner from 7:00 PM IST/);
@@ -70,12 +70,17 @@ test("guest builds remove other events and lock preview overrides in both venue 
       } else {
         assert.match(html, /id="hotel-stay-form"/);
         assert.match(html, /One submission per family or travelling group/);
-        assert.match(html, /<p class="event-time">12:00 PM<\/p>\s*<h3>Tilak & Saafa Bandhi<\/h3>/);
-        assert.match(html, /<p class="event-time">2:00 PM<\/p>\s*<h3>Baraat Departure<\/h3>/);
-        assert.match(html, /<h3>Vedic Pheras<\/h3>/);
+        assert.match(html, /<p class="event-time">12:00 PM<\/p>\s*<h4>Tilak & Saafa Bandhi<\/h4>/);
+        assert.match(html, /<p class="event-time">2:00 PM<\/p>\s*<h4>Baraat Departure<\/h4>/);
+        assert.match(html, /<h4>Vedic Pheras<\/h4>/);
         assert.match(calendar, /Vedic Pheras/);
       }
+      assert.doesNotMatch(html, /day-switch|data-day=/);
+      const days = [...html.matchAll(/<div class="event-day" id="(day-\d+)"([^>]*)>/g)];
+      assert.deepEqual(days.map(([, id]) => id), group === 1 ? ["day-15", "day-16"] : ["day-16"]);
+      for (const [, , attrs] of days) assert.doesNotMatch(attrs, /\bhidden\b/);
       if (announced) {
+        assert.doesNotMatch(html, /Venue to be announced/);
         assert.match(html, /Regal Manor by Grand Dream/);
         assert.equal(existsSync(join(directory, "venue-map.js")), true);
         assert.deepEqual(Object.keys(built.venues), group === 3 ? ["wedding"] : ["hotel", "wedding"]);

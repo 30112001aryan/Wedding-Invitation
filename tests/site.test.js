@@ -107,7 +107,7 @@ test("family contacts and community are shared, while the hotel form is limited 
 
 test("the full invitation uses the latest six events and correct venue assignments", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  const events = [...html.matchAll(/<p class="event-time">([^<]+)<\/p>\s*<h3[^>]*>([^<]+)<\/h3>/g)];
+  const events = [...html.matchAll(/<p class="event-time">([^<]+)<\/p>\s*<h4[^>]*>([^<]+)<\/h4>/g)];
   assert.deepEqual(events.map(([, time, title]) => [time, title]), [
     ["11:30 AM", "Haldi"],
     ["7:00 PM", "Sangeet"],
@@ -134,7 +134,7 @@ test("the full invitation uses the latest six events and correct venue assignmen
   assert.match(html, /<article class="event-card pheras-card" data-groups="1 2">/);
   assert.match(baraat, /data-venue="hotel" data-venue-short data-groups="1 2"/);
   assert.match(baraat, /<span aria-label="to" data-groups="1 2">/);
-  assert.match(html, /id="day-15">\s*<p class="day-venue" data-venue-details hidden>\s*<a data-venue="hotel"/);
+  assert.match(html, /id="day-15" data-groups="1">\s*<h3 class="event-date">.*<\/h3>\s*<p class="day-venue" data-venue-details hidden>\s*<a data-venue="hotel"/);
   for (const [, key] of html.matchAll(/data-venue="([^"]+)"/g)) assert.ok(venues[key]);
   assert.match(html, /data-venue-pending>\s*Venue to be announced\./);
 });

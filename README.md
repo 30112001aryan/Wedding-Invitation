@@ -29,7 +29,7 @@ location.reload();
 - **`guestGroup`: `"3"`** — 16 January, Jaimala & Dinner from **7:00 PM onwards** at Regal Manor. Venue names and maps follow `showVenues`.
 - **`showVenues`: `"true"` / `"false"`** — show the venue names and maps, or “Venue to be announced”.
 
-Reload after changing a value. The selected group also updates the date wording, day controls, venue cards and calendar download. These settings are stored for the current tab and origin; they do not update the deployed website or another guest's browser. They are preview controls, not access restrictions. Separate deployments remain a later task.
+Reload after changing a value. The selected group updates the schedule, venue cards and calendar download for the current tab and origin. The Cloudflare guest versions are built and deployed separately.
 
 To return to the code defaults (Group 1, venues unannounced):
 
@@ -44,7 +44,7 @@ location.reload();
 - Custom Doon Valley watercolor, existing family monogram and locally hosted editorial fonts.
 - One real engagement portrait in an arched frame with a gentle zoom. A single faded Dehradun panorama sits behind the guest notes, combining Clock Tower, FRI, IMA's Chetwode Hall and Mindrolling's Great Stupa and Buddha statue. The separate landmark section has been removed to shorten the invitation.
 - Gentle entry animation, drifting petals, scroll reveals and reduced-motion support.
-- Day selectors, India-time countdown and a single calendar download.
+- A scrolling schedule, India-time countdown and a single calendar download.
 - Watercolor ceremony motifs, a decorated vintage car for the Baraat and an Aipan-inspired closing accent.
 - Dedicated mobile mandap artwork that keeps the full pavilion visible.
 - A full-screen Pahadi timber doorway opens when guests click the wax seal bearing the family's supplied monogram. The carved frame follows the screen edges, the names use Cormorant Semibold Italic, and the ivory family message sits inside the lower door panel. A synchronized camera and doorway aperture reveal the invitation through the opening. Completion follows the native animations rather than a fixed timeout. The tap starts the music with a four-second fade-in; a small speaker icon then controls mute/unmute. The locally hosted 80-second middle excerpt has reduced volume and four-second fades. Source and licence are in `assets/artwork-credits.txt`.
