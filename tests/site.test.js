@@ -152,7 +152,7 @@ test("the doorway reveal centres its opening and fills portrait and wide screens
   }
 });
 
-test("music waits for the invitation seal and retains an accessible speaker control", () => {
+test("music waits for the invitation seal and retains an accessible music-note control", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const audio = html.match(/<audio\b[^>]*>/)?.[0];
   assert.ok(audio);
@@ -164,6 +164,7 @@ test("music waits for the invitation seal and retains an accessible speaker cont
   assert.match(html, /class="seal-logo"[^>]*>[\s\S]*?assets\/monogram-transparent\.png/);
   assert.match(html, /aria-controls="invitation-music"/);
   assert.match(html, /aria-label="Unmute music"/);
+  assert.match(html, /class="music-note"/);
   assert.match(html, /class="sound-off"/);
   assert.ok(readFileSync(new URL("../assets/wedding-instrumental.m4a", import.meta.url)).length > 0);
 });

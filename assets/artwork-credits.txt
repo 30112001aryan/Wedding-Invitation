@@ -87,6 +87,6 @@ BACKGROUND MUSIC
 "Seetha Kalyana Vibhogame" violin instrumental fusion, performed and
 produced by Nidhin Raj for Ragafy Studios.
 Recording reference: https://www.youtube.com/watch?v=Wxt1w3teqfA
-Local preview uses the supplied MP3, excerpted from 2:23–3:43 with
-adjusted loudness, short fades and AAC encoding.
+The invitation plays 80 seconds of the supplied MP3 starting at 0:18.72,
+just after the opening pause, with adjusted loudness and a short fade-out.
 Website asset: wedding-instrumental.m4a

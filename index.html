@@ -42,7 +42,7 @@
     <link rel="preload" href="assets/doon-valley-at-dusk.webp" as="image" />
     <link rel="preload" href="assets/fonts/cormorant-italic-semibold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="styles.css?v=20261206-door-reveal" />
+    <link rel="stylesheet" href="styles.css?v=20261206-guest-polish" />
     <script src="app.js?v=20261206-door-reveal" type="module"></script>
   </head>
   <body>
@@ -99,7 +99,7 @@
           <div class="hero-content">
             <p class="hero-host">
               <strong>Mrs. Mithlesh Rajendar Agarwal</strong>
-              <span>invites you to celebrate the wedding of</span>
+              <span>invites you to the wedding of</span>
             </p>
             <h1 id="couple-names" class="hero-title" tabindex="-1">Saksham & Ayushi</h1>
             <div class="hero-couple">
@@ -114,15 +114,11 @@
               </hgroup>
             </div>
             <div class="hero-date">
-              <span>Saturday</span><strong>16 January 2027</strong
-              ><span>Dehradun, India</span>
+              <strong><time datetime="2027-01-16">16 January 2027</time></strong>
+              <span>Dehradun</span>
             </div>
-            <a class="invitation-link" href="#celebrations">
-              <span>Explore the celebrations</span>
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
-            </a>
           </div>
-          <figure class="couple-portrait">
+          <div class="couple-portrait">
             <div class="portrait-frame">
               <img
                 src="assets/saksham-ayushi-portrait.jpg"
@@ -131,7 +127,11 @@
                 alt="Saksham and Ayushi standing together in their engagement outfits"
               />
             </div>
-          </figure>
+            <a class="invitation-link" href="#celebrations">
+              <span>Explore the celebrations</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -292,7 +292,8 @@
             <p>
               You can reach Dehradun via <strong>Jolly Grant Airport</strong> or
               <strong>Dehradun Railway Station</strong>. Cabs are easily available
-              from both locations to the venue.
+              at both, and you can also book a ride through <strong>Uber</strong>
+              or <strong>Rapido</strong>.
             </p>
           </article>
           <article class="guide-note reveal">
@@ -403,7 +404,7 @@
       <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
     </footer>
     <audio id="invitation-music" preload="auto" loop playsinline controls>
-      <source src="assets/wedding-instrumental.m4a?v=20261206-violin" type="audio/mp4" />
+      <source src="assets/wedding-instrumental.m4a?v=20261206-violin-after-pause" type="audio/mp4" />
     </audio>
     <button
       class="music-toggle"
@@ -416,9 +417,12 @@
       hidden
     >
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M11 5 6 9H3v6h3l5 4V5Z" />
-        <path class="sound-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" />
-        <path class="sound-off" d="m16 9 5 6m0-6-5 6" />
+        <g class="music-note">
+          <path d="M9 18V6l11-3v12M9 9l11-3" />
+          <ellipse cx="6" cy="18" rx="3" ry="2.5" />
+          <ellipse cx="17" cy="15" rx="3" ry="2.5" />
+        </g>
+        <path class="sound-off" d="M3 3l18 18" />
       </svg>
     </button>
   </body>
