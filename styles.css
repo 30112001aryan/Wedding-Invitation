@@ -229,6 +229,30 @@ p {
   opacity: .68;
   mask-image: linear-gradient(transparent, #0006 34%, #000 76%);
 }
+.hero-vines {
+  position: absolute;
+  inset: 90px 0 auto;
+  z-index: -1;
+  height: clamp(260px, 30vw, 450px);
+  opacity: .38;
+  pointer-events: none;
+}
+.hero-vines::before,
+.hero-vines::after {
+  --vine-side: left;
+  --vine-fade: radial-gradient(ellipse 100% 61% at var(--vine-side) 36%, #000 15%, transparent 100%);
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: min(23vw, 330px);
+  background: url("assets/dehradun-watercolor.jpg") var(--vine-side) top / clamp(1500px, 135vw, 2200px) auto no-repeat;
+  -webkit-mask-image: var(--vine-fade);
+  mask-image: var(--vine-fade);
+}
+.hero-vines::after {
+  --vine-side: right;
+  inset-inline: auto 0;
+}
 .hero-inner {
   display: grid;
   width: min(100%, 1170px);
@@ -237,8 +261,30 @@ p {
   align-items: center;
 }
 .hero-content {
+  position: relative;
+  isolation: isolate;
   min-width: 0;
   animation: rise-in .8s .32s both;
+}
+.hero-content::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -30px -18px;
+  background: radial-gradient(ellipse at 50% 48%, #e4b0af4d, #f6deca29 52%, transparent 74%);
+  pointer-events: none;
+}
+.hero-couple::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 47% auto auto 50%;
+  width: clamp(124px, 20vw, 200px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: url("assets/monogram-transparent.png") center / contain no-repeat;
+  opacity: .09;
+  pointer-events: none;
 }
 .hero-host {
   max-width: 430px;
@@ -254,6 +300,17 @@ p {
   display: block;
   margin-top: 8px;
   font: italic 500 18px/1.25 var(--serif);
+}
+.hero-host::after {
+  content: "";
+  display: block;
+  width: 82px;
+  height: 5px;
+  margin: 13px auto 0;
+  background:
+    radial-gradient(circle, #ad7b39 0 2px, transparent 2.5px) center / 7px 5px no-repeat,
+    linear-gradient(90deg, transparent, #b18a55) left center / 33px 1px no-repeat,
+    linear-gradient(90deg, #b18a55, transparent) right center / 33px 1px no-repeat;
 }
 .hero-title {
   position: absolute;
@@ -1391,6 +1448,17 @@ footer a span {
     background-image: url("assets/dehradun-mobile.jpg");
     opacity: .96;
     mask-image: linear-gradient(#000 56%, transparent);
+  }
+  .hero-vines {
+    inset-block-start: 61px;
+    height: 250px;
+    opacity: .30;
+  }
+  .hero-vines::before,
+  .hero-vines::after {
+    width: min(17vw, 94px);
+    background-image: url("assets/dehradun-mobile.jpg");
+    background-size: 775px auto;
   }
   .hero-inner {
     grid-template-columns: 1fr;

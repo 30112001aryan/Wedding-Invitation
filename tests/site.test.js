@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
-import { remainingTime, guestName, weddingDay, openingGeometry, SHOW_VENUES, venues, setVenueVisibility, GUEST_GROUP, readInviteSettings, calendarForGroup } from "../app.js";
+import { remainingTime, guestName, weddingDay, openingGeometry, SHOW_VENUES, venues, setVenueVisibility, GUEST_GROUP, readInviteSettings, calendarForGroup, pauseMusicInBackground } from "../app.js";
 
 test("console preview settings accept all three groups and handle invalid or blocked storage", () => {
   assert.deepEqual(readInviteSettings(), { guestGroup: GUEST_GROUP, showVenues: SHOW_VENUES });
@@ -167,6 +167,63 @@ test("music waits for the invitation seal and retains an accessible music-note c
   assert.match(html, /class="music-note"/);
   assert.match(html, /class="sound-off"/);
   assert.ok(readFileSync(new URL("../assets/wedding-instrumental.m4a", import.meta.url)).length > 0);
+});
+
+test("music only resumes after leaving if it was playing with sound on", async () => {
+  let focused = true;
+  const page = Object.assign(new EventTarget(), {
+    hidden: false,
+    hasFocus: () => focused,
+    defaultView: new EventTarget(),
+  });
+  const music = {
+    paused: true,
+    muted: false,
+    playCount: 0,
+    async play() {
+      this.playCount += 1;
+      this.paused = false;
+    },
+    pause() {
+      this.paused = true;
+    },
+  };
+  pauseMusicInBackground(page, music, assert.fail);
+  const setHidden = (hidden) => {
+    page.hidden = hidden;
+    page.dispatchEvent(new Event("visibilitychange"));
+  };
+
+  setHidden(true);
+  setHidden(false);
+  assert.equal(music.playCount, 0);
+
+  await music.play();
+  setHidden(true);
+  page.defaultView.dispatchEvent(new Event("pagehide"));
+  page.defaultView.dispatchEvent(new Event("pageshow"));
+  assert.equal(music.paused, true);
+  assert.equal(music.playCount, 1);
+  setHidden(false);
+  assert.equal(music.paused, false);
+  assert.equal(music.playCount, 2);
+
+  focused = false;
+  page.defaultView.dispatchEvent(new Event("blur"));
+  assert.equal(music.paused, true);
+  page.defaultView.dispatchEvent(new Event("pageshow"));
+  assert.equal(music.paused, true);
+  focused = true;
+  page.defaultView.dispatchEvent(new Event("focus"));
+  assert.equal(music.paused, false);
+  assert.equal(music.playCount, 3);
+
+  music.muted = true;
+  setHidden(true);
+  setHidden(false);
+  assert.equal(music.muted, true);
+  assert.equal(music.paused, true);
+  assert.equal(music.playCount, 3);
 });
 
 test("countdown uses the India wedding date and stops at zero", () => {

@@ -107,6 +107,28 @@ export function openingGeometry(rect, width, height) {
   };
 }
 
+export function pauseMusicInBackground(page, music, syncMusic) {
+  let resumeOnReturn = false;
+  const pauseMusic = () => {
+    if (music.paused) return;
+    resumeOnReturn = !music.muted;
+    music.pause();
+  };
+  const resumeMusic = () => {
+    if (page.hidden || !page.hasFocus() || !resumeOnReturn) return;
+    resumeOnReturn = false;
+    if (!music.muted) music.play().catch(syncMusic);
+  };
+  page.addEventListener("visibilitychange", () => {
+    if (page.hidden) pauseMusic();
+    else resumeMusic();
+  });
+  page.defaultView.addEventListener("pagehide", pauseMusic);
+  page.defaultView.addEventListener("pageshow", resumeMusic);
+  page.defaultView.addEventListener("blur", pauseMusic);
+  page.defaultView.addEventListener("focus", resumeMusic);
+}
+
 if (typeof document !== "undefined") {
   const { guestGroup, showVenues } = readInviteSettings();
   // PREVIEW_ONLY_START
@@ -175,6 +197,7 @@ if (typeof document !== "undefined") {
   };
   music.controls = false;
   syncMusic();
+  pauseMusicInBackground(document, music, syncMusic);
   for (const event of ["playing", "pause", "volumechange", "error"]) {
     music.addEventListener(event, syncMusic);
   }
