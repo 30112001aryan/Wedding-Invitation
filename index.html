@@ -31,7 +31,7 @@
       rel="canonical"
       href="https://30112001aryan.github.io/Wedding-Invitation/"
     />
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/wedding-favicon.png" type="image/png" sizes="64x64" />
     <link
       rel="preload"
       href="assets/fonts/cormorant-1.woff2"
@@ -39,47 +39,33 @@
       type="font/woff2"
       crossorigin
     />
-    <link
-      rel="preload"
-      href="assets/dehradun-watercolor.jpg"
-      as="image"
-      media="(min-width: 761px)"
-      fetchpriority="high"
-    />
-    <link
-      rel="preload"
-      href="assets/dehradun-mobile.jpg"
-      as="image"
-      media="(max-width: 760px)"
-      fetchpriority="high"
-    />
-    <link rel="preload" href="assets/pahadi-doorway.jpg" as="image" />
+    <link rel="preload" href="assets/doon-valley-at-dusk.webp" as="image" />
     <link rel="preload" href="assets/fonts/cormorant-italic-semibold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="styles.css?v=20261205-paired-families" />
-    <script src="app.js?v=20261205-family-schedule" type="module"></script>
+    <link rel="stylesheet" href="styles.css?v=20261206-door-reveal" />
+    <script src="app.js?v=20261206-door-reveal" type="module"></script>
   </head>
   <body>
     <dialog class="welcome-cover" id="welcome-cover" aria-label="A wedding invitation from Saksham and Ayushi">
       <div class="cover-backdrop" aria-hidden="true"></div>
       <div class="jharokha-stage">
-        <div class="jharokha-frame" aria-hidden="true"></div>
-        <div class="jharokha-door jharokha-left" aria-hidden="true"><img src="assets/pahadi-doorway.jpg" alt="" /></div>
-        <div class="jharokha-door jharokha-right" aria-hidden="true"><img src="assets/pahadi-doorway.jpg" alt="" /></div>
-        <div class="welcome-address">
-          <p class="eyebrow">You’re invited</p>
-          <h2><span>Saksham</span> <em>&</em> <span>Ayushi</span></h2>
-          <p class="welcome-date">
-            <span>16 January 2027</span>
-            <span class="welcome-date-divider" aria-hidden="true">·</span>
-            <span>Dehradun</span>
-          </p>
+        <div class="jharokha-opening" aria-hidden="true">
+          <div class="jharokha-frame"></div>
+          <div class="jharokha-door jharokha-left"><img src="assets/pahadi-doorway.jpg" alt="" /></div>
+          <div class="jharokha-door jharokha-right"><img src="assets/pahadi-doorway.jpg" alt="" /></div>
         </div>
-        <button class="welcome-seal" id="open-invitation" type="button" autofocus>
-          <span class="seal-logo" aria-hidden="true"><img src="assets/monogram-transparent.png" alt="" /></span>
-          <span class="seal-label">Open invitation</span>
-        </button>
-        <p class="welcome-recipient" id="cover-recipient">For our family & friends</p>
+        <div class="welcome-content">
+          <div class="welcome-address">
+            <p class="eyebrow">You’re invited</p>
+            <h2><span>Saksham</span> <em>&</em> <span>Ayushi</span></h2>
+            <p class="welcome-date"><time datetime="2027-01-16">16 January 2027</time><span aria-hidden="true">·</span>Dehradun</p>
+          </div>
+          <button class="welcome-seal" id="open-invitation" type="button" autofocus>
+            <span class="seal-logo" aria-hidden="true"><img src="assets/monogram-transparent.png" alt="" /></span>
+            <span class="seal-label">Open invitation</span>
+          </button>
+          <p class="welcome-recipient" id="cover-recipient">For our family & friends</p>
+        </div>
       </div>
     </dialog>
     <a class="skip-link" href="#main">Skip to invitation</a>
@@ -106,43 +92,47 @@
     <main id="main">
       <section class="hero" id="home" aria-labelledby="couple-names">
         <div class="hero-art" aria-hidden="true"></div>
-        <div class="hero-frame" aria-hidden="true"></div>
         <div class="petals" aria-hidden="true">
           <i></i><i></i><i></i><i></i><i></i><i></i>
         </div>
-        <div class="hero-content">
-          <p class="hero-host">
-            <strong>Mrs. Mithlesh Rajendar Agarwal</strong>
-            <span>invites you to celebrate the wedding of</span>
-          </p>
-          <h1 id="couple-names" class="hero-title" tabindex="-1">Saksham & Ayushi</h1>
-          <div class="hero-couple">
-            <hgroup class="hero-person">
-              <h2>Saksham</h2>
-              <p><span>Son of</span> <strong>Pankaj Agarwal and Ritu Agarwal</strong></p>
-            </hgroup>
-            <span class="hero-ampersand" aria-hidden="true">&</span>
-            <hgroup class="hero-person">
-              <h2>Ayushi</h2>
-              <p><span>Daughter of</span> <strong>Suresh Kumar Gupta and Nirmal Gupta</strong></p>
-            </hgroup>
+        <div class="hero-inner">
+          <div class="hero-content">
+            <p class="hero-host">
+              <strong>Mrs. Mithlesh Rajendar Agarwal</strong>
+              <span>invites you to celebrate the wedding of</span>
+            </p>
+            <h1 id="couple-names" class="hero-title" tabindex="-1">Saksham & Ayushi</h1>
+            <div class="hero-couple">
+              <hgroup class="hero-person">
+                <h2>Saksham</h2>
+                <p><span>Son of</span> <strong>Ritu Agarwal and Pankaj Agarwal</strong></p>
+              </hgroup>
+              <span class="hero-ampersand" aria-hidden="true">&</span>
+              <hgroup class="hero-person">
+                <h2>Ayushi</h2>
+                <p><span>Daughter of</span> <strong>Nirmal Gupta and Suresh Kumar Gupta</strong></p>
+              </hgroup>
+            </div>
+            <div class="hero-date">
+              <span>Saturday</span><strong>16 January 2027</strong
+              ><span>Dehradun, India</span>
+            </div>
+            <a class="invitation-link" href="#celebrations">
+              <span>Explore the celebrations</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
+            </a>
           </div>
-          <div class="hero-date">
-            <span>Saturday</span><strong>16 January 2027</strong
-            ><span>Dehradun, India</span>
-          </div>
-          <a class="invitation-link" href="#invitation">
-            <span>You’re invited</span>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
-          </a>
+          <figure class="couple-portrait">
+            <div class="portrait-frame">
+              <img
+                src="assets/saksham-ayushi-portrait.jpg"
+                width="853"
+                height="1280"
+                alt="Saksham and Ayushi standing together in their engagement outfits"
+              />
+            </div>
+          </figure>
         </div>
-        <a class="scroll-cue" href="#invitation"
-          ><span>Let the celebrations unfold</span
-          ><span class="scroll-line" aria-hidden="true"></span
-        ></a>
-        <span class="hero-side-note" aria-hidden="true"
-          >A WINTER WEDDING IN THE DOON VALLEY</span
-        >
       </section>
 
       <div class="countdown-band">
@@ -162,7 +152,6 @@
           <b aria-hidden="true">:</b>
           <div><span id="minutes">—</span><small>Minutes</small></div>
         </div>
-        <span class="countdown-flower" aria-hidden="true">✳</span>
       </div>
 
       <section
@@ -170,18 +159,7 @@
         id="invitation"
         aria-labelledby="invitation-title"
       >
-        <figure class="couple-portrait reveal">
-          <div class="portrait-frame">
-            <img
-              src="assets/saksham-ayushi-portrait.jpg"
-              width="853"
-              height="1280"
-              loading="lazy"
-              decoding="async"
-              alt="Saksham and Ayushi standing together in their engagement outfits"
-            />
-          </div>
-        </figure>
+        <img class="invitation-art" src="assets/garhwali-wedding-courtyard.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" />
         <div class="invitation-copy reveal">
           <p class="eyebrow">The invitation</p>
           <p class="guest-greeting" id="guest-greeting">
@@ -226,65 +204,71 @@
             <a data-venue="hotel" target="_blank" rel="noopener noreferrer"></a>
           </p>
           <article class="event-card haldi-card">
-            <div class="event-art event-art-haldi" aria-hidden="true"></div>
-
-            <p class="event-time">11:30 AM</p>
-            <h4>Haldi</h4>
-            <p>Golden hues, family blessings and a little mischief.</p>
+            <img class="event-art event-art-haldi" src="assets/event-haldi.webp" width="960" height="640" alt="" loading="lazy" decoding="async" />
+            <div class="event-copy">
+              <p class="event-time">11:30 AM</p>
+              <h4>Haldi</h4>
+              <p>Golden hues, family blessings and a little mischief.</p>
+            </div>
           </article>
           <article class="event-card sangeet-card">
-            <div class="event-art event-art-sangeet" aria-hidden="true"></div>
-
-            <p class="event-time">7:00 PM</p>
-            <h4>Sangeet</h4>
-            <p>A night of music, laughter and everyone’s favourite dance moves.</p>
+            <img class="event-art event-art-sangeet" src="assets/event-sangeet.webp" width="960" height="640" alt="" loading="lazy" decoding="async" />
+            <div class="event-copy">
+              <p class="event-time">7:00 PM</p>
+              <h4>Sangeet</h4>
+              <p>A night of music, laughter and everyone’s favourite dance moves.</p>
+            </div>
           </article>
         </div>
         <div class="event-day" id="day-16">
           <h3 class="event-date"><time datetime="2027-01-16">Saturday, 16 January</time></h3>
           <article class="event-card morning-card" data-groups="1 2">
-            <div class="event-art event-art-tilak" aria-hidden="true"></div>
-
-            <p class="event-time">12:00 PM</p>
-            <h4>Tilak & Saafa Bandhi</h4>
-            <p>Family blessings and colourful saafas set the celebrations in motion.</p>
-            <p class="event-venue" data-venue-details hidden>
-              <a data-venue="hotel" data-venue-short target="_blank" rel="noopener noreferrer"></a>
-            </p>
+            <img class="event-art event-art-tilak" src="assets/event-tilak.webp" width="960" height="640" alt="" loading="lazy" decoding="async" />
+            <div class="event-copy">
+              <p class="event-time">12:00 PM</p>
+              <h4>Tilak & Saafa Bandhi</h4>
+              <p>Family blessings and colourful saafas set the celebrations in motion.</p>
+              <p class="event-venue" data-venue-details hidden>
+                <a data-venue="hotel" data-venue-short target="_blank" rel="noopener noreferrer"></a>
+              </p>
+            </div>
           </article>
           <article class="event-card baraat-card" data-groups="1 2">
-            <div class="event-art event-art-baraat" aria-hidden="true"></div>
-
-            <p class="event-time">2:00 PM</p>
-            <h4>Baraat Departure</h4>
-            <p>Dhol beats, dancing feet and a vintage ride in style.</p>
-            <p class="event-venue" data-venue-details hidden>
-              <a data-venue="hotel" data-venue-short data-groups="1 2" target="_blank" rel="noopener noreferrer"></a>
-              <span aria-label="to" data-groups="1 2">→</span>
-              <a data-venue="wedding" data-venue-short target="_blank" rel="noopener noreferrer"></a>
-            </p>
+            <img class="event-art event-art-baraat" src="assets/event-baraat.webp" width="960" height="640" alt="" loading="lazy" decoding="async" />
+            <div class="event-copy">
+              <p class="event-time">2:00 PM</p>
+              <h4>Baraat Departure</h4>
+              <p>Dhol beats, dancing feet and a vintage ride in style.</p>
+              <p class="event-venue" data-venue-details hidden>
+                <a data-venue="hotel" data-venue-short data-groups="1 2" target="_blank" rel="noopener noreferrer"></a>
+                <span aria-label="to" data-groups="1 2">→</span>
+                <a data-venue="wedding" data-venue-short target="_blank" rel="noopener noreferrer"></a>
+              </p>
+            </div>
           </article>
           <article class="event-card pheras-card" data-groups="1 2">
-            <div class="event-art event-art-pheras" aria-hidden="true"></div>
-
-            <p class="event-time">5:00 PM</p>
-            <h4>Vedic Pheras</h4>
-            <p>Under the mandap, a lifetime of togetherness begins.</p>
-            <p class="event-venue" data-venue-details hidden>
-              <a data-venue="wedding" data-venue-short target="_blank" rel="noopener noreferrer"></a>
-            </p>
+            <img class="event-art event-art-pheras" src="assets/event-pheras.webp" width="960" height="640" alt="" loading="lazy" decoding="async" />
+            <div class="event-copy">
+              <p class="event-time">5:00 PM</p>
+              <h4>Vedic Pheras</h4>
+              <p>Under the mandap, a lifetime of togetherness begins.</p>
+              <p class="event-venue" data-venue-details hidden>
+                <a data-venue="wedding" data-venue-short target="_blank" rel="noopener noreferrer"></a>
+              </p>
+            </div>
           </article>
           <article class="event-card dinner-card">
-            <div class="event-art event-art-jaimala" aria-hidden="true"></div>
-
-            <p class="event-time">7:00 PM onwards</p>
-            <h4 data-groups="1 2">Jaimala & Dinner</h4>
-            <p data-groups="1 2">Join us for the exchange of garlands and a celebratory dinner with family and friends.</p>
-            <h4 data-groups="3">Wedding Celebration</h4>
-            <p data-groups="3">Join us for Jaimala and dinner as we celebrate Saksham and Ayushi.</p>
-            <p class="event-venue" data-venue-details hidden>
-              <a data-venue="wedding" data-venue-short target="_blank" rel="noopener noreferrer"></a>
-            </p>
+            <img class="event-art event-art-jaimala" src="assets/event-jaimala.webp" width="960" height="640" alt="" loading="lazy" decoding="async" />
+            <div class="event-copy">
+              <p class="event-time">7:00 PM onwards</p>
+              <h4 data-groups="1 2">Jaimala & Dinner</h4>
+              <p data-groups="1 2">Join us for the exchange of garlands and a celebratory dinner with family and friends.</p>
+              <h4 data-groups="3">Wedding Celebration</h4>
+              <p data-groups="3">Join us for Jaimala and dinner as we celebrate Saksham and Ayushi.</p>
+              <p class="event-venue" data-venue-details hidden>
+                <a data-venue="wedding" data-venue-short target="_blank" rel="noopener noreferrer"></a>
+              </p>
+            </div>
           </article>
         </div>
       </section>
@@ -306,8 +290,9 @@
           <article class="guide-note reveal">
             <h3>Getting here</h3>
             <p>
-              Fly to <strong>Jolly Grant Airport</strong> or arrive at
-              <strong>Dehradun Railway Station</strong>.
+              You can reach Dehradun via <strong>Jolly Grant Airport</strong> or
+              <strong>Dehradun Railway Station</strong>. Cabs are easily available
+              from both locations to the venue.
             </p>
           </article>
           <article class="guide-note reveal">
@@ -363,40 +348,44 @@
             </symbol>
           </defs>
         </svg>
-        <div class="section-heading reveal">
+        <div class="family-heading reveal">
+          <img src="assets/monogram-transparent.png" width="64" height="64" alt="" loading="lazy" decoding="async" />
           <p class="eyebrow">From the groom’s family</p>
           <h2 id="family-help-title">Agarwal's</h2>
-          <p>For help or information, message us on WhatsApp.</p>
         </div>
-        <div class="contact-list">
-          <a class="contact-card" href="https://wa.me/919690307750" target="_blank" rel="noopener noreferrer" aria-label="Message Aryan on WhatsApp at +91 96903 07750">
-            <span class="help-icon whatsapp-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"/></svg></span>
-            <span class="contact-person"><strong>Aryan</strong><span>+91 96903 07750</span></span>
-            <span class="contact-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="contact-card" href="https://wa.me/916397594800" target="_blank" rel="noopener noreferrer" aria-label="Message Utkarsh on WhatsApp at +91 63975 94800">
-            <span class="help-icon whatsapp-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"/></svg></span>
-            <span class="contact-person"><strong>Utkarsh</strong><span>+91 63975 94800</span></span>
-            <span class="contact-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
-        <div class="guest-actions">
-          <a class="guest-action stay-action" id="hotel-stay-form" data-groups="1 2" href="https://forms.gle/VAR3Af6SZgJEPWGE7" target="_blank" rel="noopener noreferrer">
-            <span class="help-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-stay"/></svg></span>
-            <div class="guest-action-copy">
-              <h3>Hotel stay details</h3>
-              <p>One submission per family or travelling group, please.</p>
-              <span class="guest-action-label">Share stay details <span aria-hidden="true">↗</span></span>
-            </div>
-          </a>
-          <a class="guest-action community-action" id="wedding-community" href="https://chat.whatsapp.com/CBXDNhsAUNWJZnmJkjUycL" target="_blank" rel="noopener noreferrer">
-            <span class="help-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-community"/></svg></span>
-            <div class="guest-action-copy">
-              <h3>Stay in the loop</h3>
-              <p>Please join our wedding WhatsApp community for venue and celebration updates.</p>
-              <span class="guest-action-label">Join the community <span aria-hidden="true">↗</span></span>
-            </div>
-          </a>
+        <div class="family-details">
+          <div class="guest-actions">
+            <a class="guest-action stay-action" id="hotel-stay-form" data-groups="1 2" href="https://forms.gle/VAR3Af6SZgJEPWGE7" target="_blank" rel="noopener noreferrer">
+              <span class="help-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-stay"/></svg></span>
+              <div class="guest-action-copy">
+                <h3>Hotel stay details</h3>
+                <p>One submission per family or travelling group, please.</p>
+                <span class="guest-action-label">Share stay details <span aria-hidden="true">↗</span></span>
+              </div>
+            </a>
+            <a class="guest-action community-action" id="wedding-community" href="https://chat.whatsapp.com/CBXDNhsAUNWJZnmJkjUycL" target="_blank" rel="noopener noreferrer">
+              <span class="help-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-community"/></svg></span>
+              <div class="guest-action-copy">
+                <h3>Stay in the loop</h3>
+                <p>Please join our wedding WhatsApp community for venue and celebration updates.</p>
+                <span class="guest-action-label">Join the community <span aria-hidden="true">↗</span></span>
+              </div>
+            </a>
+          </div>
+          <div class="contact-list">
+            <h3>Need a hand?</h3>
+            <p>For help or information, message us on WhatsApp.</p>
+            <a class="contact-card" href="https://wa.me/919690307750" target="_blank" rel="noopener noreferrer" aria-label="Message Aryan on WhatsApp at +91 96903 07750">
+              <span class="help-icon whatsapp-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"/></svg></span>
+              <span class="contact-person"><strong>Aryan</strong><span>+91 96903 07750</span></span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-card" href="https://wa.me/916397594800" target="_blank" rel="noopener noreferrer" aria-label="Message Utkarsh on WhatsApp at +91 63975 94800">
+              <span class="help-icon whatsapp-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"/></svg></span>
+              <span class="contact-person"><strong>Utkarsh</strong><span>+91 63975 94800</span></span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -414,7 +403,7 @@
       <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
     </footer>
     <audio id="invitation-music" preload="auto" loop playsinline controls>
-      <source src="assets/wedding-instrumental.m4a" type="audio/mp4" />
+      <source src="assets/wedding-instrumental.m4a?v=20261206-violin" type="audio/mp4" />
     </audio>
     <button
       class="music-toggle"

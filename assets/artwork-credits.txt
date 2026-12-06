@@ -84,11 +84,9 @@ The seal uses the family's supplied monogram.jpg, cropped and tinted in CSS;
 the logo's shape has not been redrawn or altered with AI.
 
 BACKGROUND MUSIC
-"Bansuri Flute & Sitar – Bhairav Raga for Deep Relaxation" by boopul.
-Source: https://pixabay.com/music/meditationspiritual-bansuri-flute-amp-sitar-bhairav-raga-for-deep-relaxation-538695/
-Licensed under the Pixabay Content License, accessed 27 November 2026:
-https://pixabay.com/service/license-summary/
-Excerpt: 2:00–3:20, with reduced volume, four-second fades and AAC encoding.
+"Seetha Kalyana Vibhogame" violin instrumental fusion, performed and
+produced by Nidhin Raj for Ragafy Studios.
+Recording reference: https://www.youtube.com/watch?v=Wxt1w3teqfA
+Local preview uses the supplied MP3, excerpted from 2:23–3:43 with
+adjusted loudness, short fades and AAC encoding.
 Website asset: wedding-instrumental.m4a
-The source labels this track as AI generated. The music is incorporated
-into this invitation; it is not offered as a standalone music download.

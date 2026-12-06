@@ -145,8 +145,10 @@ test("the doorway reveal centres its opening and fills portrait and wide screens
     const reveal = openingGeometry(rect, width, height);
     assert.ok((rect.right - rect.left) * reveal.scale > width);
     assert.ok((rect.bottom - rect.top) * reveal.scale > height);
-    assert.equal((rect.left + rect.right) / 2 + reveal.x, width / 2);
-    assert.equal((rect.top + rect.bottom) / 2 + reveal.y, height / 2);
+    const centeredX = ((rect.left + rect.right) / 2 - width / 2) * reveal.scale + reveal.x;
+    const centeredY = ((rect.top + rect.bottom) / 2 - height / 2) * reveal.scale + reveal.y;
+    assert.ok(Math.abs(centeredX) < 0.01);
+    assert.ok(Math.abs(centeredY) < 0.01);
   }
 });
 

@@ -99,8 +99,8 @@ export function openingGeometry(rect, width, height) {
   };
   return {
     scale,
-    x: width / 2 - (rect.left + rect.right) / 2,
-    y: height / 2 - (rect.top + rect.bottom) / 2,
+    x: (width / 2 - (rect.left + rect.right) / 2) * scale,
+    y: (height / 2 - (rect.top + rect.bottom) / 2) * scale,
     keyframes: [rect, destination].map(({ left, top, right, bottom }) => ({
       clipPath: `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${left}px ${top}px, ${left}px ${bottom}px, ${right}px ${bottom}px, ${right}px ${top}px, ${left}px ${top}px)`,
     })),
@@ -173,7 +173,6 @@ if (typeof document !== "undefined") {
     musicToggle.setAttribute("aria-label", label);
     musicToggle.title = label;
   };
-  music.volume = 0.4;
   music.controls = false;
   syncMusic();
   for (const event of ["playing", "pause", "volumechange", "error"]) {
@@ -199,7 +198,8 @@ if (typeof document !== "undefined") {
       // Start within the seal's click so mobile browsers allow the audio.
       music.play().catch(syncMusic);
       openInvitation.disabled = true;
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches ||
+          typeof welcomeCover.animate !== "function") {
         welcomeCover.close();
         return;
       }
@@ -210,21 +210,18 @@ if (typeof document !== "undefined") {
       const geometry = openingGeometry({
         left: left.left, right: right.right, top: left.top, bottom: left.bottom,
       }, welcomeCover.clientWidth, welcomeCover.clientHeight);
-      const transform = new DOMMatrix(getComputedStyle(stage).transform);
-      const destination = transform.translate(geometry.x, geometry.y).scale(geometry.scale);
       const timing = {
-        duration: 2200, delay: 180, easing: "cubic-bezier(0.35, 0.02, 0.12, 1)", fill: "forwards",
+        delay: 390, duration: 1190, easing: "cubic-bezier(0.62, 0, 0.24, 1)", fill: "both",
       };
-      backdrop.style.clipPath = geometry.keyframes[0].clipPath;
       welcomeCover.classList.add("is-opening");
       const camera = stage.animate([
-        { transform: transform.toString() }, { transform: destination.toString() },
+        { transform: "translate(0px, 0px) scale(1)" },
+        { transform: `translate(${geometry.x}px, ${geometry.y}px) scale(${geometry.scale})` },
       ], timing);
       const reveal = backdrop.animate(geometry.keyframes, timing);
-      Promise.all([camera.finished, reveal.finished]).then(
-        () => welcomeCover.close(),
-        () => welcomeCover.close(),
-      );
+      Promise.allSettled([camera.finished, reveal.finished]).then(() => {
+        if (welcomeCover.open) welcomeCover.close();
+      });
     }, { once: true });
   } else {
     musicToggle.hidden = false;

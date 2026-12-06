@@ -43,12 +43,23 @@ test("guest builds remove other events and lock preview overrides in both venue 
       assert.match(html, /wa\.me\/919690307750/);
       assert.match(html, /app\.js\?v=[a-f0-9]{12}/);
       assert.equal((html.match(/class="event-card /g) || []).length, group === 1 ? 6 : group === 2 ? 4 : 1);
+      const eventImages = [...html.matchAll(/src="assets\/(event-[^"]+\.webp)"/g)];
+      const expectedImages = group === 3 ? ["jaimala"] : [
+        ...(group === 1 ? ["haldi", "sangeet"] : []),
+        "tilak", "baraat", "pheras", "jaimala",
+      ];
+      assert.deepEqual(eventImages.map(([, file]) => file), expectedImages.map((name) => `event-${name}.webp`));
+      for (const [, file] of eventImages) {
+        assert.ok(existsSync(join(directory, "assets", file)));
+      }
+      if (group !== 1) assert.ok(!existsSync(join(directory, "assets/event-haldi.webp")));
+      if (group === 3) assert.ok(!existsSync(join(directory, "assets/event-baraat.webp")));
       assert.equal((calendar.match(/BEGIN:VEVENT/g) || []).length, group === 1 ? 2 : 1);
       assert.doesNotMatch(html + calendar, /Mayra|Meh(?:a|e)ndi|Tel Baan|2:15 PM/);
       assert.match(html, /<strong>Mrs\. Mithlesh Rajendar Agarwal<\/strong> invites/);
       assert.match(html, /class="hero-host">\s*<strong>Mrs\. Mithlesh Rajendar Agarwal<\/strong>/);
-      assert.match(html, /<h2>Saksham<\/h2>\s*<p><span>Son of<\/span>\s*<strong>Pankaj Agarwal and Ritu Agarwal<\/strong>/);
-      assert.match(html, /<h2>Ayushi<\/h2>\s*<p><span>Daughter of<\/span>\s*<strong>Suresh Kumar Gupta and Nirmal Gupta<\/strong>/);
+      assert.match(html, /<h2>Saksham<\/h2>\s*<p><span>Son of<\/span>\s*<strong>Ritu Agarwal and Pankaj Agarwal<\/strong>/);
+      assert.match(html, /<h2>Ayushi<\/h2>\s*<p><span>Daughter of<\/span>\s*<strong>Nirmal Gupta and Suresh Kumar Gupta<\/strong>/);
       const eveningTitle = group === 3 ? "Wedding Celebration" : "Jaimala & Dinner";
       assert.ok(new RegExp('<p class="event-time">7:00 PM onwards</p>\\s*<h4[^>]*>' + eveningTitle + '</h4>').test(html));
       if (group === 1) {

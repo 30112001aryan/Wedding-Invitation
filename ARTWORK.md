@@ -1,5 +1,36 @@
 # Custom Dehradun illustration
 
+## Wedding event illustrations
+
+Six original scenes generated with the built-in OpenAI ImageGen tool. These illustrations suggest the ceremony atmosphere and do not depict the actual venues.
+
+### Generation prompts
+
+Shared direction: Create one wide landscape 3:2 painting for a luxury North Indian wedding invitation event card. Art direction: refined rich watercolor and gouache, fine grain on warm ivory paper, realistically rendered objects, warm natural lighting, visually rich but clear silhouettes, intimate Garhwal foothill heritage architecture. A horizontal crop around the middle will be used on phones, keep key motifs in the middle half vertically with generous breathing room. Full-bleed scenic art. No people, no text, no type, no dates, no watermark, no logo, no border, no collages.
+
++- `assets/event-haldi.webp` — Haldi ceremony in sunny morning. A small hand-hammered brass bowl of bright turmeric paste on a saffron textile with loose marigolds, small traditional brass lotas, carved dark-wood columns and bright overhead garlands, a background of lush foliage and blue mountain air. Clearly the turmeric bowl is centre-left, set into a real courtyard arrangement, not an isolated object. Warm saffron and sunny gold, tasteful splashes of antique green.
+- `assets/event-sangeet.webp` — A sangeet party just before the guests arrive. The highlight is an elegant traditional dhol with rich burgundy tassels and visible lacing in centre foreground, on a carved stage with ruby and plum drapery framing it, strings of golden lamps and shimmering fairy lights creating warm depth against a twilight open-air courtyard. Joyful musical celebration, jewel-toned burgundy, amber and purple. No signage.
+- `assets/event-tilak.webp` — Tilak and Saafa Bandhi. A grand but intimate still life of two neatly tied North Indian wedding saafas in warm rose and dark ruby, with a delicate antique brooch, a ceremonial brass thali with kumkum, rice and rose petals. They are in the centre foreground on a low carved table with soft dusty pink handwoven textiles and an arched Garhwali colonnade softly out of focus. Morning window light, rose pink, faded plum and oxidized gold. The turbans are unmistakable and handsome, sharp fine detail on their wound fabrics.
+- `assets/event-baraat.webp` — Blackberry-red and ivory antique 1930s open-top Indian wedding touring car, magnificent polished brass headlamps, pale ivory fenders, dark burgundy body draped with rose and marigold flowers along the bonnet, on an open road by the Dehradun foothills. Front three-quarter view, complete car approximately centered and kept within central 78% of canvas, wheels visible, looking toward left. Car is the only dominant subject. Late afternoon, pine silhouettes, dusty blue mountains, soft peach and amber light. No people and absolutely no horses.
+- `assets/event-pheras.webp` — A sacred North Indian Vedic wedding mandap at golden hour at the edge of an Uttarakhand foothill terrace, rich flower canopy on carved posts, garlands of ivory jasmine, dusty pink roses and small gold bells. In foreground a small contained Vedic havan kund with a delicate sacred flame, a few petals, small bronze lamps, fine handloom textiles. Main mandap structure and fire clearly seen together. In the distance layered deodar trees and warm rose mountains. Calm and sacred rather than a stage show. Palette of ivory, muted coral, sage and gold.
+- `assets/event-jaimala.webp` — Wedding Jaimala and dinner under dusk lights. Hero motif is exactly two long ceremonial flower garlands made of ivory jasmine buds and deep pink roses, elegantly draped in distinctive twin U shapes on an ornate brass stand and clearly visible, set atop a sumptuous dusty rose textile on an intimate decorated outdoor terrace. In the depth behind, warm strings of tiny gold lights and an understated long dining table set with brass thalis, flowers and candles. Fine detail and romantic bokeh, jewel colours of rose, plum and honey. No people, chairs may appear in background only.
+
+## Garhwali wedding courtyard
+
+Original illustrated setting for the family letter, generated with the built-in OpenAI ImageGen tool. Website asset: `assets/garhwali-wedding-courtyard.webp`.
+
+### Generation prompt
+
+Use case: illustration-story. Asset: original full-bleed landscape 3:2 fine-art background for the family letter section of an elegant Uttarakhand wedding website. Paint an inviting winter wedding courtyard in the Garhwal foothills above the Doon Valley, seen in warm morning light. On the left and center, show an intimate floral wedding arbor on a stone terrace, carved deodar columns, abundant small jasmine and marigold garlands, deep pink bougainvillea spilling in from the upper left, a few delicate brass bells, and orderly stone steps with a dusting of petals. In the far opening see layered misty sage and blue Himalayan foothills. Carefully painted botanical and carved-wood texture. The detailed architecture and garlands should read strongly over the left two-thirds and remain beautiful when cropped near the center for a phone. The right third is a softer tree and mountain vista of medium value; website text is in a separate foreground panel and must not be painted into the art. Medium: richly pigmented watercolor and gouache in the style of commissioned fine-art Indian wedding stationery, sophisticated pigment texture, saturated marigold gold, burgundy, pine green and warm ivory. A welcoming, joyful place with believable perspective, one cohesive scene with depth. No people, text, logo, typography, plaque, mockup, watermark, or decorative border.
+
+## Doon Valley at dusk
+
+Original watercolor and gouache-style backdrop generated with the built-in OpenAI ImageGen tool for the entrance and closing of the invitation. Website asset: `assets/doon-valley-at-dusk.webp`.
+
+### Generation prompt
+
+Use case: illustration-story. Generate an original full-bleed, horizontal 3:2 painted backdrop for an elegant Indian wedding invitation. The Doon Valley seen from a Garhwal foothill veranda at blue hour in January, layers of dark pine ridges and sparse warm lights far below, with a very subtle copper afterglow near the horizon. Medium: refined hand-painted gouache and watercolor on softly grained archival paper, like a bespoke illustrated landscape for an heirloom wedding suite. Composition: expansive deep indigo, plum, and charcoal sky and atmospheric mist, side margins with sparse deodar branches and small burgundy winter blooms, foreground almost invisible. Reserve a calm, relatively dark and low-detail vertical area in the center for live pale-gold wedding typography. Tiny warm distant lamps only, no fireworks or glitter. Rich polished tonal depth and painterly details at the edges, not a flat dark gradient. No people, buildings in foreground, frames, lettering, words, graphics, logo, or watermarks.
+
 ## Transparent family monogram
 
 Edited from the supplied `assets/monogram.jpg` with the built-in OpenAI ImageGen tool. Final asset: `assets/monogram-transparent.png`. Used without CSS cropping in the header and opening seal; the seal uses a white tint. The original source is retained.

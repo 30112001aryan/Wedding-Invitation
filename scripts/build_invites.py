@@ -195,7 +195,11 @@ calendar: calendarForGroup(readFileSync('wedding.ics','utf8'), Number(process.ar
         return node
 
     prune(document.root)
-    (target / "index.html").write_text(document.root.render())
+    html = document.root.render()
+    (target / "index.html").write_text(html)
+    for image in (target / "assets").glob("event-*.webp"):
+        if f'src="assets/{image.name}"' not in html:
+            image.unlink()
     for file in target.rglob("*"):
         if file.is_file() and file.stat().st_size > 25 * 1024 * 1024:
             raise ValueError("Cloudflare Pages asset exceeds 25 MiB: " + str(file))
