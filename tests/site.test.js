@@ -92,7 +92,7 @@ test("family contacts and community are shared, while the hotel form is limited 
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const help = html.match(/<section[^>]*id="family-help"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(help);
-  assert.match(help, /With love from<\/p>\s*<h2[^>]*>Agarwals<\/h2>/);
+  assert.match(help, /With love from<\/p>\s*<h2[^>]*>Agarwal's<\/h2>/);
   assert.match(help, /https:\/\/wa\.me\/919690307750/);
   assert.match(help, /https:\/\/wa\.me\/916397594800/);
   assert.doesNotMatch(help, /data-venue-details|data-venue-pending/);

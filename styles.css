@@ -211,13 +211,23 @@ p {
   text-align: center;
   background: #fbf1e3;
 }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: clamp(126px, 17vw, 250px);
+  background: url("assets/dehradun-watercolor.jpg") top center / 100% auto no-repeat;
+  opacity: .87;
+  mask-image: linear-gradient(#000 48%, transparent);
+}
 .hero-art {
   position: absolute;
   inset: 25% 0 0;
   z-index: -1;
   background: url("assets/dehradun-watercolor.jpg") center 77% / cover no-repeat;
-  opacity: .54;
-  mask-image: linear-gradient(transparent, #000 82%);
+  opacity: .68;
+  mask-image: linear-gradient(transparent, #0006 34%, #000 76%);
 }
 .hero-inner {
   display: grid;
@@ -1374,17 +1384,27 @@ footer a span {
   .hero {
     min-height: 0;
     padding: 86px 21px 40px;
+    background: #fbeddc;
+  }
+  .hero::before {
+    height: clamp(124px, 32vw, 190px);
+    background-image: url("assets/dehradun-mobile.jpg");
+    opacity: .96;
+    mask-image: linear-gradient(#000 56%, transparent);
   }
   .hero-inner {
     grid-template-columns: 1fr;
     gap: 29px;
   }
   .hero-art {
-    inset: 37% 0 0;
+    inset: 0;
     background-image: url("assets/dehradun-mobile.jpg");
-    background-position: center 77%;
+    background-position: center bottom;
+    opacity: .88;
+    mask-image: linear-gradient(transparent 24%, #0007 48%, #000 76%);
   }
   .hero-couple {
+    width: min(92%, 7.8em);
     font-size: clamp(38px, 9.7vw, 62px);
     gap: 5px;
     margin-top: 20px;
@@ -1393,7 +1413,11 @@ footer a span {
     font-size: 17px;
   }
   .hero-person p {
+    margin-top: 7px;
     font-size: clamp(15.5px, 3.8vw, 18px);
+  }
+  .hero-person p span {
+    margin-bottom: 2px;
   }
   .hero-date {
     margin-top: 22px;
@@ -1771,7 +1795,15 @@ footer a span {
   to { opacity: 0; }
 }
 @media (max-width: 600px) {
+  .cover-backdrop {
+    background:
+      radial-gradient(ellipse at center, #b4784333, #25160c72 78%),
+      linear-gradient(#765337, #765337),
+      url("assets/doon-valley-at-dusk.webp") center / cover no-repeat #302219;
+    background-blend-mode: normal, color, normal;
+  }
   .jharokha-opening {
+    box-shadow: 0 28px 80px #1c120ac4, 0 0 35px #f0a65727;
     --frame-edge: clamp(20px, 6vw, 32px);
     width: calc(100% - 26px);
     height: min(calc(100% - 48px), 690px);

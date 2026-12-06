@@ -47,7 +47,7 @@ location.reload();
 - A scrolling schedule, India-time countdown and a single calendar download.
 - Six illustrated ceremony cards, including a decorated vintage car for the Baraat, and an Aipan-inspired closing accent.
 - Dedicated mobile mandap artwork that keeps the full pavilion visible.
-- A carved Pahadi doorway sits against an illustrated Doon Valley at dusk. Guests click the family's monogram seal to open the shutters, reveal the portrait, and start the violin track just after its opening pause. The music-note button controls mute and unmute. Recording credits are in `assets/artwork-credits.txt`.
+- A carved Pahadi doorway sits against an illustrated Doon Valley at dusk. Guests click the family's monogram seal to open the shutters, reveal the portrait, and start the bansuri and sitar instrumental. The music-note button controls mute and unmute. Recording credits are in `assets/artwork-credits.txt`.
 - The cover supports keyboard activation, Escape dismissal and reduced-motion settings. Without JavaScript, the invitation remains available directly with native audio controls.
 - Mobile layouts, keyboard focus styles and a skip link.
 - A compact transparent header keeps only the family monogram and calendar shortcut. Section navigation links are removed; no hamburger menu is needed for the short invitation.
