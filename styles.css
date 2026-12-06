@@ -216,8 +216,8 @@ p {
   inset: 25% 0 0;
   z-index: -1;
   background: url("assets/dehradun-watercolor.jpg") center 77% / cover no-repeat;
-  opacity: .36;
-  mask-image: linear-gradient(transparent, #000 88%);
+  opacity: .54;
+  mask-image: linear-gradient(transparent, #000 82%);
 }
 .hero-inner {
   display: grid;
@@ -295,10 +295,13 @@ p {
   padding-inline-end: clamp(10px, 1.5vw, 19px);
   border-inline-end: 1px solid #98734170;
   font: 600 clamp(22px, 2.35vw, 31px)/1.2 var(--serif);
+  font-variant-numeric: lining-nums;
   white-space: nowrap;
 }
 .hero-date > span {
   font-size: 11px;
+  line-height: 1;
+  transform: translateY(-1px);
   letter-spacing: .085em;
   text-transform: uppercase;
 }
@@ -480,19 +483,34 @@ p {
   width: min(52%, 545px);
   margin-left: auto;
   padding: clamp(31px, 4.1vw, 58px);
-  border: 1px solid #b59460;
-  border-radius: 90px 90px 4px 4px / 24px 24px 4px 4px;
-  background: #fff9eef7;
+  border-radius: 2% 1.5% 2.5% 1.5% / 5% 4% 5% 3%;
+  background:
+    linear-gradient(90deg, #ad71372b, transparent 12% 86%, #ad713733),
+    linear-gradient(#e8c893, #fff8e9 38px, #fffaef 66%, #f3dfbb calc(100% - 25px), #dcb583);
   box-shadow: 0 20px 50px #42221e48;
   text-align: center;
 }
-.invitation-copy::before {
+.invitation-copy::before,
+.invitation-copy::after {
   content: "";
   position: absolute;
-  inset: 7px;
-  border: 1px solid #bd956665;
-  border-radius: inherit;
+  inset-inline: -9px;
+  height: 24px;
+  border-radius: 9px / 50%;
+  background:
+    radial-gradient(ellipse 6px 11px at calc(100% - 6px) 50%, #99663e 20%, #d3a16e 36%, #a97548 50%, #edca98 67%, #c59464 83%, transparent 94%),
+    linear-gradient(105deg, #a8774938, transparent 16% 83%, #a877492e),
+    linear-gradient(#d9ae7a, #fbe5bd 25%, #f2d5a7 48%, #d7ad7c 75%, #b78455);
+  box-shadow: 0 5px 9px #62391e49;
   pointer-events: none;
+}
+.invitation-copy::before {
+  top: -11px;
+  transform: rotate(-.65deg);
+}
+.invitation-copy::after {
+  bottom: -11px;
+  transform: scaleX(-1) rotate(-.65deg);
 }
 .invitation-copy > .eyebrow {
   margin-bottom: 18px;
@@ -602,7 +620,6 @@ p {
 }
 .event-card {
   overflow: hidden;
-  border: 1px solid #cbab825e;
   border-radius: 4px 28px 4px 28px;
   background: #fcf5e9;
   box-shadow: 0 10px 24px #643b2c16;
@@ -613,24 +630,19 @@ p {
 }
 .haldi-card {
   background: #fff0cf;
-  border-color: #dfbc75;
 }
 .baraat-card {
   background: #f7e9d7;
-  border-color: #d1a77e;
 }
 .morning-card {
   background: #f1e8f3;
-  border-color: #c7afce;
 }
 .pheras-card {
   background: #ecf0df;
-  border-color: #b9c49e;
 }
 .sangeet-card,
 .dinner-card {
   background: #fbe7ed;
-  border-color: #dfb2c1;
 }
 .event-copy {
   min-width: 0;
@@ -639,7 +651,6 @@ p {
 .event-time {
   display: inline-block;
   padding: 3px 9px;
-  border: 1px solid #b1946b60;
   border-radius: 999px;
   background: #fffaf0a6;
   color: var(--wine-dark);
@@ -696,13 +707,29 @@ p {
   font-size: clamp(16px, 3vw, 19px);
   font-weight: 600;
   line-height: 1.5;
-  width: fit-content;
-  max-width: 100%;
+  width: min(100%, 320px);
   margin: 24px auto 0;
-  padding: 10px 22px;
-  border: 1px solid #b99d77;
-  border-radius: 3px;
-  background: #fff7e8;
+}
+.schedule-note strong {
+  display: block;
+  font-size: 1.13em;
+}
+.schedule-note span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 3px;
+}
+.schedule-note span::before,
+.schedule-note span::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #af8136);
+}
+.schedule-note span::after {
+  transform: scaleX(-1);
 }
 
 .guest-guide {
@@ -781,7 +808,6 @@ p {
   max-width: 900px;
   margin: 32px auto 0;
   overflow: hidden;
-  border: 1px solid var(--line);
   border-radius: 5px;
   background: #fff8ee;
   box-shadow: 0 8px 30px #68412b0a;
@@ -941,7 +967,7 @@ p {
 .venue-card {
   padding: 24px;
   background: #fff8eedb;
-  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px #643b2c16;
 }
 .venue-card h3 {
   font-size: 27px;
@@ -996,7 +1022,7 @@ p {
 .family-heading h2 {
   margin-top: 5px;
   color: var(--wine-dark);
-  font: italic 600 clamp(50px, 6.5vw, 90px)/1 var(--serif);
+  font: italic 600 clamp(40px, 5.3vw, 74px)/1.05 var(--serif);
 }
 .family-details {
   display: grid;
@@ -1015,9 +1041,9 @@ p {
 .contact-list {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
   padding: 16px;
-  border: 1px solid #e3bd8b6b;
   border-radius: 4px 18px 4px 18px;
   background: #2c122568;
+  box-shadow: 0 8px 22px #2c12252b;
 }
 .contact-list > h3,
 .contact-list > p {
@@ -1036,21 +1062,21 @@ p {
 .guest-action {
   display: flex;
   gap: 15px;
-  border: 1px solid #efd7ac;
   border-radius: 4px 18px 4px 18px;
   padding: 17px;
   background: #fff8ee;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 3px 10px #2c122529;
+  transition: box-shadow 0.2s;
 }
 .contact-card:hover,
 .guest-action:hover {
-  border-color: #efca86;
   box-shadow: 0 6px 18px #2c122538;
 }
 .family-details a:focus-visible {
   outline-color: #ffe4b0;
 }
 .contact-card {
+  background: #fae4e7;
   align-items: center;
   gap: 9px;
   min-height: 62px;
@@ -1135,11 +1161,9 @@ p {
 }
 .stay-action {
   background: #ffefd0;
-  border-color: #e9bd72;
 }
 .community-action {
   background: #edf1e4;
-  border-color: #b7c29d;
 }
 .community-action .help-icon {
   color: #356748;

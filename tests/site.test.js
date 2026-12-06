@@ -92,7 +92,7 @@ test("family contacts and community are shared, while the hotel form is limited 
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const help = html.match(/<section[^>]*id="family-help"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(help);
-  assert.match(help, /From the groom’s family/);
+  assert.match(help, /With love from<\/p>\s*<h2[^>]*>Agarwals<\/h2>/);
   assert.match(help, /https:\/\/wa\.me\/919690307750/);
   assert.match(help, /https:\/\/wa\.me\/916397594800/);
   assert.doesNotMatch(help, /data-venue-details|data-venue-pending/);
@@ -136,7 +136,7 @@ test("the full invitation uses the latest six events and correct venue assignmen
   assert.match(baraat, /<span aria-label="to" data-groups="1 2">/);
   assert.match(html, /id="day-15" data-groups="1">\s*<h3 class="event-date">.*<\/h3>\s*<p class="day-venue" data-venue-details hidden>\s*<a data-venue="hotel"/);
   for (const [, key] of html.matchAll(/data-venue="([^"]+)"/g)) assert.ok(venues[key]);
-  assert.match(html, /data-venue-pending>\s*Venue to be announced\./);
+  assert.match(html, /data-venue-pending>\s*<strong>Dehradun<\/strong>\s*<span>Venue to be announced\.<\/span>/);
 });
 
 test("the doorway reveal centres its opening and fills portrait and wide screens", () => {
