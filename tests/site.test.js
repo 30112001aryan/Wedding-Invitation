@@ -229,19 +229,15 @@ test("music only resumes after leaving if it was playing with sound on", async (
 test("countdown uses the India wedding date and stops at zero", () => {
   assert.equal(new Date(weddingDay).toISOString(), "2027-01-15T18:30:00.000Z");
   assert.deepEqual(
-    remainingTime(weddingDay - (2 * 1440 + 3 * 60 + 4) * 60_000),
-    { days: 2, hours: 3, minutes: 4 },
+    remainingTime(weddingDay - (2 * 86_400 + 3 * 3_600 + 4 * 60 + 5) * 1_000),
+    { days: 2, hours: 3, minutes: 4, seconds: 5 },
   );
-  assert.deepEqual(remainingTime(weddingDay), {
-    days: 0,
-    hours: 0,
-    minutes: 0,
-  });
-  assert.deepEqual(remainingTime(weddingDay + 1_000_000), {
-    days: 0,
-    hours: 0,
-    minutes: 0,
-  });
+  assert.deepEqual(remainingTime(weddingDay - 60_000), { days: 0, hours: 0, minutes: 1, seconds: 0 });
+  assert.deepEqual(remainingTime(weddingDay - 59_000), { days: 0, hours: 0, minutes: 0, seconds: 59 });
+  assert.equal(remainingTime(weddingDay - 1).seconds, 1);
+  const zero = { days: 0, hours: 0, minutes: 0, seconds: 0 };
+  assert.deepEqual(remainingTime(weddingDay), zero);
+  assert.deepEqual(remainingTime(weddingDay + 1_000_000), zero);
 });
 
 test("personal invitation names support Unicode, missing values and bounded input", () => {

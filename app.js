@@ -72,11 +72,12 @@ export function setVenueVisibility(root, announced = SHOW_VENUES) {
 export const weddingDay = Date.parse("2027-01-16T00:00:00+05:30");
 
 export function remainingTime(now = Date.now()) {
-  const minutes = Math.max(0, Math.floor((weddingDay - now) / 60_000));
+  const seconds = Math.max(0, Math.ceil((weddingDay - now) / 1_000));
   return {
-    days: Math.floor(minutes / 1440),
-    hours: Math.floor(minutes / 60) % 24,
-    minutes: minutes % 60,
+    days: Math.floor(seconds / 86_400),
+    hours: Math.floor(seconds / 3_600) % 24,
+    minutes: Math.floor(seconds / 60) % 60,
+    seconds: seconds % 60,
   };
 }
 
@@ -207,6 +208,25 @@ if (typeof document !== "undefined") {
     if (silent) music.play().catch(syncMusic);
     syncMusic();
   });
+  const scrollDown = document.getElementById("scroll-down");
+  const syncScrollDown = () => {
+    const page = document.scrollingElement;
+    const atBottom = page.scrollTop + page.clientHeight >= page.scrollHeight - 1;
+    scrollDown.setAttribute("aria-disabled", String(atBottom));
+  };
+  const showPageControls = () => {
+    musicToggle.hidden = false;
+    scrollDown.hidden = false;
+    syncScrollDown();
+  };
+  scrollDown.addEventListener("click", () => {
+    if (scrollDown.getAttribute("aria-disabled") !== "true") {
+      window.scrollBy({ top: window.innerHeight * 0.85 });
+    }
+  });
+  window.addEventListener("scroll", syncScrollDown, { passive: true });
+  window.addEventListener("resize", syncScrollDown);
+
   const welcomeCover = document.getElementById("welcome-cover");
   const openInvitation = document.getElementById("open-invitation");
   if (typeof welcomeCover.showModal === "function") {
@@ -214,7 +234,7 @@ if (typeof document !== "undefined") {
     welcomeCover.showModal();
     welcomeCover.addEventListener("close", () => {
       document.documentElement.classList.remove("invitation-closed");
-      musicToggle.hidden = false;
+      showPageControls();
       document.getElementById("couple-names").focus({ preventScroll: true });
     });
     openInvitation.addEventListener("click", () => {
@@ -247,7 +267,7 @@ if (typeof document !== "undefined") {
       });
     }, { once: true });
   } else {
-    musicToggle.hidden = false;
+    showPageControls();
   }
 
   const name = guestName(location.search);
@@ -272,7 +292,7 @@ if (typeof document !== "undefined") {
     }
   };
   updateCountdown();
-  setInterval(updateCountdown, 30_000);
+  setInterval(updateCountdown, 1_000);
 
   if (
     "IntersectionObserver" in window &&

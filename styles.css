@@ -372,36 +372,6 @@ p {
   letter-spacing: .085em;
   text-transform: uppercase;
 }
-.invitation-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 11px;
-  min-height: 49px;
-  margin-top: 24px;
-  padding: 8px 22px;
-  border: 1px solid #793445;
-  border-radius: 999px;
-  background: var(--wine-dark);
-  color: #fff8ee;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.25;
-  transition: background .25s, box-shadow .25s;
-}
-.invitation-link:hover {
-  background: #843651;
-  box-shadow: 0 6px 18px #60243a27;
-}
-.invitation-link svg {
-  width: 16px;
-  height: 16px;
-  flex: none;
-  transition: transform .25s;
-}
-.invitation-link:hover svg {
-  transform: translateY(2px);
-}
 .couple-portrait {
   width: min(100%, 385px);
   margin: 0 auto;
@@ -1512,6 +1482,9 @@ footer a span {
     padding: 23px 16px;
     text-align: center;
   }
+  .countdown {
+    gap: clamp(6px, 2vw, 14px);
+  }
   .countdown span {
     font-size: 38px;
   }
@@ -1909,9 +1882,8 @@ footer a span {
   }
 }
 
-.music-toggle {
+.floating-control {
   position: fixed;
-  right: max(16px, env(safe-area-inset-right));
   bottom: max(16px, env(safe-area-inset-bottom));
   z-index: 30;
   display: inline-flex;
@@ -1927,10 +1899,17 @@ footer a span {
   box-shadow: 0 3px 18px #60243a15;
   cursor: pointer;
 }
-.music-toggle[hidden] {
-  display: none;
+.music-toggle {
+  right: max(16px, env(safe-area-inset-right));
 }
-.music-toggle:hover {
+.scroll-down {
+  left: max(16px, env(safe-area-inset-left));
+}
+.scroll-down[aria-disabled="true"] {
+  opacity: .5;
+  cursor: default;
+}
+.floating-control:not([aria-disabled="true"]):hover {
   background: var(--wine);
   color: var(--paper);
   border-color: var(--wine);

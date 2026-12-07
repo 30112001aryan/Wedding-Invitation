@@ -86,6 +86,8 @@ test("guest builds remove other events and lock preview overrides in both venue 
         assert.match(html, /<h4>Vedic Pheras<\/h4>/);
         assert.match(calendar, /Vedic Pheras/);
       }
+      assert.match(html, /<button[^>]+id="scroll-down"[^>]+aria-label="Scroll down"[^>]+hidden>/);
+      assert.doesNotMatch(html, /Scroll to explore|View event timings|href="#hotel-stay-form"/);
       assert.doesNotMatch(html, /day-switch|data-day=/);
       const days = [...html.matchAll(/<div class="event-day" id="(day-\d+)"([^>]*)>/g)];
       assert.deepEqual(days.map(([, id]) => id), group === 1 ? ["day-15", "day-16"] : ["day-16"]);
