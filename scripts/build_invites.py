@@ -154,7 +154,8 @@ calendar: calendarForGroup(readFileSync('wedding.ics','utf8'), Number(process.ar
         attrs = node.attrs
         classes = attrs.get("class", "").split()
         identity = attrs.get("id")
-        if ("data-groups" in attrs and str(group) not in attrs["data-groups"].split()
+        if ("data-preview-only" in attrs
+                or "data-groups" in attrs and str(group) not in attrs["data-groups"].split()
                 or not announced and "data-venue-details" in attrs
                 or announced and "data-venue-pending" in attrs
                 or not announced and node.tag == "link" and "vendor/leaflet" in attrs.get("href", "")):

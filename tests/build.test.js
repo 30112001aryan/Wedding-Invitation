@@ -17,6 +17,8 @@ test("Cloudflare publishing is manual and has no push, pull-request or scheduled
 test("guest builds remove other events and lock preview overrides in both venue states", async (t) => {
   const root = new URL("../", import.meta.url);
   const originalApp = readFileSync(new URL("app.js", root), "utf8");
+  assert.match(readFileSync(new URL("index.html", root), "utf8"), /href="family-itinerary\.html" data-preview-only>Family Itinerary<\/a>/);
+  assert.ok(existsSync(new URL("family-itinerary.html", root)));
   const output = mkdtempSync(join(tmpdir(), "wedding-invites-"));
   t.after(() => rmSync(output, { recursive: true, force: true }));
   for (const mode of ["hide", "show"]) {
@@ -38,6 +40,8 @@ test("guest builds remove other events and lock preview overrides in both venue 
         guestGroup: group, showVenues: announced,
       });
       assert.equal(storageReads, 0);
+      assert.doesNotMatch(html, /family-itinerary|Family Itinerary|data-preview-only/);
+      assert.equal(existsSync(join(directory, "family-itinerary.html")), false);
       assert.doesNotMatch(js, /PREVIEW_ONLY|calendarForGroup/);
       assert.match(html, /id="wedding-community"/);
       assert.match(html, /wa\.me\/919690307750/);

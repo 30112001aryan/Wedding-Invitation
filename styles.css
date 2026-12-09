@@ -179,7 +179,13 @@ p {
   height: 100%;
   object-fit: contain;
 }
-.header-date {
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.header-date,
+.header-itinerary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -196,6 +202,17 @@ p {
   letter-spacing: 1px;
   color: var(--wine-dark);
   white-space: nowrap;
+}
+.header-itinerary {
+  color: #fff8ee;
+  background: var(--wine-dark);
+  border-color: var(--wine-dark);
+  letter-spacing: .3px;
+  text-transform: none;
+  font-size: 14px;
+}
+.header-itinerary:hover {
+  background: var(--wine);
 }
 .header-date svg {
   flex-shrink: 0;

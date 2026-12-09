@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff8ee" />
+    <meta name="robots" content="noindex" />
+    <title>Family Itinerary | Saksham &amp; Ayushi</title>
+    <link rel="icon" href="assets/wedding-favicon.png" type="image/png" />
+    <link rel="stylesheet" href="styles.css?v=20261209-family-itinerary" />
+    <style>
+      .itinerary { width: min(960px, calc(100% - 32px)); margin: 0 auto; padding: 12px 0 48px; }
+      .itinerary-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        margin-bottom: 8px;
+        color: var(--wine-dark);
+      }
+      .itinerary-back:hover { text-decoration: underline; }
+      .itinerary-sheet {
+        padding: clamp(10px, 3vw, 28px);
+        border: 1px solid #b58c51;
+        outline: 1px solid #d7bf97;
+        outline-offset: -5px;
+        background: #fcf6eb;
+      }
+      .itinerary-intro {
+        display: grid;
+        align-content: start;
+        justify-items: center;
+        gap: 6px;
+        min-height: clamp(286px, 39vw, 352px);
+        padding: clamp(22px, 4vw, 38px) 14px 104px;
+        text-align: center;
+        background: var(--paper-deep) url("assets/dehradun-watercolor.jpg") center / 100% 100% no-repeat;
+        border: 1px solid #b58c51;
+      }
+      .itinerary-intro img { width: 56px; height: 56px; }
+      .itinerary-intro h1 { color: var(--wine-dark); font: italic 600 clamp(36px, 6vw, 60px)/.98 var(--serif); }
+      .itinerary-couple { color: var(--wine); font: 600 clamp(25px, 4vw, 36px)/1.1 var(--serif); }
+      .itinerary-dates { color: var(--ink); font-size: 15px; font-weight: 600; }
+      .itinerary-days { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 16px 0 28px; }
+      .itinerary-days a {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 11px;
+        border-bottom: 1px solid #c6a675;
+        color: var(--wine-dark);
+      }
+      .itinerary-days a:hover { background: #f3e4d2; }
+      .itinerary-day + .itinerary-day { margin-top: 32px; }
+      .itinerary-day header { margin-bottom: 12px; text-align: center; }
+      .itinerary-day h2 {
+        color: var(--wine-dark);
+        font-size: clamp(31px, 5vw, 45px);
+        font-weight: 600;
+        letter-spacing: -.5px;
+      }
+      .itinerary-day ul { margin: 0; padding: 0; list-style: none; border: 1px solid #d7c4a7; }
+      .itinerary-columns, .itinerary-day li {
+        display: grid;
+        grid-template-columns: minmax(145px, 1fr) minmax(0, 1.9fr) minmax(0, 1.6fr);
+        gap: 12px;
+        padding: 11px 15px;
+        line-height: 1.45;
+      }
+      .itinerary-columns { color: #fff8ee; background: var(--wine-dark); font-size: 14px; font-weight: 600; }
+      .itinerary-day li { background: #fffbf4; }
+      .itinerary-day li:nth-child(even) { background: #f6ebda; }
+      .itinerary-day li + li { border-top: 1px solid #e0d0b7; }
+      .itinerary-day li div { display: contents; }
+      .itinerary-time { color: var(--wine-dark); font-weight: 600; }
+      .itinerary-day li p { font-size: 15px; color: #5f5145; }
+      @media (max-width: 650px) {
+        .itinerary-columns { display: none; }
+        .itinerary-day li { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+        .itinerary-time { font-size: 14px; }
+      }
+      @media (max-width: 385px) {
+        .itinerary { width: calc(100% - 22px); }
+        .itinerary-days a { padding-inline: 8px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="itinerary">
+      <a class="itinerary-back" href="./"><span aria-hidden="true">←</span> Back to invitation</a>
+      <div class="itinerary-sheet">
+      <header class="itinerary-intro">
+        <img src="assets/monogram-transparent.png" width="54" height="54" alt="" />
+        <h1>Family Wedding Itinerary</h1>
+        <p class="itinerary-couple">Saksham &amp; Ayushi</p>
+        <p class="itinerary-dates">14–17 January 2027 · Dehradun</p>
+      </header>
+      <nav class="itinerary-days" aria-label="Jump to a day">
+        <a href="#january-14">14 Jan</a>
+        <a href="#january-15">15 Jan</a>
+        <a href="#january-16">16 Jan</a>
+        <a href="#january-17">17 Jan</a>
+      </nav>
+
+      <section class="itinerary-day" id="january-14" aria-labelledby="title-14">
+        <header><h2 id="title-14">Thursday, 14 January</h2></header>
+        <ul role="list">
+          <li><span class="itinerary-time">Early morning</span><div><strong>Family Arrivals &amp; Puja Room Setup</strong><p>Space for family belongings.</p></div></li>
+        </ul>
+      </section>
+
+      <section class="itinerary-day" id="january-15" aria-labelledby="title-15">
+        <header><h2 id="title-15">Friday, 15 January</h2><p>Haldi, Mayra &amp; Sangeet</p></header>
+        <div class="itinerary-columns" aria-hidden="true"><span>Time</span><span>Ceremony / Activity</span><span>Location / Notes</span></div>
+        <ul role="list">
+          <li><span class="itinerary-time">11:00 AM</span><div><strong>Tele, Mandha Puja and Kangna</strong><p>Badi Mummy Room</p></div></li>
+          <li><span class="itinerary-time">11:00 AM</span><div><strong>Haldi Haath</strong><p>Badi Mummy Room</p></div></li>
+          <li><span class="itinerary-time">11:30 AM</span><div><strong>Haldi &amp; Tel Baan</strong><p>Pool Side Lawn</p></div></li>
+          <li><span class="itinerary-time">1:15 PM</span><div><strong>Mandha Puja and Kangna</strong><p>Badi Mummy Room. If not completed in the morning.</p></div></li>
+          <li><span class="itinerary-time">1:30 PM</span><div><strong>Lunch &amp; Mehandi</strong><p>Pool Side Lawn</p></div></li>
+          <li><span class="itinerary-time">3:00 PM</span><div><strong>Mayra (Bhaat Bharna) &amp; High Tea</strong><p>Pool Side Lawn. Arrange dhol.</p></div></li>
+          <li><span class="itinerary-time">Time to confirm</span><div><strong>Place Return Gifts in Rooms</strong><p>Guest Rooms</p></div></li>
+          <li><span class="itinerary-time">7:00–10:00 PM</span><div><strong>Sangeet – A Musical Evening with Dinner</strong><p>Open Lawn Down</p></div></li>
+        </ul>
+      </section>
+
+      <section class="itinerary-day" id="january-16" aria-labelledby="title-16">
+        <header><h2 id="title-16">Saturday, 16 January</h2><p>Baraat, Wedding Ceremonies &amp; Vidai</p></header>
+        <div class="itinerary-columns" aria-hidden="true"><span>Time</span><span>Ceremony / Activity</span><span>Location / Notes</span></div>
+        <ul role="list">
+          <li><span class="itinerary-time">Hotel timings</span><div><strong>Breakfast</strong><p>Hotel restaurant. Come any time during breakfast service.</p></div></li>
+          <li><span class="itinerary-time">12:00–1:30 PM</span><div><strong>Lunch &amp; Safa Bandhi</strong></div></li>
+          <li><span class="itinerary-time">12:30–2:00 PM</span><div><strong>Pagri, Ghurchari &amp; Photos</strong><p>Hall. Dhol from Tilak until the party reaches the car.</p></div></li>
+          <li><span class="itinerary-time">2:00 PM</span><div><strong>Baraat Departure</strong></div></li>
+          <li><span class="itinerary-time">2:15–4:00 PM</span><div><strong>Travel via Temple, Procession &amp; Venue Entry</strong><p>Regal Manor</p></div></li>
+          <li><span class="itinerary-time">4:00–4:20 PM</span><div><strong>Welcome (Milni) &amp; Settling In</strong></div></li>
+          <li><span class="itinerary-time">4:20–4:50 PM</span><div><strong>Stage Puja</strong></div></li>
+          <li><span class="itinerary-time">5:00–6:45 PM</span><div><strong>Pheras</strong><p>Mandap</p></div></li>
+          <li><span class="itinerary-time">7:00 PM</span><div><strong>Dinner Opens</strong></div></li>
+          <li><span class="itinerary-time">7:30–8:30 PM</span><div><strong>Jaimala &amp; Photographs</strong></div></li>
+          <li><span class="itinerary-time">By 10:00 PM</span><div><strong>Planned Conclusion of Main Celebrations</strong></div></li>
+          <li><span class="itinerary-time">10:00–10:45 PM</span><div><strong>Pre-Vidai Rituals (Tilak)</strong></div></li>
+          <li><span class="itinerary-time">11:00 PM</span><div><strong>Vidai</strong></div></li>
+        </ul>
+      </section>
+
+      <section class="itinerary-day" id="january-17" aria-labelledby="title-17">
+        <header><h2 id="title-17">Sunday, 17 January</h2></header>
+        <ul role="list">
+          <li><span class="itinerary-time">After breakfast</span><div><strong>Guest Farewells &amp; Departures</strong></div></li>
+        </ul>
+      </section>
+      </div>
+    </main>
+  </body>
+</html>
