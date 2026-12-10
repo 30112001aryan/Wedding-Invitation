@@ -67,8 +67,8 @@ test("guest builds remove other events and lock preview overrides in both venue 
       const eveningTitle = group === 3 ? "Wedding Celebration" : "Jaimala & Dinner";
       assert.ok(new RegExp('<p class="event-time">7:00 PM onwards</p>\\s*<h4[^>]*>' + eveningTitle + '</h4>').test(html));
       if (group === 1) {
-        assert.match(html, /<h4>Haldi<\/h4>/);
-        assert.match(calendar, /Haldi at 11:30 AM/);
+        assert.match(html, /<p class="event-time">12:30 PM<\/p>\s*<h4>Haldi<\/h4>/);
+        assert.match(calendar, /Haldi at 12:30 PM/);
       } else {
         assert.doesNotMatch(html, /Haldi|Mehandi|Sangeet|15 January|15 & 16|Two days\./);
         assert.doesNotMatch(calendar, /DTSTART;VALUE=DATE:20270115/);

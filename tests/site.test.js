@@ -109,7 +109,7 @@ test("the full invitation uses the latest six events and correct venue assignmen
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const events = [...html.matchAll(/<p class="event-time">([^<]+)<\/p>\s*<h4[^>]*>([^<]+)<\/h4>/g)];
   assert.deepEqual(events.map(([, time, title]) => [time, title]), [
-    ["11:30 AM", "Haldi"],
+    ["12:30 PM", "Haldi"],
     ["7:00 PM", "Sangeet"],
     ["12:00 PM", "Tilak & Saafa Bandhi"],
     ["2:00 PM", "Baraat Departure"],

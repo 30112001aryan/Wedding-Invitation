@@ -5,13 +5,13 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:20270115-celebrations@saksham-ayushi.invitation
-DTSTAMP:20261204T165210Z
-SEQUENCE:4
+DTSTAMP:20261210T143731Z
+SEQUENCE:5
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Saksham & Ayushi - Wedding Celebrations
 LOCATION:Dehradun\, Uttarakhand\, India
-DESCRIPTION:Haldi at 11:30 AM and Sangeet at 7:00 PM.\nSee the invitation
+DESCRIPTION:Haldi at 12:30 PM and Sangeet at 7:00 PM.\nSee the invitation
  for timings and venues.
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
