@@ -99,11 +99,12 @@ test("guest builds remove other events and lock preview overrides in both venue 
       if (announced) {
         assert.doesNotMatch(html, /Venue to be announced/);
         assert.match(html, /Regal Manor by Grand Dream/);
+        assert.match(html, /Malsi, Mussoorie Road, Dehradun/);
         assert.equal(existsSync(join(directory, "venue-map.js")), true);
         assert.deepEqual(Object.keys(built.venues), group === 3 ? ["wedding"] : ["hotel", "wedding"]);
       } else {
         assert.match(html, /Venue to be announced/);
-        assert.doesNotMatch(html + js, /maps\.app\.goo\.gl|Regal Manor|Madhuban|Welcomhotel/);
+        assert.doesNotMatch(html + js, /maps\.app\.goo\.gl|Regal Manor|Madhuban|Welcomhotel|Malsi, Mussoorie Road/);
         assert.deepEqual(built.venues, {});
         assert.equal(existsSync(join(directory, "venue-map.js")), false);
       }
