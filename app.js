@@ -1,11 +1,14 @@
-// Set to true when the venue names and Google Maps links are ready to announce.
+// Default for guest builds. GitHub Pages shows venues on the review invitation.
 export const SHOW_VENUES = false;
 // 1: both days; 2: 16 January, hotel and venue; 3: 16 January, venue only.
 export const GUEST_GROUP = 1;
 export const PREVIEW_ENABLED = true;
 
-export function readInviteSettings(storage) {
-  const defaults = { guestGroup: GUEST_GROUP, showVenues: SHOW_VENUES };
+export function readInviteSettings(storage, hostname = globalThis.location?.hostname) {
+  const defaults = {
+    guestGroup: GUEST_GROUP,
+    showVenues: SHOW_VENUES || (PREVIEW_ENABLED && hostname === "30112001aryan.github.io"),
+  };
   if (!PREVIEW_ENABLED) return defaults;
   try {
     storage ??= typeof window === "undefined" ? undefined : window.sessionStorage;

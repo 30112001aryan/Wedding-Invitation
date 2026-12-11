@@ -36,7 +36,7 @@ test("guest builds remove other events and lock preview overrides in both venue 
       let storageReads = 0;
       assert.equal(built.PREVIEW_ENABLED, false);
       assert.equal(built.calendarForGroup, undefined);
-      assert.deepEqual(built.readInviteSettings({ getItem() { storageReads++; return "3"; } }), {
+      assert.deepEqual(built.readInviteSettings({ getItem() { storageReads++; return "3"; } }, "30112001aryan.github.io"), {
         guestGroup: group, showVenues: announced,
       });
       assert.equal(storageReads, 0);

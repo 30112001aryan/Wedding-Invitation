@@ -31,7 +31,7 @@ location.reload();
 
 Reload after changing a value. The selected group updates the schedule, venue cards and calendar download for the current tab and origin. The Cloudflare guest versions are built and deployed separately.
 
-To return to the code defaults (Group 1, venues unannounced):
+To return to the defaults (Group 1, with venues visible on GitHub Pages):
 
 ```js
 sessionStorage.removeItem("guestGroup");
@@ -57,7 +57,7 @@ location.reload();
 
 ## Before sharing with guests
 
-- **Code defaults:** `GUEST_GROUP = 1` and `SHOW_VENUES = false` at the top of `app.js`. Session storage overrides them for preview; no URL parameter selects a group. Change the code defaults and deploy when ready to change what guests see.
+- GitHub Pages shows both venues by default. Local previews and Cloudflare builds use `SHOW_VENUES = false` unless venue visibility is explicitly set. Session storage can override the group and venue visibility on the review invitation.
 - All events on 15 January and Tilak & Saafa Bandhi on 16 January are at **Welcomhotel by ITC Hotels, Madhuban, Dehradun**. The Baraat travels from Madhuban to **Regal Manor by Grand Dream**; Pheras and Dinner & Jaimala are at Regal Manor. Venue names and map URLs are maintained once in `app.js`.
 - Guest schedule for **15 January** is 12:30 PM Haldi and 7:00 PM Sangeet. For **16 January**, it is 12:00 PM Tilak & Saafa Bandhi, 2:00 PM Baraat departure from Madhuban, 5:00 PM Vedic Pheras and Jaimala & Dinner from 7:00 PM onwards. Group 3 receives the evening invitation.
 - Confirm arrivals, dress guidance and family contact details before adding them. No RSVP collection is wired up or implied. Guest copy is English only; holiday, sightseeing and extended-stay suggestions are intentionally excluded.

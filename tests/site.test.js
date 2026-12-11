@@ -19,6 +19,13 @@ test("console preview settings accept all three groups and handle invalid or blo
   });
 });
 
+test("the GitHub Pages invite shows venues by default and retains the preview override", () => {
+  const hostname = "30112001aryan.github.io";
+  assert.equal(readInviteSettings(undefined, hostname).showVenues, true);
+  assert.equal(readInviteSettings({ getItem: () => "false" }, hostname).showVenues, false);
+  assert.equal(readInviteSettings(undefined, "127.0.0.1").showVenues, SHOW_VENUES);
+});
+
 test("each guest group downloads only its own dates and event descriptions", () => {
   const calendar = readFileSync(new URL("../wedding.ics", import.meta.url), "utf8");
   assert.equal(calendarForGroup(calendar, 1), calendar);
