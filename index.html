@@ -42,7 +42,7 @@
     <link rel="preload" href="assets/doon-valley-at-dusk.webp" as="image" />
     <link rel="preload" href="assets/fonts/cormorant-italic-semibold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="styles.css?v=20261209-family-itinerary" />
+    <link rel="stylesheet" href="styles.css?v=20261214-travel-backdrop" />
     <script src="app.js?v=20261211-admin-venues" type="module"></script>
   </head>
   <body>
@@ -283,28 +283,30 @@
         id="dehradun"
         aria-labelledby="guide-title"
       >
-        <div class="guide-backdrop" aria-hidden="true">
-          <img class="guide-panorama" src="assets/dehradun-guest-backdrop.png" width="1800" height="600" alt="" loading="lazy" decoding="async" />
-          <img class="guide-panorama-mobile" src="assets/dehradun-guest-backdrop.png" width="1800" height="600" alt="" loading="lazy" decoding="async" />
-        </div>
-        <div class="section-heading reveal">
-          <p class="eyebrow">For our guests</p>
-          <h2 id="guide-title">See you in <em>Dehradun.</em></h2>
-        </div>
-        <div class="guide-grid" id="guest-guide">
-          <article class="guide-note reveal">
-            <h3>Getting here</h3>
-            <p>
-              You can reach Dehradun via <strong>Jolly Grant Airport</strong> or
-              <strong>Dehradun Railway Station</strong>. Cabs are easily available
-              at both, and you can also book a ride through <strong>Uber</strong>
-              or <strong>Rapido</strong>.
-            </p>
-          </article>
-          <article class="guide-note reveal">
-            <h3>Winter evenings</h3>
-            <p>Bring your festive favourites and a warm shawl or jacket.</p>
-          </article>
+        <div class="travel-notes">
+          <div class="guide-backdrop" aria-hidden="true">
+            <img class="guide-panorama" src="assets/dehradun-guest-backdrop.png" width="1800" height="600" alt="" loading="lazy" decoding="async" />
+            <img class="guide-panorama-mobile" src="assets/dehradun-guest-backdrop.png" width="1800" height="600" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="section-heading reveal">
+            <p class="eyebrow">For our guests</p>
+            <h2 id="guide-title">See you in <em>Dehradun.</em></h2>
+          </div>
+          <div class="guide-grid" id="guest-guide">
+            <article class="guide-note reveal">
+              <h3>Getting here</h3>
+              <p>
+                You can reach Dehradun via <strong>Jolly Grant Airport</strong> or
+                <strong>Dehradun Railway Station</strong>. Cabs are easily available
+                at both, and you can also book a ride through <strong>Uber</strong>
+                or <strong>Rapido</strong>.
+              </p>
+            </article>
+            <article class="guide-note reveal">
+              <h3>Winter evenings</h3>
+              <p>Bring your festive favourites and a warm shawl or jacket.</p>
+            </article>
+          </div>
         </div>
         <div class="venue-map-block" data-venue-details hidden>
           <div class="venue-map-heading">

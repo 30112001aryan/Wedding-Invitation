@@ -786,15 +786,19 @@ p {
   transform: scaleX(-1);
 }
 
-.guest-guide {
-  position: relative;
-  isolation: isolate;
+.guest-guide.section-pad {
+  --guide-gutter: max(6vw, 24px);
+  padding-inline: var(--guide-gutter);
   overflow: hidden;
   background: var(--paper);
 }
+.travel-notes {
+  position: relative;
+  isolation: isolate;
+}
 .guide-backdrop {
   position: absolute;
-  inset: 0;
+  inset: -24px calc(-1 * var(--guide-gutter)) -24px;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
@@ -813,8 +817,7 @@ p {
 }
 @media (max-width: 520px) {
   .guide-backdrop .guide-panorama {
-    top: 24px;
-    bottom: auto;
+    bottom: 40%;
     width: 200%;
   }
   .guide-backdrop .guide-panorama-mobile {
@@ -1405,6 +1408,9 @@ footer a span {
   }
   .section-pad {
     padding: 56px 24px;
+  }
+  .guest-guide.section-pad {
+    --guide-gutter: 24px;
   }
   .site-header {
     height: 68px;
