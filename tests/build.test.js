@@ -53,6 +53,14 @@ test("guest builds remove other events and lock preview overrides in both venue 
         "tilak", "baraat", "pheras", "jaimala",
       ];
       assert.deepEqual(eventImages.map(([, file]) => file), expectedImages.map((name) => `event-${name}.webp`));
+      const scenes = [...html.matchAll(/<div class="event-scene"[^>]*data-scene-hold="\d+"[^>]*>(.*?<\/article>)\s*<\/div>/gs)];
+      const sceneImages = scenes.map(([, scene]) =>
+        [...scene.matchAll(/src="assets\/event-([^"]+)\.webp"/g)].map(([, name]) => name));
+      const expectedScenes = group === 3 ? [["jaimala"]] : [
+        ...(group === 1 ? [["haldi", "sangeet"]] : []),
+        ["tilak", "baraat"], ["pheras", "jaimala"],
+      ];
+      assert.deepEqual(sceneImages, expectedScenes);
       for (const [, file] of eventImages) {
         assert.ok(existsSync(join(directory, "assets", file)));
       }
@@ -93,6 +101,7 @@ test("guest builds remove other events and lock preview overrides in both venue 
       assert.match(html, /<button[^>]+id="scroll-down"[^>]+aria-label="Scroll down"[^>]+hidden>/);
       assert.doesNotMatch(html, /Scroll to explore|View event timings|href="#hotel-stay-form"/);
       assert.doesNotMatch(html, /day-switch|data-day=/);
+      assert.match(html, /class="celebrations-intro" data-scene-hold="\d+" data-scene-start>\s*<div class="section-heading reveal">\s*<p [^>]*id="celebrations-label"/);
       const days = [...html.matchAll(/<div class="event-day" id="(day-\d+)"([^>]*)>/g)];
       assert.deepEqual(days.map(([, id]) => id), group === 1 ? ["day-15", "day-16"] : ["day-16"]);
       for (const [, , attrs] of days) assert.doesNotMatch(attrs, /\bhidden\b/);

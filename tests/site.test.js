@@ -1,7 +1,21 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
-import { remainingTime, guestName, weddingDay, openingGeometry, SHOW_VENUES, venues, setVenueVisibility, GUEST_GROUP, readInviteSettings, calendarForGroup, pauseMusicInBackground } from "../app.js";
+import { remainingTime, guestName, weddingDay, openingGeometry, SHOW_VENUES, venues, setVenueVisibility, GUEST_GROUP, readInviteSettings, calendarForGroup, pauseMusicInBackground, sceneTourStops } from "../app.js";
+
+test("the tour centres each scene, deduplicates stops and covers taller scenes", () => {
+  const stops = sceneTourStops([
+    { top: 15, bottom: 829, hold: 5500 },
+    { top: 840, bottom: 960, hold: 4400, alignStart: true },
+    { top: 990, bottom: 1804, hold: 4800 },
+    { top: 990, bottom: 1804, hold: 4800 },
+    { top: 1840, bottom: 3640, hold: 7200 },
+  ], 844, 2900);
+  assert.deepEqual(stops.slice(0, 3), [{ y: 0, hold: 5500 }, { y: 822, hold: 4400 }, { y: 975, hold: 4800 }]);
+  const tall = stops.filter(({ hold }) => hold === 7200);
+  assert.ok(tall[0].y <= 1840 && tall.at(-1).y + 844 >= 3640);
+  assert.ok(tall.slice(1).every(({ y }, index) => y > tall[index].y && y < tall[index].y + 844));
+});
 
 test("console preview settings accept all three groups and handle invalid or blocked storage", () => {
   assert.deepEqual(readInviteSettings(), { guestGroup: GUEST_GROUP, showVenues: SHOW_VENUES });
@@ -19,11 +33,10 @@ test("console preview settings accept all three groups and handle invalid or blo
   });
 });
 
-test("the GitHub Pages invite shows venues by default and retains the preview override", () => {
-  const hostname = "30112001aryan.github.io";
-  assert.equal(readInviteSettings(undefined, hostname).showVenues, true);
-  assert.equal(readInviteSettings({ getItem: () => "false" }, hostname).showVenues, false);
-  assert.equal(readInviteSettings(undefined, "127.0.0.1").showVenues, SHOW_VENUES);
+test("the review invitation hides venues by default and retains the preview override", () => {
+  assert.equal(SHOW_VENUES, false);
+  assert.equal(readInviteSettings().showVenues, false);
+  assert.equal(readInviteSettings({ getItem: (key) => key === "showVenues" ? "true" : null }).showVenues, true);
 });
 
 test("each guest group downloads only its own dates and event descriptions", () => {
@@ -137,8 +150,8 @@ test("the full invitation uses the latest six events and correct venue assignmen
     "dinner-card": ["wedding"],
   });
   const baraat = cards.find(([, name]) => name === "baraat-card")[2];
-  assert.match(html, /<article class="event-card baraat-card" data-groups="1 2">/);
-  assert.match(html, /<article class="event-card pheras-card" data-groups="1 2">/);
+  assert.match(html, /<div class="event-scene" data-groups="1 2"[^>]*>[\s\S]*?<article class="event-card morning-card">[\s\S]*?<\/article>\s*<article class="event-card baraat-card">/);
+  assert.match(html, /<article class="event-card pheras-card" data-groups="1 2"[^>]*>/);
   assert.match(baraat, /data-venue="hotel" data-venue-short data-groups="1 2"/);
   assert.match(baraat, /<span aria-label="to" data-groups="1 2">/);
   assert.match(html, /id="day-15" data-groups="1">\s*<h3 class="event-date">.*<\/h3>\s*<p class="day-venue" data-venue-details hidden>\s*<a data-venue="hotel"/);

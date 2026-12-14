@@ -42,8 +42,8 @@
     <link rel="preload" href="assets/doon-valley-at-dusk.webp" as="image" />
     <link rel="preload" href="assets/fonts/cormorant-italic-semibold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="styles.css?v=20261209-family-itinerary" />
-    <script src="app.js?v=20261211-admin-venues" type="module"></script>
+    <link rel="stylesheet" href="styles.css?v=20261214-friday-blue" />
+    <script src="app.js?v=20261214-review-hidden-venues" type="module"></script>
   </head>
   <body>
     <dialog class="welcome-cover" id="welcome-cover" aria-label="A wedding invitation from Saksham and Ayushi">
@@ -93,72 +93,75 @@
     </header>
 
     <main id="main">
-      <section class="hero" id="home" aria-labelledby="couple-names">
-        <div class="hero-art" aria-hidden="true"></div>
-        <div class="hero-vines" aria-hidden="true"></div>
-        <div class="petals" aria-hidden="true">
-          <i></i><i></i><i></i><i></i><i></i><i></i>
-        </div>
-        <div class="hero-inner">
-          <div class="hero-content">
-            <p class="hero-host">
-              <strong>Mrs. Mithlesh Rajendar Agarwal</strong>
-              <span>invites you to the wedding of</span>
-            </p>
-            <h1 id="couple-names" class="hero-title" tabindex="-1">Saksham & Ayushi</h1>
-            <div class="hero-couple">
-              <hgroup class="hero-person">
-                <h2>Saksham</h2>
-                <p><span>Son of</span> <strong>Ritu Agarwal and Pankaj Agarwal</strong></p>
-              </hgroup>
-              <span class="hero-ampersand" aria-hidden="true">&</span>
-              <hgroup class="hero-person">
-                <h2>Ayushi</h2>
-                <p><span>Daughter of</span> <strong>Nirmal Gupta and Suresh Kumar Gupta</strong></p>
-              </hgroup>
+      <div class="opening-scene" data-scene-hold="5500">
+        <section class="hero" id="home" aria-labelledby="couple-names">
+          <div class="hero-art" aria-hidden="true"></div>
+          <div class="hero-vines" aria-hidden="true"></div>
+          <div class="petals" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="hero-inner">
+            <div class="hero-content">
+              <p class="hero-host">
+                <strong>Mrs. Mithlesh Rajendar Agarwal</strong>
+                <span>invites you to the wedding of</span>
+              </p>
+              <h1 id="couple-names" class="hero-title" tabindex="-1">Saksham & Ayushi</h1>
+              <div class="hero-couple">
+                <hgroup class="hero-person">
+                  <h2>Saksham</h2>
+                  <p><span>Son of</span> <strong>Ritu Agarwal and Pankaj Agarwal</strong></p>
+                </hgroup>
+                <span class="hero-ampersand" aria-hidden="true">&</span>
+                <hgroup class="hero-person">
+                  <h2>Ayushi</h2>
+                  <p><span>Daughter of</span> <strong>Nirmal Gupta and Suresh Kumar Gupta</strong></p>
+                </hgroup>
+              </div>
+              <div class="hero-date">
+                <strong><time datetime="2027-01-16">16 January 2027</time></strong>
+                <span>Dehradun</span>
+              </div>
             </div>
-            <div class="hero-date">
-              <strong><time datetime="2027-01-16">16 January 2027</time></strong>
-              <span>Dehradun</span>
+            <div class="couple-portrait">
+              <div class="portrait-frame">
+                <img
+                  src="assets/saksham-ayushi-portrait.jpg"
+                  width="853"
+                  height="1280"
+                  alt="Saksham and Ayushi standing together in their engagement outfits"
+                />
+              </div>
             </div>
           </div>
-          <div class="couple-portrait">
-            <div class="portrait-frame">
-              <img
-                src="assets/saksham-ayushi-portrait.jpg"
-                width="853"
-                height="1280"
-                alt="Saksham and Ayushi standing together in their engagement outfits"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <div class="countdown-band">
-        <div>
-          <p class="countdown-heading" id="countdown-heading">
-            Counting down to forever
-          </p>
-        </div>
-        <div
-          class="countdown"
-          role="timer"
-          aria-label="Time until the wedding day in India"
-        >
-          <div><span id="days">—</span><small>Days</small></div>
-          <b aria-hidden="true">:</b>
-          <div><span id="hours">—</span><small>Hours</small></div>
-          <b aria-hidden="true">:</b>
-          <div><span id="minutes">—</span><small>Minutes</small></div>
-          <b aria-hidden="true">:</b>
-          <div><span id="seconds">—</span><small>Seconds</small></div>
+        <div class="countdown-band">
+          <div>
+            <p class="countdown-heading" id="countdown-heading">
+              Counting down to forever
+            </p>
+          </div>
+          <div
+            class="countdown"
+            role="timer"
+            aria-label="Time until the wedding day in India"
+          >
+            <div><span id="days">—</span><small>Days</small></div>
+            <b aria-hidden="true">:</b>
+            <div><span id="hours">—</span><small>Hours</small></div>
+            <b aria-hidden="true">:</b>
+            <div><span id="minutes">—</span><small>Minutes</small></div>
+            <b aria-hidden="true">:</b>
+            <div><span id="seconds">—</span><small>Seconds</small></div>
+          </div>
         </div>
       </div>
 
       <section
         class="invitation section-pad"
         id="invitation"
+        data-scene-hold="7500"
         aria-labelledby="invitation-title"
       >
         <img class="invitation-art" src="assets/garhwali-wedding-courtyard.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" />
@@ -193,88 +196,105 @@
         id="celebrations"
         aria-labelledby="celebrations-title"
       >
-        <div class="section-heading reveal">
-          <p class="eyebrow" id="celebrations-label">The wedding weekend</p>
-          <h2 id="celebrations-title">
-            <span id="celebration-duration">Two days.</span><br /><em>A lifetime of memories.</em>
-          </h2>
+        <div class="celebrations-intro" data-scene-hold="4400" data-scene-start>
+          <div class="section-heading reveal">
+            <p class="eyebrow" id="celebrations-label">The wedding weekend</p>
+            <h2 id="celebrations-title">
+              <span id="celebration-duration">Two days.</span><br /><em>A lifetime of memories.</em>
+            </h2>
+          </div>
+          <p class="schedule-note" data-venue-pending>
+            <strong>Dehradun</strong>
+            <span>Venue to be announced.</span>
+          </p>
         </div>
-        <p class="schedule-note" data-venue-pending>
-          <strong>Dehradun</strong>
-          <span>Venue to be announced.</span>
-        </p>
         <div class="event-day" id="day-15" data-groups="1">
           <h3 class="event-date"><time datetime="2027-01-15">Friday, 15 January</time></h3>
           <p class="day-venue" data-venue-details hidden>
             <a data-venue="hotel" target="_blank" rel="noopener noreferrer"></a>
           </p>
-          <article class="event-card haldi-card">
-            <img class="event-art event-art-haldi" src="assets/event-haldi.webp" width="960" height="640" alt="" loading="lazy" decoding="async" />
-            <div class="event-copy">
-              <p class="event-time">12:30 PM</p>
-              <h4>Haldi</h4>
-              <p>Golden hues, family blessings and a little mischief.</p>
-            </div>
-          </article>
-          <article class="event-card sangeet-card">
-            <img class="event-art event-art-sangeet" src="assets/event-sangeet.webp" width="960" height="640" alt="" loading="lazy" decoding="async" />
-            <div class="event-copy">
-              <p class="event-time">7:00 PM</p>
-              <h4>Sangeet</h4>
-              <p>A night of music, laughter and everyone’s favourite dance moves.</p>
-            </div>
-          </article>
+          <div class="event-scene" data-scene-hold="8500">
+            <h3 class="event-scene-date"><time datetime="2027-01-15">Friday, 15 January</time></h3>
+            <article class="event-card haldi-card">
+              <img class="event-art event-art-haldi" src="assets/event-haldi.webp" width="960" height="640" alt="" loading="lazy" decoding="async" />
+              <div class="event-copy">
+                <p class="event-time">12:30 PM</p>
+                <h4>Haldi</h4>
+                <p>Golden hues, family blessings and a little mischief.</p>
+                <p class="event-venue mobile-event-venue" data-venue-details hidden>
+                  <a data-venue="hotel" data-venue-short target="_blank" rel="noopener noreferrer"></a>
+                </p>
+              </div>
+            </article>
+            <article class="event-card sangeet-card">
+              <img class="event-art event-art-sangeet" src="assets/event-sangeet.webp" width="960" height="640" alt="" loading="lazy" decoding="async" />
+              <div class="event-copy">
+                <p class="event-time">7:00 PM</p>
+                <h4>Sangeet</h4>
+                <p>A night of music, laughter and everyone’s favourite dance moves.</p>
+                <p class="event-venue mobile-event-venue" data-venue-details hidden>
+                  <a data-venue="hotel" data-venue-short target="_blank" rel="noopener noreferrer"></a>
+                </p>
+              </div>
+            </article>
+          </div>
         </div>
         <div class="event-day" id="day-16">
           <h3 class="event-date"><time datetime="2027-01-16">Saturday, 16 January</time></h3>
-          <article class="event-card morning-card" data-groups="1 2">
-            <img class="event-art event-art-tilak" src="assets/event-tilak.webp" width="960" height="640" alt="" loading="lazy" decoding="async" />
-            <div class="event-copy">
-              <p class="event-time">12:00 PM</p>
-              <h4>Tilak & Saafa Bandhi</h4>
-              <p>Family blessings and colourful saafas set the celebrations in motion.</p>
-              <p class="event-venue" data-venue-details hidden>
-                <a data-venue="hotel" data-venue-short target="_blank" rel="noopener noreferrer"></a>
-              </p>
-            </div>
-          </article>
-          <article class="event-card baraat-card" data-groups="1 2">
-            <img class="event-art event-art-baraat" src="assets/event-baraat.webp" width="960" height="640" alt="" loading="lazy" decoding="async" />
-            <div class="event-copy">
-              <p class="event-time">2:00 PM</p>
-              <h4>Baraat Departure</h4>
-              <p>Dhol beats, dancing feet and a vintage ride in style.</p>
-              <p class="event-venue" data-venue-details hidden>
-                <a data-venue="hotel" data-venue-short data-groups="1 2" target="_blank" rel="noopener noreferrer"></a>
-                <span aria-label="to" data-groups="1 2">→</span>
-                <a data-venue="wedding" data-venue-short target="_blank" rel="noopener noreferrer"></a>
-              </p>
-            </div>
-          </article>
-          <article class="event-card pheras-card" data-groups="1 2">
-            <img class="event-art event-art-pheras" src="assets/event-pheras.webp" width="960" height="640" alt="" loading="lazy" decoding="async" />
-            <div class="event-copy">
-              <p class="event-time">5:00 PM</p>
-              <h4>Vedic Pheras</h4>
-              <p>Under the mandap, a lifetime of togetherness begins.</p>
-              <p class="event-venue" data-venue-details hidden>
-                <a data-venue="wedding" data-venue-short target="_blank" rel="noopener noreferrer"></a>
-              </p>
-            </div>
-          </article>
-          <article class="event-card dinner-card">
-            <img class="event-art event-art-jaimala" src="assets/event-jaimala.webp" width="960" height="640" alt="" loading="lazy" decoding="async" />
-            <div class="event-copy">
-              <p class="event-time">7:00 PM onwards</p>
-              <h4 data-groups="1 2">Jaimala & Dinner</h4>
-              <p data-groups="1 2">Join us for the exchange of garlands and a celebratory dinner with family and friends.</p>
-              <h4 data-groups="3">Wedding Celebration</h4>
-              <p data-groups="3">Join us for Jaimala and dinner as we celebrate Saksham and Ayushi.</p>
-              <p class="event-venue" data-venue-details hidden>
-                <a data-venue="wedding" data-venue-short target="_blank" rel="noopener noreferrer"></a>
-              </p>
-            </div>
-          </article>
+          <div class="event-scene" data-groups="1 2" data-scene-hold="9000">
+            <h3 class="event-scene-date"><time datetime="2027-01-16">Saturday, 16 January</time></h3>
+            <article class="event-card morning-card">
+              <img class="event-art event-art-tilak" src="assets/event-tilak.webp" width="960" height="640" alt="" loading="lazy" decoding="async" />
+              <div class="event-copy">
+                <p class="event-time">12:00 PM</p>
+                <h4>Tilak & Saafa Bandhi</h4>
+                <p>Family blessings and colourful saafas set the celebrations in motion.</p>
+                <p class="event-venue" data-venue-details hidden>
+                  <a data-venue="hotel" data-venue-short target="_blank" rel="noopener noreferrer"></a>
+                </p>
+              </div>
+            </article>
+            <article class="event-card baraat-card">
+              <img class="event-art event-art-baraat" src="assets/event-baraat.webp" width="960" height="640" alt="" loading="lazy" decoding="async" />
+              <div class="event-copy">
+                <p class="event-time">2:00 PM</p>
+                <h4>Baraat Departure</h4>
+                <p>Dhol beats, dancing feet and a vintage ride in style.</p>
+                <p class="event-venue" data-venue-details hidden>
+                  <a data-venue="hotel" data-venue-short data-groups="1 2" target="_blank" rel="noopener noreferrer"></a>
+                  <span aria-label="to" data-groups="1 2">→</span>
+                  <a data-venue="wedding" data-venue-short target="_blank" rel="noopener noreferrer"></a>
+                </p>
+              </div>
+            </article>
+          </div>
+          <div class="event-scene" data-scene-hold="9000">
+            <h3 class="event-scene-date"><time datetime="2027-01-16">Saturday, 16 January</time></h3>
+            <article class="event-card pheras-card" data-groups="1 2">
+              <img class="event-art event-art-pheras" src="assets/event-pheras.webp" width="960" height="640" alt="" loading="lazy" decoding="async" />
+              <div class="event-copy">
+                <p class="event-time">5:00 PM</p>
+                <h4>Vedic Pheras</h4>
+                <p>Under the mandap, a lifetime of togetherness begins.</p>
+                <p class="event-venue" data-venue-details hidden>
+                  <a data-venue="wedding" data-venue-short target="_blank" rel="noopener noreferrer"></a>
+                </p>
+              </div>
+            </article>
+            <article class="event-card dinner-card">
+              <img class="event-art event-art-jaimala" src="assets/event-jaimala.webp" width="960" height="640" alt="" loading="lazy" decoding="async" />
+              <div class="event-copy">
+                <p class="event-time">7:00 PM onwards</p>
+                <h4 data-groups="1 2">Jaimala & Dinner</h4>
+                <p data-groups="1 2">Join us for the exchange of garlands and a celebratory dinner with family and friends.</p>
+                <h4 data-groups="3">Wedding Celebration</h4>
+                <p data-groups="3">Join us for Jaimala and dinner as we celebrate Saksham and Ayushi.</p>
+                <p class="event-venue" data-venue-details hidden>
+                  <a data-venue="wedding" data-venue-short target="_blank" rel="noopener noreferrer"></a>
+                </p>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -283,62 +303,66 @@
         id="dehradun"
         aria-labelledby="guide-title"
       >
-        <div class="guide-backdrop" aria-hidden="true">
-          <img class="guide-panorama" src="assets/dehradun-guest-backdrop.png" width="1800" height="600" alt="" loading="lazy" decoding="async" />
-          <img class="guide-panorama-mobile" src="assets/dehradun-guest-backdrop.png" width="1800" height="600" alt="" loading="lazy" decoding="async" />
-        </div>
-        <div class="section-heading reveal">
-          <p class="eyebrow">For our guests</p>
-          <h2 id="guide-title">See you in <em>Dehradun.</em></h2>
-        </div>
-        <div class="guide-grid" id="guest-guide">
-          <article class="guide-note reveal">
-            <h3>Getting here</h3>
-            <p>
-              You can reach Dehradun via <strong>Jolly Grant Airport</strong> or
-              <strong>Dehradun Railway Station</strong>. Cabs are easily available
-              at both, and you can also book a ride through <strong>Uber</strong>
-              or <strong>Rapido</strong>.
-            </p>
-          </article>
-          <article class="guide-note reveal">
-            <h3>Winter evenings</h3>
-            <p>Bring your festive favourites and a warm shawl or jacket.</p>
-          </article>
-        </div>
-        <div class="venue-map-block" data-venue-details hidden>
-          <div class="venue-map-heading">
-            <p class="eyebrow" id="venue-map-label">Between the celebrations</p>
-            <div class="venue-map-controls" role="group" aria-label="Explore the wedding venues">
-              <button type="button" data-map-focus="all" data-groups="1 2" aria-pressed="true">Both venues</button>
-              <button type="button" data-map-focus="hotel" data-groups="1 2" aria-pressed="false">Madhuban</button>
-              <button type="button" data-map-focus="wedding" aria-pressed="false">Regal Manor</button>
-            </div>
+        <div class="travel-scene" data-scene-hold="6500">
+          <div class="guide-backdrop" aria-hidden="true">
+            <img class="guide-panorama" src="assets/dehradun-guest-backdrop.png" width="1800" height="600" alt="" loading="lazy" decoding="async" />
+            <img class="guide-panorama-mobile" src="assets/dehradun-guest-backdrop.png" width="1800" height="600" alt="" loading="lazy" decoding="async" />
           </div>
-          <div id="venue-map" class="venue-map" role="region" aria-label="Interactive map of the wedding venues"></div>
-          <p class="map-status" role="status">Loading the venue map…</p>
-          <p class="map-orientation" data-groups="1 2">Connection shown for orientation. Follow Google Maps for directions.</p>
+          <div class="section-heading reveal">
+            <p class="eyebrow">For our guests</p>
+            <h2 id="guide-title">See you in <em>Dehradun.</em></h2>
+          </div>
+          <div class="guide-grid" id="guest-guide">
+            <article class="guide-note reveal">
+              <h3>Getting here</h3>
+              <p>
+                You can reach Dehradun via <strong>Jolly Grant Airport</strong> or
+                <strong>Dehradun Railway Station</strong>. Cabs are easily available
+                at both, and you can also book a ride through <strong>Uber</strong>
+                or <strong>Rapido</strong>.
+              </p>
+            </article>
+            <article class="guide-note reveal">
+              <h3>Winter evenings</h3>
+              <p>Bring your festive favourites and a warm shawl or jacket.</p>
+            </article>
+          </div>
         </div>
-        <div class="venue-grid" data-venue-details hidden>
-          <article class="venue-card" data-groups="1 2">
-            <p class="eyebrow">The hotel</p>
-            <h3><a data-venue="hotel" target="_blank" rel="noopener noreferrer"></a></h3>
-            <p id="hotel-events">15 January &amp; 16 January before the Baraat.</p>
-          </article>
-          <article class="venue-card">
-            <p class="eyebrow">The wedding venue</p>
-            <h3><a data-venue="wedding" target="_blank" rel="noopener noreferrer"></a></h3>
-            <p>Malsi, Mussoorie Road, Dehradun</p>
-            <p data-groups="1 2">16 January · Baraat arrival, Vedic Pheras, Jaimala &amp; Dinner.</p>
-            <p data-groups="3">Saturday, 16 January · 7:00 PM onwards</p>
-          </article>
+        <div class="venues-scene" data-venue-details hidden data-scene-hold="7200">
+          <div class="venue-map-block" data-venue-details hidden>
+            <div class="venue-map-heading">
+              <p class="eyebrow" id="venue-map-label">Between the celebrations</p>
+              <div class="venue-map-controls" role="group" aria-label="Explore the wedding venues">
+                <button type="button" data-map-focus="all" data-groups="1 2" aria-pressed="true">Both venues</button>
+                <button type="button" data-map-focus="hotel" data-groups="1 2" aria-pressed="false">Madhuban</button>
+                <button type="button" data-map-focus="wedding" aria-pressed="false">Regal Manor</button>
+              </div>
+            </div>
+            <div id="venue-map" class="venue-map" role="region" aria-label="Interactive map of the wedding venues"></div>
+            <p class="map-status" role="status">Loading the venue map…</p>
+            <p class="map-orientation" data-groups="1 2">Connection shown for orientation. Follow Google Maps for directions.</p>
+          </div>
+          <div class="venue-grid" data-venue-details hidden>
+            <article class="venue-card" data-groups="1 2">
+              <p class="eyebrow">The hotel</p>
+              <h3><a data-venue="hotel" target="_blank" rel="noopener noreferrer"></a></h3>
+              <p id="hotel-events">15 January &amp; 16 January before the Baraat.</p>
+            </article>
+            <article class="venue-card">
+              <p class="eyebrow">The wedding venue</p>
+              <h3><a data-venue="wedding" target="_blank" rel="noopener noreferrer"></a></h3>
+              <p>Malsi, Mussoorie Road, Dehradun</p>
+              <p data-groups="1 2">16 January · Baraat arrival, Vedic Pheras, Jaimala &amp; Dinner.</p>
+              <p data-groups="3">Saturday, 16 January · 7:00 PM onwards</p>
+            </article>
+          </div>
         </div>
         <p class="venue-pending reveal">
           Arrival details will be shared soon.
         </p>
       </section>
 
-      <section class="family-help section-pad" id="family-help" aria-labelledby="family-help-title">
+      <section class="family-help section-pad" id="family-help" aria-labelledby="family-help-title" data-scene-hold="7200">
         <svg class="contact-symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <symbol id="icon-whatsapp" viewBox="0 0 24 24">
@@ -396,7 +420,7 @@
         </div>
       </section>
 
-      <section class="closing section-pad" aria-labelledby="closing-title">
+      <section class="closing section-pad" aria-labelledby="closing-title" data-scene-hold="0">
         <span class="aipan-mark" aria-hidden="true"></span>
         <h2 class="closing-names" id="closing-title">
           Saksham <span>&</span> Ayushi
@@ -413,7 +437,11 @@
       <source src="assets/wedding-instrumental.m4a?v=20261206-bhairav-louder" type="audio/mp4" />
     </audio>
     <button class="floating-control scroll-down" id="scroll-down" type="button" aria-label="Scroll down" title="Scroll down" hidden>
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="tour-arrow" d="M12 4v16m-6-6 6 6 6-6" />
+        <path class="tour-play" d="M8 5.5l10 6.5-10 6.5z" />
+        <path class="tour-pause" d="M9 6v12m6-12v12" />
+      </svg>
     </button>
     <button
       class="floating-control music-toggle"

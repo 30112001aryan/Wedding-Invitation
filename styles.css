@@ -1433,8 +1433,10 @@ footer a span {
   .hero::before {
     height: clamp(124px, 32vw, 190px);
     background-image: url("assets/dehradun-mobile.jpg");
+    background-position: center clamp(-38px, -8vw, -24px);
+    background-size: 146% auto;
     opacity: .96;
-    mask-image: linear-gradient(#000 56%, transparent);
+    mask-image: linear-gradient(#000 40px, transparent 67px);
   }
   .hero-vines {
     inset-block-start: 61px;
@@ -1899,6 +1901,449 @@ footer a span {
   }
 }
 
+.opening-scene,
+.celebrations-intro,
+.event-scene,
+.travel-scene,
+.venues-scene {
+  display: contents;
+}
+.event-scene-date,
+.mobile-event-venue {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  main {
+    --scene-width: min(calc(100% - 24px), 476px);
+    --scene-height: calc(100svh - 30px);
+    --scene-inset: clamp(18px, 6vw, 30px);
+    display: flow-root;
+    background: #eddfd1;
+  }
+  .site-header {
+    top: 15px;
+    left: 50%;
+    right: auto;
+    width: min(calc(100% - 24px), 476px);
+    height: 60px;
+    padding-inline: 15px;
+    transform: translateX(-50%);
+    background: none;
+  }
+  .opening-scene,
+  .invitation.section-pad,
+  .event-scene,
+  .travel-scene,
+  .venues-scene,
+  .family-help,
+  .closing {
+    width: var(--scene-width);
+    min-height: var(--scene-height);
+    margin: 15px auto 24px;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px #69412c14;
+  }
+  .opening-scene,
+  .travel-scene,
+  .venues-scene {
+    background-color: var(--paper);
+  }
+  .opening-scene {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .opening-scene .hero {
+    flex: 1;
+    padding: 68px var(--scene-inset) 19px;
+    background: #faf0e2;
+  }
+  .opening-scene .hero-inner {
+    gap: 22px;
+  }
+  .opening-scene .hero-host strong {
+    font-size: clamp(22px, 6vw, 27px);
+  }
+  .opening-scene .hero-couple {
+    width: 100%;
+    margin-top: 16px;
+  }
+  .opening-scene .hero-date {
+    margin-top: 16px;
+  }
+  .opening-scene .couple-portrait {
+    width: min(82%, 264px, max(174px, calc((100svh - 385px) * .79)));
+  }
+  .opening-scene .portrait-frame {
+    aspect-ratio: 6 / 7;
+  }
+  .opening-scene .countdown-band {
+    min-height: auto;
+    gap: 8px;
+    padding: 13px 12px 15px;
+  }
+  .opening-scene .countdown span {
+    font-size: clamp(30px, 9vw, 37px);
+  }
+
+  .invitation.section-pad {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: clamp(178px, 35svh, 270px) clamp(14px, 4.6vw, 24px) clamp(35px, 7svh, 58px);
+    background: linear-gradient(#e5c9a5, #fbefdd 65%, #fff7e8);
+  }
+  .invitation-art {
+    height: clamp(215px, 43svh, 336px);
+    object-position: 30% 34%;
+    mask-image: linear-gradient(#000 68%, transparent);
+  }
+  .invitation-copy {
+    width: 100%;
+    padding: 18px clamp(8px, 2.6vw, 16px) 12px;
+    box-shadow: 0 10px 25px #42221e2e;
+  }
+  .js-reveals .invitation-copy,
+  .js-reveals .celebrations-intro .section-heading {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .invitation-copy::before,
+  .invitation-copy::after {
+    inset-inline: -6px;
+    height: 17px;
+  }
+  .invitation-copy::before {
+    top: -8px;
+  }
+  .invitation-copy::after {
+    bottom: -8px;
+  }
+  .invitation-copy > .eyebrow {
+    margin-bottom: 10px;
+    color: var(--wine-dark);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: .16em;
+  }
+  .invitation-copy > .eyebrow::after {
+    display: none;
+  }
+  .invitation-copy .guest-greeting {
+    line-height: 1.25;
+  }
+  .invitation-copy h2 {
+    margin-bottom: 13px;
+  }
+  .invitation .invitation-copy > p.family-signoff {
+    margin-bottom: 0;
+    padding-top: 0;
+  }
+  .invitation-copy .family-signoff span {
+    margin-top: 0;
+    line-height: 1.2;
+  }
+
+  .celebrations,
+  .guest-guide {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+  .celebrations-intro {
+    display: flow-root;
+  }
+  .celebrations-intro .section-heading {
+    padding: 14px var(--scene-inset) 6px;
+  }
+  .celebrations-intro .section-heading .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .16em;
+  }
+  .celebrations-intro .section-heading h2 {
+    font-size: clamp(30px, 8vw, 39px);
+    margin: 9px 0;
+  }
+  .celebrations .schedule-note {
+    width: var(--scene-width);
+    margin-block: 6px 16px;
+  }
+  #day-15,
+  #day-16,
+  .event-day:not([hidden]) + #day-16 {
+    display: flow-root;
+    max-width: none;
+    margin: 0;
+  }
+  .celebrations .event-date,
+  .celebrations .day-venue {
+    display: none;
+  }
+  .event-scene {
+    --event-scene-edge: #eac9d3ba;
+    --event-scene-center: #f7e3e6eb;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    padding: 24px clamp(12px, 4vw, 24px) 36px;
+    background:
+      linear-gradient(145deg, var(--event-scene-edge), var(--event-scene-center) 51%, var(--event-scene-edge)),
+      url("assets/family-chintz.webp") center top / 360px repeat,
+      var(--paper);
+    text-align: center;
+  }
+  #day-15 .event-scene {
+    --event-scene-edge: #bacde3cc;
+    --event-scene-center: #e3ecf6ed;
+  }
+  #day-16 .event-scene:has(.morning-card) {
+    --event-scene-edge: #e5d0e6c4;
+    --event-scene-center: #f4e8f1ed;
+  }
+  .event-scene .event-card {
+    border-radius: 14px;
+    box-shadow: 0 3px 12px #643b2c14;
+  }
+  .event-scene .morning-card {
+    background: #dfede6;
+  }
+  .event-scene .dinner-card {
+    background: #fae9cd;
+  }
+  .event-scene-date {
+    display: block;
+    color: var(--wine-dark);
+    font: italic 600 clamp(24px, 6.3vw, 32px)/1.12 var(--serif);
+  }
+  .event-scene-date::after {
+    content: "";
+    display: block;
+    width: 29px;
+    margin: 8px auto 0;
+    border-top: 1px solid #b28a56;
+  }
+  .event-scene .event-art {
+    height: clamp(92px, 18svh, 157px);
+    aspect-ratio: auto;
+    border: 0;
+  }
+  .event-scene .event-copy {
+    padding: 9px 12px 12px;
+    line-height: 1.35;
+  }
+  .event-scene .event-time {
+    padding: 0;
+    background: none;
+    color: var(--wine);
+    letter-spacing: .13em;
+    font-size: 12px;
+  }
+  .event-scene h4 {
+    margin: 4px 0;
+    font-size: clamp(27px, 7.65vw, 36px);
+    text-wrap: balance;
+  }
+  .event-scene .event-copy > p:not(.event-time):not(.event-venue) {
+    font-size: 14px;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+  .event-scene .event-venue {
+    margin-top: 5px;
+    padding: 0;
+    border: 0;
+  }
+  .mobile-event-venue {
+    display: block;
+  }
+  :root[data-guest-group="3"] .event-scene {
+    gap: 22px;
+    padding: 35px var(--scene-inset) 55px;
+  }
+  :root[data-guest-group="3"] .event-scene .event-card {
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  :root[data-guest-group="3"] .event-scene .event-art {
+    height: auto;
+    aspect-ratio: 3 / 2;
+    border-radius: 30px 30px 6px 6px;
+  }
+  :root[data-guest-group="3"] .event-scene .event-copy {
+    padding: 20px 0 0;
+  }
+  :root[data-guest-group="3"] .event-scene h4 {
+    font-size: clamp(34px, 9.8vw, 49px);
+  }
+
+  .travel-scene,
+  .venues-scene {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    padding: 31px var(--scene-inset) 49px;
+  }
+  .travel-scene {
+    position: relative;
+    isolation: isolate;
+  }
+  .travel-scene .guide-backdrop {
+    opacity: .26;
+  }
+  .travel-scene .guide-panorama {
+    inset: min(14%, 86px) auto auto 0;
+    width: 200%;
+  }
+  .travel-scene .guide-panorama-mobile {
+    display: block;
+    inset: auto 0 min(10%, 68px) auto;
+    width: 200%;
+  }
+  .travel-scene .guide-grid {
+    margin-top: 28px;
+  }
+  .venues-scene .venue-map-block,
+  .venues-scene .venue-grid {
+    width: 100%;
+    margin: 0;
+  }
+  .venues-scene .venue-map-block {
+    background: none;
+    box-shadow: none;
+  }
+  .venues-scene .venue-map-heading {
+    padding: 0 0 14px;
+  }
+  .venues-scene .venue-map {
+    height: clamp(180px, 29svh, 243px);
+    border-radius: 10px;
+  }
+  .venues-scene .map-status,
+  .venues-scene .map-orientation {
+    padding-inline: 0;
+  }
+  .venues-scene .venue-grid {
+    gap: 0;
+  }
+  .venues-scene .venue-card {
+    padding: 14px 0 12px;
+    border-top: 1px solid #c4a68165;
+    background: transparent;
+    box-shadow: none;
+  }
+  .venues-scene .venue-card h3 {
+    margin: 4px 0 5px;
+    font-size: 23px;
+    line-height: 1.12;
+  }
+  .guest-guide > .venue-pending {
+    margin: 0 auto 24px;
+    padding-inline: var(--scene-inset);
+  }
+  .family-help {
+    align-content: center;
+    padding: 32px var(--scene-inset) 47px;
+  }
+  .family-heading {
+    padding-block: 18px;
+  }
+  .family-heading img {
+    margin-bottom: 8px;
+  }
+  .family-details,
+  .guest-actions,
+  .contact-list {
+    gap: 9px;
+  }
+  .contact-list {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 134px), 1fr));
+  }
+  .contact-card .help-icon,
+  .contact-card .contact-arrow {
+    display: none;
+  }
+  .contact-card {
+    min-height: 52px;
+  }
+  .guest-action,
+  .contact-list {
+    padding: 12px;
+    box-shadow: none;
+  }
+  .guest-action h3 {
+    font-size: 25px;
+  }
+  .guest-action-label {
+    margin-top: 5px;
+  }
+  .closing {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-inline: var(--scene-inset);
+  }
+}
+@media (max-width: 760px) and (max-height: 740px) {
+  .opening-scene .hero {
+    padding-block: 62px 13px;
+  }
+  .opening-scene .hero-inner {
+    gap: 14px;
+  }
+  .opening-scene .couple-portrait {
+    width: min(76%, 220px, max(155px, calc((100svh - 440px) * .82)));
+  }
+  .opening-scene .countdown-band {
+    padding-block: 10px 12px;
+  }
+  .invitation.section-pad {
+    padding-block: clamp(120px, 24svh, 168px) 29px;
+  }
+  .invitation-art {
+    height: clamp(184px, 36svh, 240px);
+  }
+  .invitation-copy > p:not(.eyebrow):not(.guest-greeting) {
+    line-height: 1.6;
+  }
+  .travel-scene,
+  .venues-scene,
+  .family-help {
+    padding-block: 24px 34px;
+  }
+  .venues-scene .venue-map {
+    height: clamp(158px, 27svh, 201px);
+  }
+  .family-heading {
+    padding-block: 12px;
+  }
+  .guest-action,
+  .contact-list {
+    padding: 9px;
+  }
+}
+
+@media (max-width: 760px) and (max-height: 620px) {
+  .event-scene {
+    gap: 9px;
+    padding-block: 13px 19px;
+  }
+  .event-scene .event-art {
+    height: clamp(72px, 14svh, 87px);
+  }
+  .event-scene .event-copy {
+    padding-block: 7px 9px;
+  }
+}
+
 .floating-control {
   position: fixed;
   bottom: max(16px, env(safe-area-inset-bottom));
@@ -1921,6 +2366,11 @@ footer a span {
 }
 .scroll-down {
   left: max(16px, env(safe-area-inset-left));
+}
+.scroll-down:not([data-tour]) :is(.tour-play, .tour-pause),
+.scroll-down[data-tour="paused"] :is(.tour-arrow, .tour-pause),
+.scroll-down[data-tour="playing"] :is(.tour-arrow, .tour-play) {
+  display: none;
 }
 .scroll-down[aria-disabled="true"] {
   opacity: .5;
