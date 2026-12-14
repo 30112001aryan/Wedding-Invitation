@@ -1,13 +1,13 @@
-// Venue visibility defaults to off for the review invitation and guest builds.
+// Default for guest builds. GitHub Pages shows venues on the review invitation.
 export const SHOW_VENUES = false;
 // 1: both days; 2: 16 January, hotel and venue; 3: 16 January, venue only.
 export const GUEST_GROUP = 1;
 export const PREVIEW_ENABLED = true;
 
-export function readInviteSettings(storage) {
+export function readInviteSettings(storage, hostname = globalThis.location?.hostname) {
   const defaults = {
     guestGroup: GUEST_GROUP,
-    showVenues: SHOW_VENUES,
+    showVenues: SHOW_VENUES || (PREVIEW_ENABLED && hostname === "30112001aryan.github.io"),
   };
   if (!PREVIEW_ENABLED) return defaults;
   try {
@@ -133,28 +133,6 @@ export function pauseMusicInBackground(page, music, syncMusic) {
   page.defaultView.addEventListener("focus", resumeMusic);
 }
 
-export function sceneTourStops(scenes, viewport, limit) {
-  if (viewport <= 0) return [];
-  const margin = Math.min(18, viewport * .035);
-  const stops = [];
-  const add = (position, hold) => {
-    const y = Math.max(0, Math.min(limit, Math.round(position)));
-    if (!stops.length || y > stops.at(-1).y + 16) stops.push({ y, hold });
-  };
-  for (const { top, bottom, hold, alignStart } of scenes) {
-    if (bottom - top <= viewport) {
-      add(alignStart ? top - margin : (top + bottom - viewport) / 2, hold);
-      continue;
-    }
-    // Keep some of the previous view visible when a card grows on a short screen.
-    const first = top - margin;
-    const last = bottom - viewport + margin;
-    const steps = Math.ceil((last - first) / (viewport * .82));
-    for (let step = 0; step <= steps; step++) add(first + (last - first) * step / steps, hold);
-  }
-  return stops;
-}
-
 if (typeof document !== "undefined") {
   const { guestGroup, showVenues } = readInviteSettings();
   // PREVIEW_ONLY_START
@@ -234,71 +212,9 @@ if (typeof document !== "undefined") {
     syncMusic();
   });
   const scrollDown = document.getElementById("scroll-down");
-  const page = document.scrollingElement;
-  const mobileTour = matchMedia("(max-width: 760px) and (prefers-reduced-motion: no-preference)");
-  const sceneElements = [...document.querySelectorAll("[data-scene-hold]")];
-  let tourTimer;
-  let tourFrame;
-  let tourPlaying = false;
-  let tourPosition;
-  const setTourControl = (state) => {
-    const label = state === "playing" ? "Pause invitation tour" :
-      state === "paused" ? "Resume invitation tour" : "Scroll down";
-    scrollDown.setAttribute("aria-label", label);
-    scrollDown.title = label;
-    if (state) scrollDown.dataset.tour = state;
-    else delete scrollDown.dataset.tour;
-  };
-  const pauseTour = (finished = false) => {
-    if (!tourPlaying && !finished) return;
-    clearTimeout(tourTimer);
-    cancelAnimationFrame(tourFrame);
-    tourPlaying = false;
-    setTourControl(finished ? "" : "paused");
-  };
-  const advanceTour = () => {
-    const from = page.scrollTop;
-    const viewport = page.clientHeight;
-    const scenes = sceneElements.flatMap((element) => {
-      const { top, bottom, height } = element.getBoundingClientRect();
-      return height ? [{
-        top: top + from,
-        bottom: bottom + from,
-        hold: Number(element.dataset.sceneHold),
-        alignStart: element.hasAttribute("data-scene-start"),
-      }] : [];
-    });
-    const stops = sceneTourStops(scenes, viewport, page.scrollHeight - viewport);
-    const index = stops.findIndex(({ y }) => y > from + 16);
-    if (index < 0) {
-      pauseTour(true);
-      return;
-    }
-    const next = stops[index];
-    const duration = next.y - from < viewport / 3 ? 900 : 1550;
-    let startTime;
-    const glide = (now) => {
-      startTime ??= now;
-      const progress = Math.min(1, (now - startTime) / duration);
-      const eased = progress * progress * (3 - 2 * progress);
-      tourPosition = from + (next.y - from) * eased;
-      window.scrollTo({ top: tourPosition, behavior: "instant" });
-      if (progress < 1) tourFrame = requestAnimationFrame(glide);
-      else if (index === stops.length - 1) pauseTour(true);
-      else tourTimer = setTimeout(advanceTour, next.hold);
-    };
-    tourFrame = requestAnimationFrame(glide);
-  };
-  const playTour = (delay = 0) => {
-    if (!mobileTour.matches || document.hidden || tourPlaying) return;
-    tourPlaying = true;
-    tourPosition = page.scrollTop;
-    setTourControl("playing");
-    tourTimer = setTimeout(advanceTour, delay);
-  };
   const syncScrollDown = () => {
+    const page = document.scrollingElement;
     const atBottom = page.scrollTop + page.clientHeight >= page.scrollHeight - 1;
-    if (tourPlaying && Math.abs(page.scrollTop - tourPosition) > 12) pauseTour();
     scrollDown.setAttribute("aria-disabled", String(atBottom));
   };
   const showPageControls = () => {
@@ -307,25 +223,10 @@ if (typeof document !== "undefined") {
     syncScrollDown();
   };
   scrollDown.addEventListener("click", () => {
-    if (tourPlaying) pauseTour();
-    else if (scrollDown.getAttribute("aria-disabled") === "true") return;
-    else if (mobileTour.matches && scrollDown.dataset.tour === "paused") playTour();
-    else {
+    if (scrollDown.getAttribute("aria-disabled") !== "true") {
       window.scrollBy({ top: window.innerHeight * 0.85 });
     }
   });
-  for (const type of ["pointerdown", "touchstart", "wheel", "keydown"]) {
-    window.addEventListener(type, (event) => {
-      if (!tourPlaying) return;
-      const activatesButton = type === "pointerdown" || type === "touchstart" || event.key === "Enter" || event.key === " ";
-      if (!activatesButton || !event.composedPath().includes(scrollDown)) pauseTour();
-    }, { capture: true, passive: true });
-  }
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) pauseTour();
-  });
-  for (const type of ["pagehide", "blur", "hashchange"]) window.addEventListener(type, () => pauseTour());
-  mobileTour.addEventListener?.("change", () => pauseTour(true));
   window.addEventListener("scroll", syncScrollDown, { passive: true });
   window.addEventListener("resize", syncScrollDown);
 
@@ -338,9 +239,6 @@ if (typeof document !== "undefined") {
       document.documentElement.classList.remove("invitation-closed");
       showPageControls();
       document.getElementById("couple-names").focus({ preventScroll: true });
-      if (openInvitation.disabled && (!location.hash || location.hash === "#home")) {
-        playTour(Number(sceneElements[0].dataset.sceneHold));
-      }
     });
     openInvitation.addEventListener("click", () => {
       // Start within the seal's click so mobile browsers allow the audio.
