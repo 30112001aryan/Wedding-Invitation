@@ -96,6 +96,9 @@ test("guest builds remove other events and lock preview overrides in both venue 
       const days = [...html.matchAll(/<div class="event-day" id="(day-\d+)"([^>]*)>/g)];
       assert.deepEqual(days.map(([, id]) => id), group === 1 ? ["day-15", "day-16"] : ["day-16"]);
       for (const [, , attrs] of days) assert.doesNotMatch(attrs, /\bhidden\b/);
+      assert.equal(html.includes("Pool Deck"), announced && group === 1);
+      assert.equal(html.includes("Upvan Lawns"), announced && group === 1);
+      assert.equal(html.includes("Phool Wari Banquet"), announced && group !== 3);
       if (announced) {
         assert.doesNotMatch(html, /Venue to be announced/);
         assert.match(html, /Regal Manor by Grand Dream/);
