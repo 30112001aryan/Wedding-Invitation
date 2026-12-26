@@ -106,6 +106,7 @@ test("guest builds remove other events and lock preview overrides in both venue 
       assert.equal(html.includes("Pool Deck"), announced && group === 1);
       assert.equal(html.includes("Upvan Lawns"), announced && (group === 1 || group === 4));
       assert.equal(html.includes("Phool Wari Banquet"), announced && group < 3);
+      assert.equal(html.includes("Arrival details will be shared soon."), !announced);
       if (announced) {
         assert.doesNotMatch(html, /Venue to be announced/);
         assert.match(html, /Regal Manor by Grand Dream/);

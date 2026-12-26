@@ -150,6 +150,7 @@ test("the full invitation uses the latest six events and correct venue assignmen
   assert.match(html, /id="day-15" data-groups="1 4">\s*<h3 class="event-date">.*<\/h3>\s*<p class="day-venue" data-venue-details hidden>\s*<a data-venue="hotel"/);
   for (const [, key] of html.matchAll(/data-venue="([^"]+)"/g)) assert.ok(venues[key]);
   assert.match(html, /data-venue-pending>\s*<strong>Dehradun<\/strong>\s*<span>Venue to be announced\.<\/span>/);
+  assert.match(html, /<p class="venue-pending reveal" data-venue-pending>\s*Arrival details will be shared soon\./);
 });
 
 test("the doorway reveal centres its opening and fills portrait and wide screens", () => {
