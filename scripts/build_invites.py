@@ -90,13 +90,13 @@ def build(group, venue_mode, output, projects):
     # Reuse the source configuration and calendar formatter rather than maintain a second itinerary.
     config = json.loads(subprocess.check_output([
         "node", "--input-type=module", "-e",
-        """import {venues, SHOW_VENUES, calendarForGroup} from './app.js';
+        """import {venues, calendarForGroup} from './app.js';
 import {readFileSync} from 'node:fs';
-console.log(JSON.stringify({venues, showVenues: SHOW_VENUES,
+console.log(JSON.stringify({venues,
 calendar: calendarForGroup(readFileSync('wedding.ics','utf8'), Number(process.argv[1]))}));""",
         str(group),
     ], cwd=ROOT, text=True))
-    announced = config["showVenues"] if venue_mode == "code-default" else venue_mode == "show"
+    announced = group in (3, 4) if venue_mode == "code-default" else venue_mode == "show"
     project = projects[str(group)]
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", project):
         raise ValueError("Invalid Cloudflare project name: " + project)
@@ -114,7 +114,7 @@ calendar: calendarForGroup(readFileSync('wedding.ics','utf8'), Number(process.ar
     ignored = [".DS_Store", "*.log"]
     if not announced:
         ignored += ["vendor", "venue-connection.geojson"]
-    elif group == 3:
+    elif group in (3, 4):
         ignored += ["venue-connection.geojson"]
     shutil.copytree(ROOT / "assets", target / "assets", ignore=shutil.ignore_patterns(*ignored))
     shutil.copyfile(ROOT / "styles.css", target / "styles.css")
@@ -128,7 +128,7 @@ calendar: calendarForGroup(readFileSync('wedding.ics','utf8'), Number(process.ar
         raise ValueError("Expected both preview-only source sections")
     for name, value in [("GUEST_GROUP", str(group)), ("SHOW_VENUES", str(announced).lower()),
                         ("PREVIEW_ENABLED", "false")]:
-        js, count = re.subn(r"export const " + name + r" = (?:true|false|[123]);",
+        js, count = re.subn(r"export const " + name + r" = (?:true|false|[1-4]);",
                             "export const " + name + " = " + value + ";", js, count=1)
         if count != 1:
             raise ValueError("Missing source setting: " + name)
@@ -163,9 +163,11 @@ calendar: calendarForGroup(readFileSync('wedding.ics','utf8'), Number(process.ar
         node.children = [child for item in node.children if (child := prune(item)) is not None]
         if node.tag == "html":
             node.set("data-guest-group", str(group))
+        if "data-groups" in attrs:
+            node.unhide()
         if announced and "data-venue-details" in attrs:
             node.unhide()
-        if group != 1:
+        if group in (2, 3):
             replacements = {
                 "celebrations-label": "Saturday evening" if group == 3 else "The wedding day",
                 "celebration-duration": "Celebrate with us." if group == 3 else "One day.",
@@ -180,6 +182,12 @@ calendar: calendarForGroup(readFileSync('wedding.ics','utf8'), Number(process.ar
                                       or attrs.get("property") == "og:description"):
                 node.set("content", "Celebrate the wedding of Saksham and Ayushi on 16 January 2027 from 7:00 PM onwards in Dehradun."
                          if group == 3 else "Celebrate Saksham and Ayushi’s wedding with Agarwal's on 16 January 2027 in Dehradun.")
+        if group == 4:
+            if identity == "hotel-events":
+                node.children = ["15 January · Sangeet at Upvan Lawns."]
+            if node.tag == "meta" and (attrs.get("name") in ("description", "twitter:description")
+                                      or attrs.get("property") == "og:description"):
+                node.set("content", "Join Saksham and Ayushi for Sangeet on 15 January and the Baraat and wedding celebrations on 16 January in Dehradun.")
         if group == 3 and identity == "venue-map-label":
             node.children = ["Your way to the wedding"]
         if "data-venue" in attrs:
@@ -209,13 +217,13 @@ calendar: calendarForGroup(readFileSync('wedding.ics','utf8'), Number(process.ar
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--group", choices=["all", "1", "2", "3"], default="all")
+    projects = json.loads((ROOT / "cloudflare-projects.json").read_text())
+    parser.add_argument("--group", choices=["all", *projects], default="all")
     parser.add_argument("--venues", choices=["code-default", "show", "hide"], default="code-default")
     parser.add_argument("--out", type=Path, default=ROOT / "dist")
     args = parser.parse_args()
-    projects = json.loads((ROOT / "cloudflare-projects.json").read_text())
     output = args.out.resolve()
-    groups = [1, 2, 3] if args.group == "all" else [int(args.group)]
+    groups = list(map(int, projects)) if args.group == "all" else [int(args.group)]
     sites = [build(group, args.venues, output, projects) for group in groups]
     (output / "release.json").write_text(json.dumps({"sites": sites}, indent=2) + "\n")
     for site in sites:

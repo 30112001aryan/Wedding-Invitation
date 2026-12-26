@@ -43,7 +43,7 @@
     <link rel="preload" href="assets/fonts/cormorant-italic-semibold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
     <link rel="stylesheet" href="styles.css?v=20261214-travel-backdrop" />
-    <script src="app.js?v=20261211-admin-venues" type="module"></script>
+    <script src="app.js?v=20261225-guest-groups" type="module"></script>
   </head>
   <body>
     <dialog class="welcome-cover" id="welcome-cover" aria-label="A wedding invitation from Saksham and Ayushi">
@@ -168,14 +168,14 @@
             Dear family & friends,
           </p>
           <h2 id="invitation-title">
-            <span data-groups="1 2">Seven vows.</span><span data-groups="3">A joyful beginning.</span><br /><em>A lifetime together.</em>
+            <span data-groups="1 2 4">Seven vows.</span><span data-groups="3">A joyful beginning.</span><br /><em>A lifetime together.</em>
           </h2>
           <p>
             With great joy, <strong>Mrs. Mithlesh Rajendar Agarwal</strong> invites
             you to Dehradun to celebrate the wedding of her grandson
             <strong>Saksham</strong> to <strong>Ayushi</strong>.
           </p>
-          <p data-groups="1 2">
+          <p data-groups="1 2 4">
             As they begin their life together, join us for sacred traditions,
             laughter and moments to treasure. Your presence and blessings will
             make this celebration all the more special.
@@ -203,12 +203,12 @@
           <strong>Dehradun</strong>
           <span>Venue to be announced.</span>
         </p>
-        <div class="event-day" id="day-15" data-groups="1">
+        <div class="event-day" id="day-15" data-groups="1 4">
           <h3 class="event-date"><time datetime="2027-01-15">Friday, 15 January</time></h3>
           <p class="day-venue" data-venue-details hidden>
             <a data-venue="hotel" target="_blank" rel="noopener noreferrer"></a>
           </p>
-          <article class="event-card haldi-card">
+          <article class="event-card haldi-card" data-groups="1">
             <img class="event-art event-art-haldi" src="assets/event-haldi.webp" width="960" height="640" alt="" loading="lazy" decoding="async" />
             <div class="event-copy">
               <p class="event-time">12:30 PM</p>
@@ -240,12 +240,15 @@
               </p>
             </div>
           </article>
-          <article class="event-card baraat-card" data-groups="1 2">
+          <article class="event-card baraat-card" data-groups="1 2 4">
             <img class="event-art event-art-baraat" src="assets/event-baraat.webp" width="960" height="640" alt="" loading="lazy" decoding="async" />
             <div class="event-copy">
-              <p class="event-time">2:00 PM</p>
-              <h4>Baraat Departure</h4>
-              <p>Dhol beats, dancing feet and a vintage ride in style.</p>
+              <p class="event-time" data-groups="1 2">2:00 PM</p>
+              <h4 data-groups="1 2">Baraat Departure</h4>
+              <p data-groups="1 2">Dhol beats, dancing feet and a vintage ride in style.</p>
+              <p class="event-time" data-groups="4" hidden>3:00 PM</p>
+              <h4 data-groups="4" hidden>Baraat Assembly</h4>
+              <p data-groups="4" hidden>Gather for dhol, dancing and a joyful welcome for the Baraat.</p>
               <p class="event-venue" data-venue-details hidden>
                 <a data-venue="hotel" data-venue-short data-groups="1 2" target="_blank" rel="noopener noreferrer"></a>
                 <span aria-label="to" data-groups="1 2">→</span>
@@ -253,7 +256,7 @@
               </p>
             </div>
           </article>
-          <article class="event-card pheras-card" data-groups="1 2">
+          <article class="event-card pheras-card" data-groups="1 2 4">
             <img class="event-art event-art-pheras" src="assets/event-pheras.webp" width="960" height="640" alt="" loading="lazy" decoding="async" />
             <div class="event-copy">
               <p class="event-time">5:00 PM</p>
@@ -268,8 +271,8 @@
             <img class="event-art event-art-jaimala" src="assets/event-jaimala.webp" width="960" height="640" alt="" loading="lazy" decoding="async" />
             <div class="event-copy">
               <p class="event-time">7:00 PM onwards</p>
-              <h4 data-groups="1 2">Jaimala & Dinner</h4>
-              <p data-groups="1 2">Join us for the exchange of garlands and a celebratory dinner with family and friends.</p>
+              <h4 data-groups="1 2 4">Jaimala & Dinner</h4>
+              <p data-groups="1 2 4">Join us for the exchange of garlands and a celebratory dinner with family and friends.</p>
               <h4 data-groups="3">Wedding Celebration</h4>
               <p data-groups="3">Join us for Jaimala and dinner as we celebrate Saksham and Ayushi.</p>
               <p class="event-venue" data-venue-details hidden>
@@ -314,8 +317,8 @@
           <div class="venue-map-heading">
             <p class="eyebrow" id="venue-map-label">Between the celebrations</p>
             <div class="venue-map-controls" role="group" aria-label="Explore the wedding venues">
-              <button type="button" data-map-focus="all" data-groups="1 2" aria-pressed="true">Both venues</button>
-              <button type="button" data-map-focus="hotel" data-groups="1 2" aria-pressed="false">Madhuban</button>
+              <button type="button" data-map-focus="all" data-groups="1 2 4" aria-pressed="true">Both venues</button>
+              <button type="button" data-map-focus="hotel" data-groups="1 2 4" aria-pressed="false">Madhuban</button>
               <button type="button" data-map-focus="wedding" aria-pressed="false">Regal Manor</button>
             </div>
           </div>
@@ -324,7 +327,7 @@
           <p class="map-orientation" data-groups="1 2">Connection shown for orientation. Follow Google Maps for directions.</p>
         </div>
         <div class="venue-grid" data-venue-details hidden>
-          <article class="venue-card" data-groups="1 2">
+          <article class="venue-card" data-groups="1 2 4">
             <p class="eyebrow">The hotel</p>
             <h3><a data-venue="hotel" target="_blank" rel="noopener noreferrer"></a></h3>
             <p id="hotel-events">15 January &amp; 16 January before the Baraat.</p>
@@ -334,6 +337,7 @@
             <h3><a data-venue="wedding" target="_blank" rel="noopener noreferrer"></a></h3>
             <p>Malsi, Mussoorie Road, Dehradun</p>
             <p data-groups="1 2">16 January · Baraat arrival, Vedic Pheras, Jaimala &amp; Dinner.</p>
+            <p data-groups="4" hidden>16 January · Baraat Assembly, Vedic Pheras, Jaimala &amp; Dinner.</p>
             <p data-groups="3">Saturday, 16 January · 7:00 PM onwards</p>
           </article>
         </div>

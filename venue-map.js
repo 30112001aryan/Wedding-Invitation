@@ -60,7 +60,7 @@ export async function initVenueMap(container, venues, group) {
   buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.mapFocus === (group === 3 ? "wedding" : "all"))));
   status.textContent = "Tap a pin or choose a venue to explore. Open its name for Google Maps.";
 
-  if (group !== 3) {
+  if (group === 1 || group === 2) {
     try {
       const response = await fetch("assets/venue-connection.geojson");
       if (!response.ok) throw new Error("Connection unavailable");

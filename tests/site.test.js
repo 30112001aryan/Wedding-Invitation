@@ -3,15 +3,15 @@ import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import { remainingTime, guestName, weddingDay, openingGeometry, SHOW_VENUES, venues, setVenueVisibility, GUEST_GROUP, readInviteSettings, calendarForGroup, pauseMusicInBackground } from "../app.js";
 
-test("console preview settings accept all three groups and handle invalid or blocked storage", () => {
+test("console preview settings accept all four groups and handle invalid or blocked storage", () => {
   assert.deepEqual(readInviteSettings(), { guestGroup: GUEST_GROUP, showVenues: SHOW_VENUES });
-  for (const guestGroup of [1, 2, 3]) {
+  for (const guestGroup of [1, 2, 3, 4]) {
     for (const showVenues of [false, true]) {
       const values = { guestGroup: String(guestGroup), showVenues: String(showVenues) };
       assert.deepEqual(readInviteSettings({ getItem: (key) => values[key] ?? null }), { guestGroup, showVenues });
     }
   }
-  for (const value of [null, "", "0", "4", "2abc", "Group3"]) {
+  for (const value of [null, "", "0", "5", "2abc", "Group3"]) {
     assert.deepEqual(readInviteSettings({ getItem: () => value }), { guestGroup: GUEST_GROUP, showVenues: SHOW_VENUES });
   }
   assert.deepEqual(readInviteSettings({ getItem() { throw new Error("Storage blocked"); } }), {
@@ -42,6 +42,11 @@ test("each guest group downloads only its own dates and event descriptions", () 
   assert.doesNotMatch(venueOnly, /Tilak|Saafa|Baraat|Pheras|DTEND/);
   assert.match(venueOnly, /DTSTART:20270116T133000Z/);
   assert.match(venueOnly, /DESCRIPTION:Jaimala & Dinner from 7:00 PM IST\.\r\nSTATUS:/);
+  const sangeetAndWedding = calendarForGroup(calendar, 4);
+  assert.equal((sangeetAndWedding.match(/BEGIN:VEVENT/g) || []).length, 2);
+  assert.match(sangeetAndWedding, /DTSTART:20270115T133000Z\r\nSUMMARY:.*Sangeet/);
+  assert.match(sangeetAndWedding, /DTSTART:20270116T093000Z\r\nSUMMARY:.*Baraat Assembly & Wedding/);
+  assert.doesNotMatch(sangeetAndWedding, /Haldi|Tilak|departure|DTEND/);
 });
 
 test("one announcement flag switches placeholders, venue names and supplied map links", () => {
@@ -92,7 +97,7 @@ test("the map uses the supplied place pins and a road connection between them", 
   }
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /class="venue-map-block" data-venue-details hidden/);
-  assert.match(html, /data-map-focus="hotel" data-groups="1 2"/);
+  assert.match(html, /data-map-focus="hotel" data-groups="1 2 4"/);
 });
 
 test("family contacts and community are shared, while the hotel form is limited to Groups 1 and 2 independently of venues", () => {
@@ -114,12 +119,13 @@ test("family contacts and community are shared, while the hotel form is limited 
 
 test("the full invitation uses the latest six events and correct venue assignments", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  const events = [...html.matchAll(/<p class="event-time">([^<]+)<\/p>\s*<h4[^>]*>([^<]+)<\/h4>/g)];
+  const events = [...html.matchAll(/<p class="event-time"[^>]*>([^<]+)<\/p>\s*<h4[^>]*>([^<]+)<\/h4>/g)];
   assert.deepEqual(events.map(([, time, title]) => [time, title]), [
     ["12:30 PM", "Haldi"],
     ["7:00 PM", "Sangeet"],
     ["12:00 PM", "Tilak & Saafa Bandhi"],
     ["2:00 PM", "Baraat Departure"],
+    ["3:00 PM", "Baraat Assembly"],
     ["5:00 PM", "Vedic Pheras"],
     ["7:00 PM onwards", "Jaimala & Dinner"],
   ]);
@@ -137,11 +143,11 @@ test("the full invitation uses the latest six events and correct venue assignmen
     "dinner-card": ["wedding"],
   });
   const baraat = cards.find(([, name]) => name === "baraat-card")[2];
-  assert.match(html, /<article class="event-card baraat-card" data-groups="1 2">/);
-  assert.match(html, /<article class="event-card pheras-card" data-groups="1 2">/);
+  assert.match(html, /<article class="event-card baraat-card" data-groups="1 2 4">/);
+  assert.match(html, /<article class="event-card pheras-card" data-groups="1 2 4">/);
   assert.match(baraat, /data-venue="hotel" data-venue-short data-groups="1 2"/);
   assert.match(baraat, /<span aria-label="to" data-groups="1 2">/);
-  assert.match(html, /id="day-15" data-groups="1">\s*<h3 class="event-date">.*<\/h3>\s*<p class="day-venue" data-venue-details hidden>\s*<a data-venue="hotel"/);
+  assert.match(html, /id="day-15" data-groups="1 4">\s*<h3 class="event-date">.*<\/h3>\s*<p class="day-venue" data-venue-details hidden>\s*<a data-venue="hotel"/);
   for (const [, key] of html.matchAll(/data-venue="([^"]+)"/g)) assert.ok(venues[key]);
   assert.match(html, /data-venue-pending>\s*<strong>Dehradun<\/strong>\s*<span>Venue to be announced\.<\/span>/);
 });

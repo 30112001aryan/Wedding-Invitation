@@ -21,18 +21,18 @@ test("guest builds remove other events and lock preview overrides in both venue 
   assert.ok(existsSync(new URL("family-itinerary.html", root)));
   const output = mkdtempSync(join(tmpdir(), "wedding-invites-"));
   t.after(() => rmSync(output, { recursive: true, force: true }));
-  for (const mode of ["hide", "show"]) {
+  for (const mode of ["hide", "show", "code-default"]) {
     const result = spawnSync("python3", ["scripts/build_invites.py", "--group", "all", "--venues", mode, "--out", output], {
       cwd: root, encoding: "utf8",
     });
     assert.equal(result.status, 0, result.stderr || result.stdout);
-    for (const group of [1, 2, 3]) {
+    for (const group of [1, 2, 3, 4]) {
       const directory = join(output, "group-" + group);
       const html = readFileSync(join(directory, "index.html"), "utf8");
       const js = readFileSync(join(directory, "app.js"), "utf8");
       const calendar = readFileSync(join(directory, "wedding.ics"), "utf8");
       const built = await import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
-      const announced = mode === "show";
+      const announced = mode === "show" || (mode === "code-default" && group >= 3);
       let storageReads = 0;
       assert.equal(built.PREVIEW_ENABLED, false);
       assert.equal(built.calendarForGroup, undefined);
@@ -46,11 +46,11 @@ test("guest builds remove other events and lock preview overrides in both venue 
       assert.match(html, /id="wedding-community"/);
       assert.match(html, /wa\.me\/919690307750/);
       assert.match(html, /app\.js\?v=[a-f0-9]{12}/);
-      assert.equal((html.match(/class="event-card /g) || []).length, group === 1 ? 6 : group === 2 ? 4 : 1);
+      assert.equal((html.match(/class="event-card /g) || []).length, [6, 4, 1, 4][group - 1]);
       const eventImages = [...html.matchAll(/src="assets\/(event-[^"]+\.webp)"/g)];
       const expectedImages = group === 3 ? ["jaimala"] : [
         ...(group === 1 ? ["haldi", "sangeet"] : []),
-        "tilak", "baraat", "pheras", "jaimala",
+        group === 4 ? "sangeet" : "tilak", "baraat", "pheras", "jaimala",
       ];
       assert.deepEqual(eventImages.map(([, file]) => file), expectedImages.map((name) => `event-${name}.webp`));
       for (const [, file] of eventImages) {
@@ -58,7 +58,7 @@ test("guest builds remove other events and lock preview overrides in both venue 
       }
       if (group !== 1) assert.ok(!existsSync(join(directory, "assets/event-haldi.webp")));
       if (group === 3) assert.ok(!existsSync(join(directory, "assets/event-baraat.webp")));
-      assert.equal((calendar.match(/BEGIN:VEVENT/g) || []).length, group === 1 ? 2 : 1);
+      assert.equal((calendar.match(/BEGIN:VEVENT/g) || []).length, group === 1 || group === 4 ? 2 : 1);
       assert.doesNotMatch(html + calendar, /Mayra|Meh(?:a|e)ndi|Tel Baan|2:15 PM/);
       assert.match(html, /<strong>Mrs\. Mithlesh Rajendar Agarwal<\/strong> invites/);
       assert.match(html, /class="hero-host">\s*<strong>Mrs\. Mithlesh Rajendar Agarwal<\/strong>/);
@@ -69,7 +69,7 @@ test("guest builds remove other events and lock preview overrides in both venue 
       if (group === 1) {
         assert.match(html, /<p class="event-time">12:30 PM<\/p>\s*<h4>Haldi<\/h4>/);
         assert.match(calendar, /Haldi at 12:30 PM/);
-      } else {
+      } else if (group !== 4) {
         assert.doesNotMatch(html, /Haldi|Mehandi|Sangeet|15 January|15 & 16|Two days\./);
         assert.doesNotMatch(calendar, /DTSTART;VALUE=DATE:20270115/);
       }
@@ -82,11 +82,18 @@ test("guest builds remove other events and lock preview overrides in both venue 
         assert.match(calendar, /DESCRIPTION:Jaimala & Dinner from 7:00 PM IST/);
         assert.doesNotMatch(html, /data-map-focus="hotel"/);
         assert.equal(existsSync(join(directory, "assets/venue-connection.geojson")), false);
+      } else if (group === 4) {
+        assert.match(html, /<p class="event-time">7:00 PM<\/p>\s*<h4>Sangeet<\/h4>/);
+        assert.match(html, /<p class="event-time" data-groups="4">3:00 PM<\/p>\s*<h4 data-groups="4">Baraat Assembly<\/h4>/);
+        assert.match(html, /<h4>Vedic Pheras<\/h4>/);
+        assert.match(calendar, /DTSTART:20270116T093000Z/);
+        assert.doesNotMatch(html + calendar, /Haldi|Tilak|departure|hotel-stay-form|forms\.gle/i);
+        assert.equal(existsSync(join(directory, "assets/venue-connection.geojson")), false);
       } else {
         assert.match(html, /id="hotel-stay-form"/);
         assert.match(html, /One submission per family or travelling group/);
         assert.match(html, /<p class="event-time">12:00 PM<\/p>\s*<h4>Tilak & Saafa Bandhi<\/h4>/);
-        assert.match(html, /<p class="event-time">2:00 PM<\/p>\s*<h4>Baraat Departure<\/h4>/);
+        assert.match(html, /<p class="event-time" data-groups="1 2">2:00 PM<\/p>\s*<h4 data-groups="1 2">Baraat Departure<\/h4>/);
         assert.match(html, /<h4>Vedic Pheras<\/h4>/);
         assert.match(calendar, /Vedic Pheras/);
       }
@@ -94,11 +101,11 @@ test("guest builds remove other events and lock preview overrides in both venue 
       assert.doesNotMatch(html, /Scroll to explore|View event timings|href="#hotel-stay-form"/);
       assert.doesNotMatch(html, /day-switch|data-day=/);
       const days = [...html.matchAll(/<div class="event-day" id="(day-\d+)"([^>]*)>/g)];
-      assert.deepEqual(days.map(([, id]) => id), group === 1 ? ["day-15", "day-16"] : ["day-16"]);
+      assert.deepEqual(days.map(([, id]) => id), group === 1 || group === 4 ? ["day-15", "day-16"] : ["day-16"]);
       for (const [, , attrs] of days) assert.doesNotMatch(attrs, /\bhidden\b/);
       assert.equal(html.includes("Pool Deck"), announced && group === 1);
-      assert.equal(html.includes("Upvan Lawns"), announced && group === 1);
-      assert.equal(html.includes("Phool Wari Banquet"), announced && group !== 3);
+      assert.equal(html.includes("Upvan Lawns"), announced && (group === 1 || group === 4));
+      assert.equal(html.includes("Phool Wari Banquet"), announced && group < 3);
       if (announced) {
         assert.doesNotMatch(html, /Venue to be announced/);
         assert.match(html, /Regal Manor by Grand Dream/);

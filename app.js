@@ -1,6 +1,5 @@
 // Default for guest builds. GitHub Pages shows venues on the review invitation.
 export const SHOW_VENUES = false;
-// 1: both days; 2: 16 January, hotel and venue; 3: 16 January, venue only.
 export const GUEST_GROUP = 1;
 export const PREVIEW_ENABLED = true;
 
@@ -15,7 +14,7 @@ export function readInviteSettings(storage, hostname = globalThis.location?.host
     const group = storage?.getItem("guestGroup");
     const show = storage?.getItem("showVenues");
     return {
-      guestGroup: ["1", "2", "3"].includes(group) ? Number(group) : defaults.guestGroup,
+      guestGroup: ["1", "2", "3", "4"].includes(group) ? Number(group) : defaults.guestGroup,
       showVenues: show === "true" ? true : show === "false" ? false : defaults.showVenues,
     };
   } catch {
@@ -27,7 +26,20 @@ export function readInviteSettings(storage, hostname = globalThis.location?.host
 export function calendarForGroup(calendar, group) {
   if (group === 1) return calendar;
   return calendar.replace(/BEGIN:VEVENT\r?\n[\s\S]*?END:VEVENT\r?\n/g, (event) => {
-    if (event.includes("DTSTART;VALUE=DATE:20270115")) return "";
+    const friday = event.includes("DTSTART;VALUE=DATE:20270115");
+    if (group === 4) {
+      const start = friday ? "20270115T133000Z" : "20270116T093000Z";
+      const title = friday ? "Sangeet" : "Baraat Assembly & Wedding";
+      const description = friday
+        ? "Sangeet at 7:00 PM IST."
+        : "Baraat Assembly at 3:00 PM IST\\, Vedic Pheras at 5:00 PM IST\\,\r\n Jaimala & Dinner from 7:00 PM IST.";
+      return event
+        .replace(/^DTSTART;VALUE=DATE:.*$/m, "DTSTART:" + start)
+        .replace(/^DTEND;VALUE=DATE:.*\r?\n/m, "")
+        .replace(/^SUMMARY:.*/m, "SUMMARY:Saksham & Ayushi - " + title)
+        .replace(/^DESCRIPTION:.*(?:\r?\n[ \t].*)*/m, "DESCRIPTION:" + description);
+    }
+    if (friday) return "";
     return group === 3
       ? event
           .replace("DTSTART;VALUE=DATE:20270116", "DTSTART:20270116T133000Z")
@@ -144,12 +156,17 @@ if (typeof document !== "undefined") {
   if (guestGroup === 3) {
     document.getElementById("venue-map-label").textContent = "Your way to the wedding";
   }
-  if (guestGroup !== 1) {
+  if (guestGroup === 2 || guestGroup === 3) {
     document.getElementById("celebrations-label").textContent = guestGroup === 3 ? "Saturday evening" : "The wedding day";
     document.getElementById("celebration-duration").textContent = guestGroup === 3 ? "Celebrate with us." : "One day.";
     document.getElementById("celebration-dates").textContent = "16 January 2027 · Dehradun";
     document.getElementById("hotel-events").textContent = "16 January · Tilak & Saafa Bandhi and Baraat departure.";
+  }
+  if (guestGroup === 4) {
+    document.getElementById("hotel-events").textContent = "15 January · Sangeet at Upvan Lawns.";
+  }
 
+  if (guestGroup !== 1) {
     const calendarLink = document.querySelector(".header-date");
     calendarLink.hidden = true;
     fetch(calendarLink.href)
@@ -161,7 +178,7 @@ if (typeof document !== "undefined") {
         const content = calendarForGroup(calendar, guestGroup);
         calendarLink.href = URL.createObjectURL(new Blob([content], { type: "text/calendar;charset=utf-8" }));
         calendarLink.download = "saksham-ayushi-wedding.ics";
-        calendarLink.setAttribute("aria-label", "Save the wedding date to your calendar");
+        if (guestGroup !== 4) calendarLink.setAttribute("aria-label", "Save the wedding date to your calendar");
         calendarLink.hidden = false;
       })
       .catch(() => console.warn("Calendar download could not be loaded. Reload to try again."));
@@ -170,7 +187,7 @@ if (typeof document !== "undefined") {
 
   if (showVenues) {
     const block = document.querySelector(".venue-map-block");
-    const loadMap = () => import("./venue-map.js?v=20261128-map")
+    const loadMap = () => import("./venue-map.js?v=20261225-guest-groups")
       .then(({ initVenueMap }) => initVenueMap(document.getElementById("venue-map"), venues, guestGroup))
       .catch(() => {
         document.getElementById("venue-map").dataset.unavailable = "true";

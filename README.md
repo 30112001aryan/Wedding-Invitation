@@ -27,6 +27,7 @@ location.reload();
 - **`guestGroup`: `"1"`** — 15 and 16 January, all events.
 - **`guestGroup`: `"2"`** — 16 January, hotel ceremonies, Baraat and wedding venue events.
 - **`guestGroup`: `"3"`** — 16 January, Jaimala & Dinner from **7:00 PM onwards** at Regal Manor. Venue names and maps follow `showVenues`.
+- **`guestGroup`: `"4"`** — 15 January Sangeet at Madhuban and 16 January celebrations starting with the 3:00 PM Baraat Assembly at Regal Manor.
 - **`showVenues`: `"true"` / `"false"`** — show the venue names and maps, or “Venue to be announced”.
 
 Reload after changing a value. The selected group updates the schedule, venue cards and calendar download for the current tab and origin. The Cloudflare guest versions are built and deployed separately.
@@ -57,7 +58,7 @@ location.reload();
 
 ## Before sharing with guests
 
-- GitHub Pages shows both venues by default. Local previews and Cloudflare builds use `SHOW_VENUES = false` unless venue visibility is explicitly set. Session storage can override the group and venue visibility on the review invitation.
+- GitHub Pages shows both venues by default. Local previews start with venues hidden. Cloudflare releases hide venues for Groups 1 and 2 and show them for Groups 3 and 4 by default. Session storage can override the group and venue visibility on the review invitation.
 - All events on 15 January and Tilak & Saafa Bandhi on 16 January are at **Welcomhotel by ITC Hotels, Madhuban, Dehradun**. The Baraat travels from Madhuban to **Regal Manor by Grand Dream**; Pheras and Dinner & Jaimala are at Regal Manor. Venue names and map URLs are maintained once in `app.js`.
 - Guest schedule for **15 January** is 12:30 PM Haldi and 7:00 PM Sangeet. For **16 January**, it is 12:00 PM Tilak & Saafa Bandhi, 2:00 PM Baraat departure from Madhuban, 5:00 PM Vedic Pheras and Jaimala & Dinner from 7:00 PM onwards. Group 3 receives the evening invitation.
 - Confirm arrivals, dress guidance and family contact details before adding them. No RSVP collection is wired up or implied. Guest copy is English only; holiday, sightseeing and extended-stay suggestions are intentionally excluded.
@@ -87,23 +88,24 @@ The small built-in test file checks the India-time countdown, guest-name parsing
 
 ### Manual Cloudflare guest releases
 
-The GitHub Pages root remains the complete review invitation with console preview controls. A Git push updates that review site. The three Cloudflare guest sites use filtered build outputs and are published only through the manually started workflow.
+The GitHub Pages root remains the complete review invitation with console preview controls. A Git push updates that review site. The four Cloudflare guest sites use filtered build outputs and are published only through the manually started workflow.
 
 | Group | Cloudflare project / requested URL | Invitation |
 |---|---|---|
 | 1 | `sa-utsav.pages.dev` | All events on 15–16 January |
 | 2 | `sa-milan.pages.dev` | 16 January, hotel and venue |
 | 3 | `sa-vivah.pages.dev` | 16 January, Jaimala & Dinner from 7:00 PM onwards |
+| 4 | `sa-sangam.pages.dev` | 15 January Sangeet and 16 January from the 3:00 PM Baraat Assembly |
 
 The names are maintained in `cloudflare-projects.json`. Cloudflare confirms availability when the projects are created.
 
 One-time connection:
 
-1. Create these three **Direct Upload** Pages projects in the same Cloudflare account, with production branch `main`. Do not connect them to Git or enable automatic builds.
+1. Create these four **Direct Upload** Pages projects in the same Cloudflare account, with production branch `main`. Do not connect them to Git or enable automatic builds.
 2. Create a Cloudflare API token limited to **Account → Cloudflare Pages → Edit** on that account.
 3. Add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` under this repository's **Settings → Secrets and variables → Actions**. Keep the token in Actions secrets; never put it in website files or commit it.
 
-To publish, open **GitHub → Actions → Deploy guest invites → Run workflow**. Select `all`, `1`, `2` or `3` and choose `code-default`, `show` or `hide` for venues. `code-default` follows `SHOW_VENUES` in `app.js`. The workflow checks all variants before uploading the requested sites. Pushing a commit does not trigger it.
+To publish, open **GitHub → Actions → Deploy guest invites → Run workflow**. Select `all`, `1`, `2`, `3` or `4` and choose `code-default`, `show` or `hide` for venues. `code-default` hides venues for Groups 1 and 2 and shows them for Groups 3 and 4. The workflow checks all variants before uploading the requested sites. Pushing a commit does not trigger it.
 
 The build removes irrelevant event HTML, hotel forms, venue data and calendar entries. Guest sites ignore sessionStorage preview overrides. Shared family contacts and the community link remain available even with venues hidden. Public URLs still do not provide authentication.
 
@@ -114,7 +116,7 @@ python3 scripts/build_invites.py --group all
 python3 scripts/build_invites.py --group 3 --venues show
 ```
 
-Generated files are in `dist/group-1/`, `dist/group-2/` and `dist/group-3/`. The release manifest lists only the selected groups. Existing generated output folders are replaced; `dist/` is ignored by Git and is not used as the GitHub Pages source. No new application dependencies are required.
+Generated files are in `dist/group-1/` through `dist/group-4/`. The release manifest lists only the selected groups. Existing generated output folders are replaced; `dist/` is ignored by Git and is not used as the GitHub Pages source. No new application dependencies are required.
 
 ### Existing GitHub Pages review site
 
