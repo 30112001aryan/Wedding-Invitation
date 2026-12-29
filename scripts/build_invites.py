@@ -97,8 +97,7 @@ calendar: calendarForGroup(readFileSync('wedding.ics','utf8'), Number(process.ar
         str(group),
     ], cwd=ROOT, text=True))
     announced = venue_mode != "hide"
-    hotel_announced = (venue_mode == "code-default" and group == 1
-                       or venue_mode == "show" and group != 3)
+    hotel_announced = announced and group != 3
     project = projects[str(group)]
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", project):
         raise ValueError("Invalid Cloudflare project name: " + project)

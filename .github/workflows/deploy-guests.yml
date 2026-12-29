@@ -15,7 +15,7 @@ on:
           - "3"
           - "4"
       venues:
-        description: Venue announcement (code-default shows Regal Manor for all and Madhuban for Group 1)
+        description: Venue announcement (code-default and show publish the venues for each group's events)
         type: choice
         required: true
         default: code-default

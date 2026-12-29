@@ -5,10 +5,11 @@ export const GUEST_GROUP = 1;
 export const PREVIEW_ENABLED = true;
 
 export function readInviteSettings(storage, hostname = globalThis.location?.hostname) {
+  const reviewSite = PREVIEW_ENABLED && hostname === "30112001aryan.github.io";
   const defaults = {
     guestGroup: GUEST_GROUP,
-    showVenues: SHOW_VENUES || (PREVIEW_ENABLED && hostname === "30112001aryan.github.io"),
-    showHotelVenue: SHOW_HOTEL_VENUE,
+    showVenues: SHOW_VENUES || reviewSite,
+    showHotelVenue: SHOW_HOTEL_VENUE || reviewSite,
   };
   if (!PREVIEW_ENABLED) return defaults;
   try {
@@ -21,7 +22,8 @@ export function readInviteSettings(storage, hostname = globalThis.location?.host
     return {
       guestGroup,
       showVenues,
-      showHotelVenue: showVenues && guestGroup !== 3 && (hotel === "true" || (hotel !== "false" && show === "true")),
+      showHotelVenue: showVenues && guestGroup !== 3 &&
+        (hotel === "true" || (hotel !== "false" && (show === "true" || defaults.showHotelVenue))),
     };
   } catch {
     return defaults;

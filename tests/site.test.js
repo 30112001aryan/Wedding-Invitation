@@ -23,12 +23,13 @@ test("console preview settings accept all four groups and handle invalid or bloc
   });
 });
 
-test("the GitHub Pages invite defaults to Regal Manor and retains venue preview overrides", () => {
+test("the GitHub Pages invite publishes both venues and retains venue preview overrides", () => {
   const hostname = "30112001aryan.github.io";
   assert.equal(readInviteSettings(undefined, hostname).showVenues, true);
-  assert.equal(readInviteSettings(undefined, hostname).showHotelVenue, false);
+  assert.equal(readInviteSettings(undefined, hostname).showHotelVenue, true);
   assert.equal(readInviteSettings({ getItem: () => "false" }, hostname).showVenues, false);
   assert.equal(readInviteSettings({ getItem: (key) => key === "showHotelVenue" ? "true" : null }, hostname).showHotelVenue, true);
+  assert.equal(readInviteSettings({ getItem: (key) => key === "guestGroup" ? "3" : null }, hostname).showHotelVenue, false);
   const overrides = { showVenues: "true", showHotelVenue: "false" };
   assert.equal(readInviteSettings({ getItem: (key) => overrides[key] }, hostname).showHotelVenue, false);
   assert.equal(readInviteSettings(undefined, "127.0.0.1").showVenues, SHOW_VENUES);
