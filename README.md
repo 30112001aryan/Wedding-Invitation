@@ -60,7 +60,7 @@ location.reload();
 
 ## Before sharing with guests
 
-- GitHub Pages and the default Cloudflare release show Regal Manor and hide the hotel location. Local previews start with venues hidden. Session storage can override the group and venue visibility on the review invitation.
+- GitHub Pages and the default Cloudflare release show Regal Manor. The default Cloudflare release also shows Madhuban for Group 1. Local previews start with venues hidden. Session storage can override the group and venue visibility on the review invitation.
 - All events on 15 January and Tilak & Saafa Bandhi on 16 January are at **Welcomhotel by ITC Hotels, Madhuban, Dehradun**. The Baraat travels from Madhuban to **Regal Manor by Grand Dream**; Pheras and Dinner & Jaimala are at Regal Manor. Venue names and map URLs are maintained once in `app.js`.
 - Guest schedule for **15 January** is 12:30 PM Haldi and 7:00 PM Sangeet. For **16 January**, it is 12:00 PM Tilak & Saafa Bandhi, 2:00 PM Baraat departure from Madhuban, 5:00 PM Vedic Pheras and Jaimala & Dinner from 7:00 PM onwards. Group 3 receives the evening invitation.
 - Confirm arrivals, dress guidance and family contact details before adding them. No RSVP collection is wired up or implied. Guest copy is English only; holiday, sightseeing and extended-stay suggestions are intentionally excluded.
@@ -107,7 +107,7 @@ One-time connection:
 2. Create a Cloudflare API token limited to **Account → Cloudflare Pages → Edit** on that account.
 3. Add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` under this repository's **Settings → Secrets and variables → Actions**. Keep the token in Actions secrets; never put it in website files or commit it.
 
-To publish, open **GitHub → Actions → Deploy guest invites → Run workflow**. Select `all`, `1`, `2`, `3` or `4`. For venue visibility, `code-default` shows Regal Manor only, `show` also announces the hotel for Groups 1, 2 and 4, and `hide` hides all venue details. The workflow checks all variants before uploading the requested sites. Pushing a commit does not trigger it.
+To publish, open **GitHub → Actions → Deploy guest invites → Run workflow**. Select `all`, `1`, `2`, `3` or `4`. For venue visibility, `code-default` shows Regal Manor for all and Madhuban for Group 1, `show` announces Madhuban for Groups 1, 2 and 4 in addition to Regal Manor, and `hide` hides all venue details. The workflow checks all variants before uploading the requested sites. Pushing a commit does not trigger it.
 
 The build removes irrelevant event HTML, hotel forms, venue data and calendar entries. Guest sites ignore sessionStorage preview overrides. Shared family contacts and the community link remain available even with venues hidden. Public URLs still do not provide authentication.
 

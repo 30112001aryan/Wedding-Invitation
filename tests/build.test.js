@@ -33,7 +33,7 @@ test("guest builds remove other events and lock preview overrides in all venue s
       const calendar = readFileSync(join(directory, "wedding.ics"), "utf8");
       const built = await import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
       const announced = mode !== "hide";
-      const hotelAnnounced = mode === "show" && group !== 3;
+      const hotelAnnounced = mode === "code-default" ? group === 1 : mode === "show" && group !== 3;
       let storageReads = 0;
       assert.equal(built.PREVIEW_ENABLED, false);
       assert.equal(built.calendarForGroup, undefined);
