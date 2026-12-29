@@ -42,8 +42,8 @@
     <link rel="preload" href="assets/doon-valley-at-dusk.webp" as="image" />
     <link rel="preload" href="assets/fonts/cormorant-italic-semibold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="styles.css?v=20261214-travel-backdrop" />
-    <script src="app.js?v=20261225-guest-groups" type="module"></script>
+    <link rel="stylesheet" href="styles.css?v=20261228-regal-manor" />
+    <script src="app.js?v=20261228-regal-manor" type="module"></script>
   </head>
   <body>
     <dialog class="welcome-cover" id="welcome-cover" aria-label="A wedding invitation from Saksham and Ayushi">
@@ -205,7 +205,7 @@
         </p>
         <div class="event-day" id="day-15" data-groups="1 4">
           <h3 class="event-date"><time datetime="2027-01-15">Friday, 15 January</time></h3>
-          <p class="day-venue" data-venue-details hidden>
+          <p class="day-venue" data-venue-details="hotel" hidden>
             <a data-venue="hotel" target="_blank" rel="noopener noreferrer"></a>
           </p>
           <article class="event-card haldi-card" data-groups="1">
@@ -214,7 +214,7 @@
               <p class="event-time">12:30 PM</p>
               <h4>Haldi</h4>
               <p>Golden hues, family blessings and a little mischief.</p>
-              <p class="event-venue" data-venue-details hidden>Pool Deck</p>
+              <p class="event-venue" data-venue-details="hotel" hidden>Pool Deck</p>
             </div>
           </article>
           <article class="event-card sangeet-card">
@@ -223,7 +223,7 @@
               <p class="event-time">7:00 PM</p>
               <h4>Sangeet</h4>
               <p>A night of music, laughter and everyone’s favourite dance moves.</p>
-              <p class="event-venue" data-venue-details hidden>Upvan Lawns</p>
+              <p class="event-venue" data-venue-details="hotel" hidden>Upvan Lawns</p>
             </div>
           </article>
         </div>
@@ -235,7 +235,7 @@
               <p class="event-time">12:00 PM</p>
               <h4>Tilak & Saafa Bandhi</h4>
               <p>Family blessings and colourful saafas set the celebrations in motion.</p>
-              <p class="event-venue" data-venue-details hidden>
+              <p class="event-venue" data-venue-details="hotel" hidden>
                 Phool Wari Banquet · <a data-venue="hotel" data-venue-short target="_blank" rel="noopener noreferrer"></a>
               </p>
             </div>
@@ -249,9 +249,12 @@
               <p class="event-time" data-groups="4" hidden>3:00 PM</p>
               <h4 data-groups="4" hidden>Baraat Assembly</h4>
               <p data-groups="4" hidden>Gather for dhol, dancing and a joyful welcome for the Baraat.</p>
-              <p class="event-venue" data-venue-details hidden>
-                <a data-venue="hotel" data-venue-short data-groups="1 2" target="_blank" rel="noopener noreferrer"></a>
-                <span aria-label="to" data-groups="1 2">→</span>
+              <p class="event-venue" data-venue-details="hotel" data-groups="1 2" hidden>
+                <a data-venue="hotel" data-venue-short target="_blank" rel="noopener noreferrer"></a>
+                <span aria-label="to">→</span>
+                <a data-venue="wedding" data-venue-short target="_blank" rel="noopener noreferrer"></a>
+              </p>
+              <p class="event-venue" data-venue-details data-groups="4" hidden>
                 <a data-venue="wedding" data-venue-short target="_blank" rel="noopener noreferrer"></a>
               </p>
             </div>
@@ -317,17 +320,17 @@
           <div class="venue-map-heading">
             <p class="eyebrow" id="venue-map-label">Between the celebrations</p>
             <div class="venue-map-controls" role="group" aria-label="Explore the wedding venues">
-              <button type="button" data-map-focus="all" data-groups="1 2 4" aria-pressed="true">Both venues</button>
-              <button type="button" data-map-focus="hotel" data-groups="1 2 4" aria-pressed="false">Madhuban</button>
+              <button type="button" data-map-focus="all" data-groups="1 2 4" data-venue-details="hotel" aria-pressed="true" hidden>Both venues</button>
+              <button type="button" data-map-focus="hotel" data-groups="1 2 4" data-venue-details="hotel" aria-pressed="false" hidden>Madhuban</button>
               <button type="button" data-map-focus="wedding" aria-pressed="false">Regal Manor</button>
             </div>
           </div>
           <div id="venue-map" class="venue-map" role="region" aria-label="Interactive map of the wedding venues"></div>
           <p class="map-status" role="status">Loading the venue map…</p>
-          <p class="map-orientation" data-groups="1 2">Connection shown for orientation. Follow Google Maps for directions.</p>
+          <p class="map-orientation" data-groups="1 2" data-venue-details="hotel" hidden>Connection shown for orientation. Follow Google Maps for directions.</p>
         </div>
         <div class="venue-grid" data-venue-details hidden>
-          <article class="venue-card" data-groups="1 2 4">
+          <article class="venue-card" data-groups="1 2 4" data-venue-details="hotel" hidden>
             <p class="eyebrow">The hotel</p>
             <h3><a data-venue="hotel" target="_blank" rel="noopener noreferrer"></a></h3>
             <p id="hotel-events">15 January &amp; 16 January before the Baraat.</p>

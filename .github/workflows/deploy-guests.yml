@@ -15,7 +15,7 @@ on:
           - "3"
           - "4"
       venues:
-        description: Venue announcement for this release (code-default hides Groups 1–2 and shows Groups 3–4)
+        description: Venue announcement (code-default shows Regal Manor only, show also announces the hotel)
         type: choice
         required: true
         default: code-default

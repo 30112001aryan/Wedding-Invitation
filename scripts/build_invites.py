@@ -96,7 +96,8 @@ console.log(JSON.stringify({venues,
 calendar: calendarForGroup(readFileSync('wedding.ics','utf8'), Number(process.argv[1]))}));""",
         str(group),
     ], cwd=ROOT, text=True))
-    announced = group in (3, 4) if venue_mode == "code-default" else venue_mode == "show"
+    announced = venue_mode != "hide"
+    hotel_announced = venue_mode == "show" and group != 3
     project = projects[str(group)]
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", project):
         raise ValueError("Invalid Cloudflare project name: " + project)
@@ -114,7 +115,7 @@ calendar: calendarForGroup(readFileSync('wedding.ics','utf8'), Number(process.ar
     ignored = [".DS_Store", "*.log"]
     if not announced:
         ignored += ["vendor", "venue-connection.geojson"]
-    elif group in (3, 4):
+    elif not hotel_announced or group == 4:
         ignored += ["venue-connection.geojson"]
     shutil.copytree(ROOT / "assets", target / "assets", ignore=shutil.ignore_patterns(*ignored))
     shutil.copyfile(ROOT / "styles.css", target / "styles.css")
@@ -127,13 +128,14 @@ calendar: calendarForGroup(readFileSync('wedding.ics','utf8'), Number(process.ar
     if count != 2:
         raise ValueError("Expected both preview-only source sections")
     for name, value in [("GUEST_GROUP", str(group)), ("SHOW_VENUES", str(announced).lower()),
+                        ("SHOW_HOTEL_VENUE", str(hotel_announced).lower()),
                         ("PREVIEW_ENABLED", "false")]:
         js, count = re.subn(r"export const " + name + r" = (?:true|false|[1-4]);",
                             "export const " + name + " = " + value + ";", js, count=1)
         if count != 1:
             raise ValueError("Missing source setting: " + name)
-    selected_venues = ({key: value for key, value in config["venues"].items()
-                        if group != 3 or key == "wedding"} if announced else {})
+    selected_venues = {key: value for key, value in config["venues"].items()
+                       if announced and (key == "wedding" or hotel_announced)}
     js, count = re.subn(r"export const venues = \{.*?\n\};",
                         lambda _: "export const venues = " + json.dumps(selected_venues, ensure_ascii=False) + ";",
                         js, count=1, flags=re.S)
@@ -157,6 +159,7 @@ calendar: calendarForGroup(readFileSync('wedding.ics','utf8'), Number(process.ar
         if ("data-preview-only" in attrs
                 or "data-groups" in attrs and str(group) not in attrs["data-groups"].split()
                 or not announced and "data-venue-details" in attrs
+                or not hotel_announced and attrs.get("data-venue-details") == "hotel"
                 or announced and "data-venue-pending" in attrs
                 or not announced and node.tag == "link" and "vendor/leaflet" in attrs.get("href", "")):
             return None
@@ -188,8 +191,10 @@ calendar: calendarForGroup(readFileSync('wedding.ics','utf8'), Number(process.ar
             if node.tag == "meta" and (attrs.get("name") in ("description", "twitter:description")
                                       or attrs.get("property") == "og:description"):
                 node.set("content", "Join Saksham and Ayushi for Sangeet on 15 January and the Baraat and wedding celebrations on 16 January in Dehradun.")
-        if group == 3 and identity == "venue-map-label":
+        if not hotel_announced and identity == "venue-map-label":
             node.children = ["Your way to the wedding"]
+        if not hotel_announced and "venue-grid" in classes:
+            node.set("data-single-venue", None)
         if "data-venue" in attrs:
             venue = selected_venues[attrs["data-venue"]]
             node.set("href", venue["url"])
@@ -212,7 +217,8 @@ calendar: calendarForGroup(readFileSync('wedding.ics','utf8'), Number(process.ar
     for file in target.rglob("*"):
         if file.is_file() and file.stat().st_size > 25 * 1024 * 1024:
             raise ValueError("Cloudflare Pages asset exceeds 25 MiB: " + str(file))
-    return {"group": group, "project": project, "directory": str(target), "showVenues": announced, "url": site_url}
+    return {"group": group, "project": project, "directory": str(target),
+            "showVenues": announced, "showHotelVenue": hotel_announced, "url": site_url}
 
 
 def main():
@@ -227,7 +233,8 @@ def main():
     sites = [build(group, args.venues, output, projects) for group in groups]
     (output / "release.json").write_text(json.dumps({"sites": sites}, indent=2) + "\n")
     for site in sites:
-        print("Built Group", site["group"], "for", site["url"], "(venues:", site["showVenues"], ")")
+        print("Built Group", site["group"], "for", site["url"],
+              "(Regal Manor:", site["showVenues"], "hotel:", site["showHotelVenue"], ")")
 
 
 if __name__ == "__main__":

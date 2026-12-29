@@ -14,7 +14,7 @@ test("Cloudflare publishing is manual and has no push, pull-request or scheduled
   assert.match(workflow, /CLOUDFLARE_ACCOUNT_ID/);
 });
 
-test("guest builds remove other events and lock preview overrides in both venue states", async (t) => {
+test("guest builds remove other events and lock preview overrides in all venue states", async (t) => {
   const root = new URL("../", import.meta.url);
   const originalApp = readFileSync(new URL("app.js", root), "utf8");
   assert.match(readFileSync(new URL("index.html", root), "utf8"), /href="family-itinerary\.html" data-preview-only>Family Itinerary<\/a>/);
@@ -32,12 +32,13 @@ test("guest builds remove other events and lock preview overrides in both venue 
       const js = readFileSync(join(directory, "app.js"), "utf8");
       const calendar = readFileSync(join(directory, "wedding.ics"), "utf8");
       const built = await import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
-      const announced = mode === "show" || (mode === "code-default" && group >= 3);
+      const announced = mode !== "hide";
+      const hotelAnnounced = mode === "show" && group !== 3;
       let storageReads = 0;
       assert.equal(built.PREVIEW_ENABLED, false);
       assert.equal(built.calendarForGroup, undefined);
       assert.deepEqual(built.readInviteSettings({ getItem() { storageReads++; return "3"; } }, "30112001aryan.github.io"), {
-        guestGroup: group, showVenues: announced,
+        guestGroup: group, showVenues: announced, showHotelVenue: hotelAnnounced,
       });
       assert.equal(storageReads, 0);
       assert.doesNotMatch(html, /family-itinerary|Family Itinerary|data-preview-only/);
@@ -103,16 +104,29 @@ test("guest builds remove other events and lock preview overrides in both venue 
       const days = [...html.matchAll(/<div class="event-day" id="(day-\d+)"([^>]*)>/g)];
       assert.deepEqual(days.map(([, id]) => id), group === 1 || group === 4 ? ["day-15", "day-16"] : ["day-16"]);
       for (const [, , attrs] of days) assert.doesNotMatch(attrs, /\bhidden\b/);
-      assert.equal(html.includes("Pool Deck"), announced && group === 1);
-      assert.equal(html.includes("Upvan Lawns"), announced && (group === 1 || group === 4));
-      assert.equal(html.includes("Phool Wari Banquet"), announced && group < 3);
+      assert.equal(html.includes("Pool Deck"), hotelAnnounced && group === 1);
+      assert.equal(html.includes("Upvan Lawns"), hotelAnnounced && (group === 1 || group === 4));
+      assert.equal(html.includes("Phool Wari Banquet"), hotelAnnounced && group < 3);
+      assert.equal(existsSync(join(directory, "assets/venue-connection.geojson")), hotelAnnounced && group < 3);
+      if (!hotelAnnounced) {
+        assert.doesNotMatch(html + js, /Madhuban|Welcomhotel|6eRzTdoQNGfgRrK2A|data-map-focus="(?:hotel|all)"/);
+        if (group < 3) {
+          const departure = html.match(/class="event-card baraat-card"[\s\S]*?<\/article>/)[0];
+          assert.doesNotMatch(departure, /Regal Manor/);
+        }
+      }
       assert.equal(html.includes("Arrival details will be shared soon."), !announced);
       if (announced) {
         assert.doesNotMatch(html, /Venue to be announced/);
         assert.match(html, /Regal Manor by Grand Dream/);
         assert.match(html, /Malsi, Mussoorie Road, Dehradun/);
         assert.equal(existsSync(join(directory, "venue-map.js")), true);
-        assert.deepEqual(Object.keys(built.venues), group === 3 ? ["wedding"] : ["hotel", "wedding"]);
+        assert.deepEqual(Object.keys(built.venues), hotelAnnounced ? ["hotel", "wedding"] : ["wedding"]);
+        assert.match(html, /href="https:\/\/maps\.app\.goo\.gl\/XsY1umToxdnqWJhc8"/);
+        if (group === 4) {
+          const assembly = html.match(/class="event-card baraat-card"[\s\S]*?<\/article>/)[0];
+          assert.match(assembly, /Regal Manor/);
+        }
       } else {
         assert.match(html, /Venue to be announced/);
         assert.doesNotMatch(html + js, /maps\.app\.goo\.gl|Regal Manor|Madhuban|Welcomhotel|Malsi, Mussoorie Road/);

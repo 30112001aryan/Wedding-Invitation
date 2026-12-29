@@ -4,25 +4,33 @@ import { readFileSync } from "node:fs";
 import { remainingTime, guestName, weddingDay, openingGeometry, SHOW_VENUES, venues, setVenueVisibility, GUEST_GROUP, readInviteSettings, calendarForGroup, pauseMusicInBackground } from "../app.js";
 
 test("console preview settings accept all four groups and handle invalid or blocked storage", () => {
-  assert.deepEqual(readInviteSettings(), { guestGroup: GUEST_GROUP, showVenues: SHOW_VENUES });
+  assert.deepEqual(readInviteSettings(), { guestGroup: GUEST_GROUP, showVenues: SHOW_VENUES, showHotelVenue: false });
   for (const guestGroup of [1, 2, 3, 4]) {
     for (const showVenues of [false, true]) {
       const values = { guestGroup: String(guestGroup), showVenues: String(showVenues) };
-      assert.deepEqual(readInviteSettings({ getItem: (key) => values[key] ?? null }), { guestGroup, showVenues });
+      assert.deepEqual(readInviteSettings({ getItem: (key) => values[key] ?? null }), {
+        guestGroup, showVenues, showHotelVenue: showVenues && guestGroup !== 3,
+      });
     }
   }
   for (const value of [null, "", "0", "5", "2abc", "Group3"]) {
-    assert.deepEqual(readInviteSettings({ getItem: () => value }), { guestGroup: GUEST_GROUP, showVenues: SHOW_VENUES });
+    assert.deepEqual(readInviteSettings({ getItem: () => value }), {
+      guestGroup: GUEST_GROUP, showVenues: SHOW_VENUES, showHotelVenue: false,
+    });
   }
   assert.deepEqual(readInviteSettings({ getItem() { throw new Error("Storage blocked"); } }), {
-    guestGroup: GUEST_GROUP, showVenues: SHOW_VENUES,
+    guestGroup: GUEST_GROUP, showVenues: SHOW_VENUES, showHotelVenue: false,
   });
 });
 
-test("the GitHub Pages invite shows venues by default and retains the preview override", () => {
+test("the GitHub Pages invite defaults to Regal Manor and retains venue preview overrides", () => {
   const hostname = "30112001aryan.github.io";
   assert.equal(readInviteSettings(undefined, hostname).showVenues, true);
+  assert.equal(readInviteSettings(undefined, hostname).showHotelVenue, false);
   assert.equal(readInviteSettings({ getItem: () => "false" }, hostname).showVenues, false);
+  assert.equal(readInviteSettings({ getItem: (key) => key === "showHotelVenue" ? "true" : null }, hostname).showHotelVenue, true);
+  const overrides = { showVenues: "true", showHotelVenue: "false" };
+  assert.equal(readInviteSettings({ getItem: (key) => overrides[key] }, hostname).showHotelVenue, false);
   assert.equal(readInviteSettings(undefined, "127.0.0.1").showVenues, SHOW_VENUES);
 });
 
@@ -49,14 +57,18 @@ test("each guest group downloads only its own dates and event descriptions", () 
   assert.doesNotMatch(sangeetAndWedding, /Haldi|Tilak|departure|DTEND/);
 });
 
-test("one announcement flag switches placeholders, venue names and supplied map links", () => {
+test("venue announcement settings switch placeholders and reveal only the selected map links", () => {
   assert.equal(typeof SHOW_VENUES, "boolean");
   const links = ["hotel", "wedding", "hotel"].map((key, index) => ({
     dataset: { venue: key },
     hasAttribute: () => index === 2,
     setAttribute(name, value) { this[name] = value; },
+    removeAttribute(name) { delete this[name]; },
   }));
-  const details = [{ hidden: true }];
+  const details = [
+    { dataset: { venueDetails: "" }, hidden: true },
+    { dataset: { venueDetails: "hotel" }, hidden: true },
+  ];
   const pending = [{ hidden: false }];
   const root = {
     querySelectorAll: (selector) => ({
@@ -70,8 +82,16 @@ test("one announcement flag switches placeholders, venue names and supplied map 
   assert.equal(pending[0].hidden, false);
   assert.equal(links[0].href, undefined);
 
+  setVenueVisibility(root, true, false);
+  assert.equal(details[0].hidden, false);
+  assert.equal(details[1].hidden, true);
+  assert.equal(pending[0].hidden, true);
+  assert.equal(links[0].href, undefined);
+  assert.equal(links[1].href, "https://maps.app.goo.gl/XsY1umToxdnqWJhc8");
+
   setVenueVisibility(root, true);
   assert.equal(details[0].hidden, false);
+  assert.equal(details[1].hidden, false);
   assert.equal(pending[0].hidden, true);
   assert.equal(links[0].textContent, "Welcomhotel by ITC Hotels, Madhuban, Dehradun");
   assert.equal(links[0].href, "https://maps.app.goo.gl/6eRzTdoQNGfgRrK2A");
@@ -138,16 +158,16 @@ test("the full invitation uses the latest six events and correct venue assignmen
   ]));
   assert.deepEqual(assignments, {
     "morning-card": ["hotel"],
-    "baraat-card": ["hotel", "wedding"],
+    "baraat-card": ["hotel", "wedding", "wedding"],
     "pheras-card": ["wedding"],
     "dinner-card": ["wedding"],
   });
   const baraat = cards.find(([, name]) => name === "baraat-card")[2];
   assert.match(html, /<article class="event-card baraat-card" data-groups="1 2 4">/);
   assert.match(html, /<article class="event-card pheras-card" data-groups="1 2 4">/);
-  assert.match(baraat, /data-venue="hotel" data-venue-short data-groups="1 2"/);
-  assert.match(baraat, /<span aria-label="to" data-groups="1 2">/);
-  assert.match(html, /id="day-15" data-groups="1 4">\s*<h3 class="event-date">.*<\/h3>\s*<p class="day-venue" data-venue-details hidden>\s*<a data-venue="hotel"/);
+  assert.match(baraat, /data-venue-details="hotel" data-groups="1 2" hidden>\s*<a data-venue="hotel" data-venue-short/);
+  assert.match(baraat, /<span aria-label="to">/);
+  assert.match(html, /id="day-15" data-groups="1 4">\s*<h3 class="event-date">.*<\/h3>\s*<p class="day-venue" data-venue-details="hotel" hidden>\s*<a data-venue="hotel"/);
   for (const [, key] of html.matchAll(/data-venue="([^"]+)"/g)) assert.ok(venues[key]);
   assert.match(html, /data-venue-pending>\s*<strong>Dehradun<\/strong>\s*<span>Venue to be announced\.<\/span>/);
   assert.match(html, /<p class="venue-pending reveal" data-venue-pending>\s*Arrival details will be shared soon\./);

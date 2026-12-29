@@ -1,5 +1,6 @@
-// Default for guest builds. GitHub Pages shows venues on the review invitation.
+// Guest builds lock both venue settings at build time.
 export const SHOW_VENUES = false;
+export const SHOW_HOTEL_VENUE = false;
 export const GUEST_GROUP = 1;
 export const PREVIEW_ENABLED = true;
 
@@ -7,15 +8,20 @@ export function readInviteSettings(storage, hostname = globalThis.location?.host
   const defaults = {
     guestGroup: GUEST_GROUP,
     showVenues: SHOW_VENUES || (PREVIEW_ENABLED && hostname === "30112001aryan.github.io"),
+    showHotelVenue: SHOW_HOTEL_VENUE,
   };
   if (!PREVIEW_ENABLED) return defaults;
   try {
     storage ??= typeof window === "undefined" ? undefined : window.sessionStorage;
     const group = storage?.getItem("guestGroup");
     const show = storage?.getItem("showVenues");
+    const hotel = storage?.getItem("showHotelVenue");
+    const guestGroup = ["1", "2", "3", "4"].includes(group) ? Number(group) : defaults.guestGroup;
+    const showVenues = show === "true" ? true : show === "false" ? false : defaults.showVenues;
     return {
-      guestGroup: ["1", "2", "3", "4"].includes(group) ? Number(group) : defaults.guestGroup,
-      showVenues: show === "true" ? true : show === "false" ? false : defaults.showVenues,
+      guestGroup,
+      showVenues,
+      showHotelVenue: showVenues && guestGroup !== 3 && (hotel === "true" || (hotel !== "false" && show === "true")),
     };
   } catch {
     return defaults;
@@ -66,17 +72,21 @@ export const venues = {
   },
 };
 
-export function setVenueVisibility(root, announced = SHOW_VENUES) {
-  if (announced) {
-    for (const link of root.querySelectorAll("[data-venue]")) {
+export function setVenueVisibility(root, announced = SHOW_VENUES, hotelAnnounced = announced) {
+  for (const link of root.querySelectorAll("[data-venue]")) {
+    if (announced && (link.dataset.venue !== "hotel" || hotelAnnounced)) {
       const venue = venues[link.dataset.venue];
       link.textContent = link.hasAttribute("data-venue-short") ? venue.shortName : venue.name;
       link.href = venue.url;
       link.setAttribute("aria-label", `View ${venue.name} on Google Maps`);
+    } else {
+      link.removeAttribute("href");
+      link.removeAttribute("aria-label");
+      link.textContent = "";
     }
   }
   root.querySelectorAll("[data-venue-details]").forEach((element) => {
-    element.hidden = !announced;
+    element.hidden = !announced || (element.dataset.venueDetails === "hotel" && !hotelAnnounced);
   });
   root.querySelectorAll("[data-venue-pending]").forEach((element) => {
     element.hidden = announced;
@@ -146,15 +156,17 @@ export function pauseMusicInBackground(page, music, syncMusic) {
 }
 
 if (typeof document !== "undefined") {
-  const { guestGroup, showVenues } = readInviteSettings();
+  const { guestGroup, showVenues, showHotelVenue } = readInviteSettings();
   // PREVIEW_ONLY_START
-  setVenueVisibility(document, showVenues);
+  setVenueVisibility(document, showVenues, showHotelVenue);
   document.documentElement.dataset.guestGroup = String(guestGroup);
   document.querySelectorAll("[data-groups]").forEach((element) => {
-    element.hidden = !element.dataset.groups.split(" ").includes(String(guestGroup));
+    const outsideGroup = !element.dataset.groups.split(" ").includes(String(guestGroup));
+    element.hidden = outsideGroup || (element.hasAttribute("data-venue-details") && element.hidden);
   });
-  if (guestGroup === 3) {
+  if (!showHotelVenue) {
     document.getElementById("venue-map-label").textContent = "Your way to the wedding";
+    document.querySelector(".venue-grid").setAttribute("data-single-venue", "");
   }
   if (guestGroup === 2 || guestGroup === 3) {
     document.getElementById("celebrations-label").textContent = guestGroup === 3 ? "Saturday evening" : "The wedding day";
@@ -187,8 +199,9 @@ if (typeof document !== "undefined") {
 
   if (showVenues) {
     const block = document.querySelector(".venue-map-block");
-    const loadMap = () => import("./venue-map.js?v=20261225-guest-groups")
-      .then(({ initVenueMap }) => initVenueMap(document.getElementById("venue-map"), venues, guestGroup))
+    const mapVenues = showHotelVenue ? venues : { wedding: venues.wedding };
+    const loadMap = () => import("./venue-map.js?v=20261228-regal-manor")
+      .then(({ initVenueMap }) => initVenueMap(document.getElementById("venue-map"), mapVenues, guestGroup))
       .catch(() => {
         document.getElementById("venue-map").dataset.unavailable = "true";
         block.querySelector(".venue-map-controls").hidden = true;

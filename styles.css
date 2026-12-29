@@ -916,7 +916,7 @@ p {
   color: var(--wine);
 }
 .venue-map[data-unavailable]:empty::before {
-  content: "Find both venues using the Google Maps links below.";
+  content: "Find directions using the Google Maps links below.";
 }
 .map-status,
 .map-orientation {
@@ -1011,7 +1011,7 @@ p {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
-[data-guest-group="3"] .venue-grid {
+.venue-grid[data-single-venue] {
   grid-template-columns: minmax(0, 1fr);
   max-width: 600px;
 }

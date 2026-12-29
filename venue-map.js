@@ -2,10 +2,11 @@ export async function initVenueMap(container, venues, group) {
   await import("./assets/vendor/leaflet/leaflet.js");
   const L = window.L;
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const keys = group === 3 ? ["wedding"] : ["hotel", "wedding"];
+  const keys = Object.keys(venues);
+  const singleVenue = keys.length === 1;
   const block = container.closest(".venue-map-block");
   const status = block.querySelector(".map-status");
-  const buttons = [...block.querySelectorAll("[data-map-focus]")];
+  const buttons = [...block.querySelectorAll("[data-map-focus]:not([hidden])")];
   const map = L.map(container, {
     scrollWheelZoom: false,
     dragging: !L.Browser.mobile,
@@ -22,7 +23,7 @@ export async function initVenueMap(container, venues, group) {
   }).addTo(map);
 
   const bounds = L.latLngBounds(keys.map((key) => venues[key].coordinates));
-  const fitVenues = () => map.fitBounds(bounds, { padding: [50, 45], maxZoom: group === 3 ? 15 : 13 });
+  const fitVenues = () => map.fitBounds(bounds, { padding: [50, 45], maxZoom: singleVenue ? 15 : 13 });
   fitVenues();
   const markers = {};
   const focusVenue = (key) => {
@@ -57,10 +58,12 @@ export async function initVenueMap(container, venues, group) {
     markers[key].on("click", () => focusVenue(key));
   }
   buttons.forEach((button) => button.addEventListener("click", () => focusVenue(button.dataset.mapFocus)));
-  buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.mapFocus === (group === 3 ? "wedding" : "all"))));
-  status.textContent = "Tap a pin or choose a venue to explore. Open its name for Google Maps.";
+  buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.mapFocus === (singleVenue ? "wedding" : "all"))));
+  status.textContent = singleVenue
+    ? "Tap the pin to open the Regal Manor location in Google Maps."
+    : "Tap a pin or choose a venue to explore. Open its name for Google Maps.";
 
-  if (group === 1 || group === 2) {
+  if (!singleVenue && (group === 1 || group === 2)) {
     try {
       const response = await fetch("assets/venue-connection.geojson");
       if (!response.ok) throw new Error("Connection unavailable");
